@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buratino Instruktino</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Buratino">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: enkel och vänlig – som en lapp på kylskåpet, allt på en blick.
+IDEA: ett tryckt teaterprogram; varje flik är en sida med numrerade punkter.
+PICTURE: Buratinos röda logga, ridån på startskärmen, salens planritning.
+COLOUR and TYPE: vitt, ridåröd #c8000a, svart text; Barlow Condensed (som loggan) + Barlow.
+LAYOUT: en kolumn, stora knappar, inga svep – bara skrolla.
+*/
+:root{color-scheme:light;
+--red:#c8000a;--red2:#a30008;--gold:#9a7425;
+--bg:#ffffff;--soft:#faf5f3;--card:#ffffff;--card2:#fbf6f4;
+--ink:#1b1414;--mute:#6b5f5c;--line:#ecdfdb;
+--warn:#fff3dc;--warnInk:#6b4500;--ok:#eaf6ee;--okInk:#1d5a32}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.55 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+a.btn{font:inherit}
+a{color:var(--red2)}
+button:focus-visible,a:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom))}
+
+/* Topp */
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) 8px;display:flex;align-items:center;gap:10px}
+header.top .logo{flex:1;display:flex;justify-content:center}
+header.top .logo img{height:36px;width:auto;display:block}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:22px;height:22px}
+
+/* Sidhuvud på varje sida */
+.head{padding:22px 0 6px}
+.head small{display:block;font-weight:600;color:var(--red);margin-bottom:2px}
+.head h1{font-size:clamp(34px,8vw,44px)}
+.head p{margin:6px 0 0;color:var(--mute)}
+
+/* Hem */
+.hem{text-align:center;padding:20px 0 4px}
+.hem img{width:min(260px,62vw);height:auto}
+.hem p{margin:10px auto 0;color:var(--mute);max-width:36ch}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+@media(min-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{border-radius:14px;border:1px solid var(--line);background:#fff;padding:12px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--ink);box-shadow:0 2px 8px -4px rgba(80,20,20,.15);min-height:64px}
+.tile::after{content:"›";margin-left:auto;font-size:28px;line-height:1;color:var(--mute)}
+.tile.viktig::after{color:#fff}
+.tile:active{border-color:var(--red)}
+.tile .ik{flex:none;width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px}
+.tile .ik svg{width:24px;height:24px}
+.tile strong{display:block;font:700 20px/1.05 "Barlow Condensed",sans-serif;overflow-wrap:break-word}
+.tile span:last-child span{font-size:13px;color:var(--mute);line-height:1.25;display:block;margin-top:2px}
+.tile.viktig{grid-column:1/-1;background:var(--red);color:#fff;border-color:var(--red)}
+.tile.viktig .ik{background:#fff;color:var(--red);margin:0;flex:none}
+.tile.viktig strong{font-size:24px}.tile.viktig span:last-child span{color:#ffe3e3}
+.info{margin-top:12px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:15px}
+.info b{font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.wifi{display:flex;gap:14px;align-items:center}
+.wifi .ik{flex:none;width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center}
+.wifi .ik svg{width:24px;height:24px}
+.wifi code{font:700 20px/1 Barlow,sans-serif;color:var(--red)}
+.fot{margin-top:30px;padding:22px 0 0;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px}
+
+/* Flik = en sida med punkter */
+.lista{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}
+.punkt{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 62px;margin-top:10px}
+.punkt::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 20px/34px "Barlow Condensed",sans-serif;text-align:center}
+.punkt h2{font-size:23px}
+.punkt .where{display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:600;color:var(--gold);margin-top:2px}
+.punkt .where svg{width:15px;height:15px}
+.punkt p{margin:6px 0 0}
+.punkt ul{margin:6px 0 0;padding-left:20px}
+.punkt li{margin:3px 0}
+.punkt li::marker{color:var(--red)}
+.note{border-radius:12px;padding:9px 12px;margin-top:10px;font-size:15px}
+.note.warn{background:var(--warn);color:var(--warnInk)}
+.note.tip{background:var(--ok);color:var(--okInk)}
+.note b{font-weight:700}
+.foto{display:block;margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.foto img{display:block;width:100%;height:auto}
+.punkt .act{margin-top:10px}
+.vidare{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+a.btn:not(.ghost){color:#fff}
+.btn.låst{pointer-events:none;background:#d9cfcc;border-color:#d9cfcc;color:#6b5f5c!important;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--red2)!important;border-color:var(--line)}
+.nav{display:none}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:26px;height:26px;accent-color:var(--red);flex:none;margin:0}
+
+/* Paket / kontakt */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
+.card h2{font-size:28px}
+.card h3{font-size:23px;margin:0 0 6px}
+.card ul{padding-left:22px}.card li::marker{color:var(--red)}
+.card.guld{border:2px solid var(--red)}
+.tag{display:inline-block;font:600 13px/1 Barlow,sans-serif;color:#fff;background:var(--red);border-radius:99px;padding:5px 10px;vertical-align:middle;margin-left:8px}
+.sek{font-size:28px;margin:26px 0 0}
+.länk{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.länk:last-child{border:0}.länk span{color:var(--red);font-weight:500;font-size:14px;flex:none}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border:0}
+.row span{color:var(--mute)}
+.row a{color:var(--red2);font-weight:600;overflow-wrap:anywhere}
+
+/* Möbleringsplan */
+.planbar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;gap:4px;background:var(--red);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
+.pbtn{flex:1;max-width:110px;min-height:56px;border:0;border-radius:12px;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;cursor:pointer}
+.pbtn:active{background:rgba(255,255,255,.18)}
+.pbtn svg{width:26px;height:26px}
+.planwrap{border:1px solid var(--line);border-radius:16px;background:#fff;touch-action:none;overflow:hidden}
+#plan{display:block;width:100%;height:auto;user-select:none}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-top:10px}
+.stats b{font-size:22px;font-family:"Barlow Condensed",sans-serif}
+.bad{color:var(--red2);font-weight:600}
+.btn.ladda{width:100%;margin-top:12px;min-height:52px}
+.btn.ladda svg{width:22px;height:22px}
+.btn.förslag{width:100%;margin:12px 0;min-height:56px;font-size:18px}
+.btn.förslag svg{width:22px;height:22px}
+.liten{font-size:15px;color:var(--mute);margin:0 0 12px}
+.liten.varning{color:var(--warnInk);background:var(--warn);padding:10px 12px;border-radius:12px;font-weight:600}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(30,10,10,.45);display:grid;place-items:end center;padding:12px}
+@media(min-width:600px){.modal{place-items:center}}
+.dlg{width:min(480px,100%);background:#fff;color:var(--ink);border-radius:22px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg h2{font-size:32px;margin-bottom:14px}
+.fld{display:block;font-weight:600}
+.fld input{display:block;width:100%;margin-top:6px;font:700 30px/1 Barlow,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink)}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom:8px}
+.val{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer}
+.val:has(input:checked){border-color:var(--red);background:#fff1f1}
+.val input{width:24px;height:24px;margin:0;accent-color:var(--red);flex:none}
+.val b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:21px}.val span{font-size:15px;color:var(--mute)}
+.fel{color:var(--red2);font-weight:600;margin:12px 0 0}
+.dlg .liten{margin-top:14px}
+.knappar{display:flex;gap:10px;margin-top:6px}.knappar .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="iconbtn" id="home" aria-label="Till startmenyn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></button>
+  <a class="logo" href="#" aria-label="Buratino – startsida"><img src="img/logo-rod-kort.png" alt="Buratino"></a>
+  <a class="iconbtn" href="#kontakt" aria-label="Kontakt och hjälp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></a>
+</header>
+
+<main class="wrap" id="app"></main>
+<nav class="nav" id="nav" hidden>
+  <button class="btn ghost" id="prev">← Föregående</button>
+  <button class="btn" id="next">Nästa →</button>
+</nav>
+
+<script>
+{
+/* =====================================================================
+   INNEHÅLL – ändra texterna här. Varje flik är en lista med steg.
+   Ett steg: { t: rubrik, plats: var man står, b: text (eller lista),
+              warn: viktigt, tip: tips, knapp: {text, till} }
+   ===================================================================== */
+const KONTAKT = {wifiNamn: "", wifiLosen: "surfafritt"};
+
+const SEKTIONER = {
+fore: {namn:"Läs innan du kommer", kort:"Regler för kvällen", ikon:"info", steg:[
+ {t:"Välkommen till Buratino!", b:"Här går vi igenom lokalen steg för steg – larm, belysning, ljud, kök och utrustning. Läs gärna igenom allt innan ni kommer."},
+ {t:"Ta bilder när ni kommer", b:"Fotografera hur möbler, bord och blommor står. Då är det lätt att ställa tillbaka allt likadant när ni är klara.", tip:"Ta bilder i stora salen, foajén och vid baren."},
+ {t:"Bara vårt ljudsystem", b:"Det är inte tillåtet att ta med egna högtalare eller spela musik från något annat än Buratinos eget PA-system.", warn:"På vardagar gäller strängare regler för volymen."},
+ {t:"Använd bakdörren", b:"Var inte på framsidan och låt inte ytterdörren stå öppen. Använd gärna dörren på baksidan när ni går ut och in.", bild:{src:"img/bakdorr.jpg", alt:"Stora salen sett från ingången, med bakdörren på vänster sida inringad", w:1000, h:562}},
+ {t:"Efter klockan 22.00", b:["Var inne i lokalen och undvik att låta utomhus.","Ytterdörren ska vara stängd – det dämpar ljudet ut från huset så att vi håller volymreglerna.","Det går bra att gå in och ut, men dörren får inte stå öppen."], bild:{src:"img/dorr-varning.jpg", alt:"Gul varningsskylt på ytterdörren: Dörren är larmad – denna dörr skall hållas stängd efter 22.00", w:700, h:475}},
+ {t:"Om ytterdörren står öppen efter 22.00", b:"Då ljuder en signal vid dörren och en lampa blinkar rött. Stäng dörren så återställs larmet.", warn:"Ignoreras signalen skickas larmet efter en stund vidare till väktarbolaget, som kommer ut och ber er stänga dörren. En kostnad kan då tillkomma.", tip:"Berätta för gästerna så att ingen ställer upp dörren."},
+ {t:"Sopor", b:"Buratino har ingen sophantering. Ta med alla sopor när ni går – hem eller till en återvinningscentral.", warn:"Lämna aldrig sopor vid kyrkans soprum."}
+]},
+las: {namn:"Lås & larm", kort:"In, ut och larmet", ikon:"lock", steg:[
+ {t:"Gå till entrén", plats:"Utanför entrén", b:"Ställ dig utanför lokalen vid entrédörren. Till vänster om dörren sitter en panel (larmdosa).", bild:{src:"img/kodpanel.jpg", alt:"Entrédörren med den svarta kodpanelen till vänster om dörren, inringad i rött"}},
+ {t:"Slå din sexsiffriga kod", plats:"Panelen vid entrén", b:"Koden har du fått av oss. Den gäller bara under er bokade hyrestid.", bild:{src:"img/kodpanel-nara.jpg", alt:"Närbild på den svarta kodpanelen till vänster om entrédörren", w:800, h:600}},
+ {t:"Avsluta med #", plats:"Panelen vid entrén", b:"Tryck på fyrkant (#). Nu låses alla dörrar upp och larmet stängs av – samtidigt. Ni kan gå in."},
+ {t:"Varning efter 20 minuter utan rörelse", b:["Varje rum har en rörelsesensor (utom toaletterna).","Om ingen rört sig på 20 minuter börjar det tuta högt, med ungefär 2 sekunders mellanrum.","Rör er – då skjuts det upp 20 minuter till."], tip:"Det är en varning, inte ett inbrottslarm. Det händer bara om alla sitter helt stilla eller om någon är ensam kvar på toaletten.", warn:"Rör sig ingen inom 1 minut efter varningen larmas lokalen på och dörrarna låses."},
+ {t:"När ni ska gå: stäng allt", plats:"Hela lokalen", b:["Stäng alla dörrar så som de var när ni kom.","Kontrollera att bakdörren är låst – den sitter på vänster sida i stora salen, sett från ingången. Du hör en motor när den låser.","Se till att alla fönster är stängda."], bild:{src:"img/bakdorr.jpg", alt:"Stora salen sett från ingången, med bakdörren på vänster sida inringad", w:1000, h:562}},
+ {t:"Gå ut genom entrédörren", plats:"Entrén", b:"Gå ut genom entrén. Även här hörs ett motorljud när dörren låser. Lokalen låser och larmar på sig själv när den är tom – ni behöver inte göra något mer.", tip:"Står ni kvar utanför och pratar kan ni efter 20 minuter höra tutandet inifrån. Det är helt normalt.", bild:{src:"img/kodpanel.jpg", alt:"Entrédörren sedd utifrån, med kodpanelen inringad", w:900, h:675}}
+]},
+ljus: {namn:"Ljus", kort:"Brytare och ljusskärm", ikon:"bulb", steg:[
+ {t:"Foajén och utebelysning", plats:"Direkt innanför entrén", b:"Två strömbrytare sitter på väggen direkt till vänster när du kommer in genom dörren. Den övre tänder utebelysningen, den undre tänder foajén. Bilden är tagen inifrån, mot dörren.", bild:{src:"img/foaje-brytare.jpg", alt:"Två vita strömbrytare till höger om dörren sett inifrån: den övre för utebelysningen, den undre för foajén", w:900, h:506}},
+ {t:"Baren", plats:"Baren", b:"På den röda stolpen till höger om baren sitter brytaren till bardiskens spottar. Fler ljusbrytare finns inne i baren och inne i köket.", bild:{src:"img/bar-brytare.jpg", alt:"Baren med den röda stolpen till höger, där strömbrytaren för bardiskens spottar är inringad", w:900, h:675}},
+ {t:"Toaletter och garderob", plats:"Toaletter / garderob", b:["Toaletterna tänds automatiskt. Är det väldigt ljust ute kan vissa lampor vara släckta – sensorerna känner av dagsljus.","I garderoben sitter brytaren till vänster, precis innanför dörren."]},
+ {t:"Stora salen – takljuset", plats:"Bakom den högra dörren i dubbeldörren", b:"Gå till dubbeldörren in mot korridoren och stora salen. Bakom den högra dörren sitter två brytare: en för spottarna i korridoren och en för takbelysningen i salen.", bild:{src:"img/sal-dorr.jpg", alt:"Den öppna dubbeldörren mot korridoren, där den högra dörren är markerad i rött – brytarna sitter bakom den", w:900, h:845}, warn:"Takljuset måste alltid vara på – annars fungerar inte resten av ljuset."},
+ {t:"Övervåningen (loungen)", plats:"Trappan upp till övervåningen", b:"Brytaren till belysningen på övervåningen sitter på väggen till vänster i trappan, en bit upp.", bild:{src:"img/trappa-brytare.jpg", alt:"Den randiga trappan med stegbelysning, där den svarta strömbrytaren på väggen till vänster är inringad", w:900, h:675}},
+ {t:"Starta scenljuset", plats:"Scenens högra sida, bakom draperiet", b:"Mediaplatsen ligger på scenens högra sida, bakom det röda draperiet. Fäll upp alla silvriga strömbrytare mot ON – en i taget, från vänster. Lamporna kalibrerar sig, det hörs. Se fliken Ljud för detaljer.", bild:{src:"img/silverbrytare.jpg", alt:"Panelen på mediaplatsen med de silvriga brytarna i rad – mixerbord/ljuddator, högtalare, ljusrigg stora salen 1–4 och ljusrigg scen 1–2 – och Bluetooth-knappen till höger", w:1400, h:338}, knapp:{text:"Visa ljudguiden", till:"ljud"}},
+ {t:"Ljusskärmen", plats:"Väggen mittemot scenen", b:["Tryck på skärmen så visas menyerna.","Välj färger, väggar, mönster och spridning.","Släck ett aktivt ljus genom att trycka på knapparna som lyser lite svagare."], bild:{src:"img/ljusskarm.jpg", alt:"Den lilla ljusskärmen i grön ram på den röda väggen mittemot scenen", w:900, h:488}},
+ {t:"Exempel på en fin inställning", plats:"Ljusskärmen", b:["Grundljus salen → lila","Grundljus scen → grönt","Position salen → väggar, färg röd/blå, mönster vågor, lägg till spridning","Position scen → bakvägg, färg vit, mönster stjärna, spridning"]},
+ {t:"Rökmaskin och dansljus", plats:"Ljusskärmen", b:["Rökmaskinen slår du på längst ner till vänster på skärmen.","Dansljuset slår du på längst ner till höger på skärmen. Det följer automatiskt musiken i högtalarna."], bild:{src:"img/ljusskarm.jpg", alt:"Ljusskärmen i grön ram på den röda väggen mittemot scenen", w:900, h:488}}
+]},
+ljud: {namn:"Ljud", kort:"Starta och spela musik", ikon:"sound", steg:[
+ {t:"Bara Buratinos ljudsystem", b:"All musik – från telefon, dator, band eller DJ – spelas genom vårt PA-system. Egna högtalare är inte tillåtna.", warn:"Bryter man mot regeln kan festen avbrytas."},
+ {t:"Gå till mediaplatsen", plats:"Scenens högra sida, bakom draperiet", b:"Mediaplatsen ligger på scenens högra sida, bakom det röda draperiet.", bild:{src:"img/mediaplats.jpg", alt:"Scenen i stora salen, där platsen bakom det högra röda draperiet är markerad som mediaplatsen", w:1000, h:590}},
+ {t:"Dra upp de silvriga brytarna", plats:"Mediaplatsen, bakom draperiet", b:"Fäll upp alla silvriga strömbrytare mot ON – en i taget, från vänster: mixerbord/ljuddator, högtalare, ljusriggen i stora salen (1–4) och ljusriggen på scenen (1–2). Du hör hur lamporna kalibrerar sig. De tystnar efter en stund och skärmen på väggen startar.", bild:{src:"img/silverbrytare.jpg", alt:"Panelen på mediaplatsen med de silvriga brytarna i rad – mixerbord/ljuddator, högtalare, ljusrigg stora salen 1–4 och ljusrigg scen 1–2 – och Bluetooth-knappen till höger", w:1400, h:338}, warn:"Ta en brytare i taget. Drar man upp alla för snabbt kan en säkring lösa ut."},
+ {t:"Vänta på mixerbordet", plats:"Skärmen på väggen ovanför brytarpanelen", b:"Det tar en liten stund. När skärmen visar mixerbordet med alla reglage, som på bilden, är allt igång.", bild:{src:"img/mixerskarm.jpg", alt:"Mediaplatsen med skärmen som visar mixerbordets reglage, och brytarpanelen nedanför", w:1000, h:745}},
+ {t:"Välj ”Grundljud Buratino”", plats:"Skärmen på väggen", b:"Tryck på rutan uppe till höger och välj ”Grundljud Buratino”.", bild:{src:"img/mixer-ruta.jpg", alt:"Mixerskärmen där rutan uppe till höger är markerad", w:900, h:570}},
+ {t:"Spela med sladd (rekommenderas)", plats:"Väggen vid mediaplatsen", b:"Koppla in telefonen eller datorn i det vanliga 3,5 mm-uttaget på väggen.", tip:"Sladd ger bäst stabilitet och ljudkvalitet. Saknar din telefon uttag – ta med en adapter som passar din modell."},
+ {t:"Eller spela via Bluetooth", plats:"Mediaplatsen", b:["Håll in den runda svarta knappen till höger om strömbrytarna (märkt Bluetooth) i minst 3 sekunder.","Anslut din telefon till DN-200BR.","Ska någon annan ansluta senare: håll in knappen igen."], bild:{src:"img/bluetooth.jpg", alt:"Den runda svarta Bluetooth-knappen under skylten Bluetooth – håll inne 3 sek", w:600, h:782}},
+ {t:"Mikrofonerna", plats:"Skärmen på väggen", b:"Mikrofonerna är alltid inkopplade. Volymen styr du på skärmen – dra upp eller ner på kanal 1 och 2 med fingret.", bild:{src:"img/mixer-kanaler.jpg", alt:"Mixerskärmen där de två första reglagen, kanal 1 och 2, är markerade", w:900, h:570}}
+]},
+kok: {namn:"Kök & städ", kort:"Disk, kyl och städning", ikon:"cup", steg:[
+ {t:"Köket", plats:"Köket", b:"Här finns kaffebryggare, vattenkokare, mikro, spis, ugn, kylskåp och industridiskmaskin. Allt fungerar direkt när det är inkopplat – inga timers eller specialinställningar.", bild:{src:"img/kok.jpg", alt:"Köksbänken med kaffebryggare, vattenkokare och mikro", w:900, h:845}},
+ {t:"Håll kylen stängd", plats:"Köket", b:"Kylen är en industrimodell med nästan ingen isolering, så den blir snabbt varm om dörren står öppen.", tip:"Stäng dörren så är temperaturen normal igen efter 5–10 minuter."},
+ {t:"Diskmaskinen", plats:"Köket", b:"Diskmaskinen har en egen steg-för-steg-guide. Starta den i god tid – den behöver cirka 15 minuter för att värmas upp.", knapp:{text:"Öppna diskmaskinsguiden", till:"disk"}, bild:{src:"img/disk-korg.jpg", alt:"Diskkorg med tallrikar, glas och bestick", w:900, h:528}},
+ {t:"Toaletterna", plats:"Toaletterna", b:"Det finns tvål, cirka tre rullar toalettpapper per toalett och soppåsar.", warn:"Ni ansvarar för att tömma soppåsarna när evenemanget är slut."},
+ {t:"Städar ni själva?", b:["Stora salen och scenen: dammsug och våttorka golvet (golvskurmaskinen får användas), torka ytor och ta bort skräp.","Loungen: dammsug och våttorka, torka bord, möbler och balkongräcket.","Entrén och garderoben: dammsug och våttorka, torka ytor, dörrhandtag, hyllor och galgar.","Kök och bardisk: torka bänkar, spis, ugn, mikro och kylen in- och utvändigt. Torka bardisken, även under. Stäng av alla apparater.","Toaletter: rengör toalettstolar, handfat och speglar, torka ytor och våttorka golvet. Ta ut soppåsarna.","Torka fönsterbänkarna i alla rum."], tip:"Lokalen ska vara i samma skick som när ni kom. Vill ni slippa städa kan ni boka städning – se villkoren i ert paket på buratino.se.", warn:"Är lokalen inte städad kan en extra städavgift tillkomma.", knapp:{text:"Öppna städlistan och bocka av", till:"stad"}},
+ {t:"Sopor", b:"Buratino har ingen sophantering. Ta med soporna hem eller till en återvinningscentral.", warn:"Lämna aldrig sopor vid kyrkans soprum."}
+]},
+disk: {namn:"Diskmaskin", kort:"Starta, diska, töm", ikon:"dish", steg:[
+ {t:"Starta maskinen", plats:"Köket", b:["Kontrollera att silen och plaströret (stoppet) sitter i botten.","Stäng luckan och tryck på knapp 1 (På/Av).","Vänta ca 15 minuter medan den värms upp. Diskmedel doseras automatiskt."], knapp:{text:"Starta 15-minuterstimer", timer:15}, bild:{src:"img/disk-knappar.jpg", alt:"Diskmaskinens tre knappar: 1 På/Av, 2 Start och 3 Program", w:900, h:374}},
+ {t:"Förbered disken", b:["Skölj och skrapa bort alla matrester.","Ställ disken i korgen – överfyll inte."], warn:"Matrester täpper till silen.", bild:{src:"img/disk-korg.jpg", alt:"Diskkorg med tallrikar ställda på högkant, glas upp och ner och bestick i bestickkorgen", w:900, h:528}},
+ {t:"Diska", b:["Knapp 3 väljer program: lampa släckt = kort (ca 2 min), tänd = långt (ca 3 min).","Skjut in korgen, stäng luckan och tryck på knapp 2.","Öppna försiktigt när den är klar – ångan är het. Upprepa för nästa korg."], bild:{src:"img/disk-knappar.jpg", alt:"Diskmaskinens tre knappar: 1 På/Av, 2 Start och 3 Program", w:900, h:374}},
+ {t:"Stäng av och töm", b:["Tryck på knapp 1 och öppna luckan.","Dra ut plaströret i botten och låt vattnet rinna ut."], warn:"Vattnet kan vara mycket varmt.", bild:{src:"img/disk-sil.jpg", alt:"Botten av diskmaskinen med den runda silen och plaströret (stoppet) som sticker upp i mitten", w:900, h:876}},
+ {t:"Rengör silen", b:["Ta ur silen och skölj den ren.","Kontrollera att inga matrester finns kvar i hålet i botten.","Sätt tillbaka silen och sedan plaströret.","Lämna luckan på glänt så att maskinen torkar."], knapp:{text:"Visa hela manualen", bild:"manual-diskmaskin.jpg"}, bild:{src:"img/disk-botten.jpg", alt:"Botten av diskmaskinen med silen och plaströret borttagna – det runda hålet där de sitter är inringat", w:900, h:457}},
+ {t:"Bra att veta", b:"Använd aldrig vanligt handdiskmedel. Verkar något vara fel – kontakta oss, försök inte laga själv."}
+]},
+mobler: {namn:"Möbler", kort:"Förråd och möbleringsplan", ikon:"table", steg:[
+ {t:"Fotografera först", b:"Ta bilder på hur möblerna står när ni kommer. Då blir det lätt att återställa."},
+ {t:"Möbelförrådet", plats:"Dörren i den målade väggen i stora salen", b:"Stolar och bord hittar ni i möbelförrådet, bakom dörren i väggen med Göteborgsmotivet i stora salen.", bild:{src:"img/mobelforrad.jpg", alt:"Den röda väggen med Göteborgsmotiv i stora salen, där dörren till möbelförrådet är inringad", w:1000, h:434}},
+ {t:"Planera borden", b:["Runt bord: 120 cm i diameter, 6–8 personer.","Avlångt bord: 182 × 76 cm, 6 personer – 8 om ni även sitter på kortändarna.","Det finns 4 runda och 10 avlånga bord.","Ha mer än 1 meter mellan borden.","Vill ni ha långbord? Ställ avlånga bord kant i kant."], knapp:{text:"Öppna möbleringsplanen", till:"plan"}},
+ {t:"Återställ när ni är klara", plats:"Möbelförrådet", b:["Ställ tillbaka allt som det stod när ni kom.","Tio stolar per stapel.","Tio bord på varje vagn."]}
+]},
+sakringar: {namn:"Säkringar", kort:"Om strömmen går", ikon:"bolt", steg:[
+ {t:"Huvudsäkringarna", plats:"Bakom bardisken, i mitten", b:"Huvudsäkringarna sitter i det röda skåpet i mitten bakom bardisken – det med skivomslaget på. Grundregeln: alla säkringar ska stå rakt upp.", bild:{src:"img/sakringsskap.jpg", alt:"Baren sedd framifrån, med det röda säkringsskåpet i mitten bakom bardisken inringat", w:1000, h:618}},
+ {t:"Undercentraler", b:["Scenen, höger sida (mediaplatsen): ljus och ljud.","Scenen, vänster sida: allmän belysning och eluttag.","Bakom dörren vid entrén till stora salen: vissa uttag, värmepumpar och takbelysning."]},
+ {t:"Om en säkring löser ut", b:["Ta först reda på vad som orsakade det.","Koppla ur apparaten.","Dra upp säkringen.","Koppla in apparaten igen."], warn:"Löser säkringen ut igen ska apparaten inte användas – den är troligen trasig eller drar för mycket ström."},
+ {t:"Om allt slocknar när ni startar ljud/ljus", b:["Dra ner alla silvriga brytare på mediaplatsen.","Gå till det röda skåpet i mitten bakom bardisken och kontrollera att alla säkringar står rakt upp.","Börja om – dra upp en brytare i taget."], bild:{src:"img/silverbrytare.jpg", alt:"De silvriga brytarna på mediaplatsen", w:1400, h:338}},
+ {t:"Osäker?", b:"Fråga alltid oss eller någon kunnig på plats innan ni gör något ni inte är säkra på.", knapp:{text:"Kontakt", till:"kontakt"}}
+]},
+projektor: {namn:"Projektor & duk", kort:"Tillägg – om ni hyrt projektor", ikon:"proj", steg:[
+ {t:"Hämta fjärrkontrollen", plats:"Bardisken", b:"När ni kommer ligger fjärrkontrollen till duken på bardisken. Ta med den.", bild:{src:"img/bardisk.jpg", alt:"Bardisken i foajén", w:900, h:453}},
+ {t:"Starta ljudsystemet", plats:"Mediaplatsen – scenens högra sida, bakom draperiet", b:"Gå till mixerbordet/ljudsystemet. Se till att alla silvriga strömbrytare är uppslagna – samma som ni startar när ni kommer.", knapp:{text:"Visa ljudguiden", till:"ljud"}, bild:{src:"img/silverbrytare.jpg", alt:"De silvriga brytarna på mediaplatsen", w:1400, h:338}},
+ {t:"Koppla in datorn", plats:"Mixerbordet", b:["HDMI-kabeln hänger upprullad på en krok till höger.","Kontrollera att den sitter i HDMI-uttaget längst ner till höger på mixerbordet.","Koppla in datorn i HDMI-kabeln."]},
+ {t:"Starta projektorn", plats:"Möbelförrådet", b:["Projektorn står i möbelförrådet – du ser en liten ruta i den målade väggen med Göteborgsmotivet.","Gå in i förrådet. Tryck en gång på power-knappen längst upp till höger på projektorns baksida.","Genom glasrutan ser du att lampan lyser grönt."], tip:"Starta projektorn två minuter innan ni ska använda den – det tar någon minut innan den är igång.", warn:"Får projektorn ingen signal (t.ex. datorn i viloläge) stänger den av sig efter 5 minuter. Starta den då igen.", bild:{src:"img/projektor-ruta.jpg", alt:"Den lilla rutan i den målade väggen där projektorn lyser ut från möbelförrådet", w:800, h:541}},
+ {t:"Aktivera fjärrkontrollen", plats:"Fjärrkontrollen", b:"Tryck på knapparna längst ner som pekar åt höger och vänster. Se till att alla siffror lyser blått."},
+ {t:"Fäll ner duken", plats:"Scenen", b:["Kontrollera att inget står i vägen på scenen – t.ex. mikrofoner eller bord.","Tryck pil ner. Duken (4 m bred) stannar av sig själv när den är nere.","Står något i vägen: tryck på mittenknappen för att pausa."]},
+ {t:"Fäll upp duken", plats:"Fjärrkontrollen", b:"Tryck pil upp. Duken stannar av sig själv när den är uppe."},
+ {t:"När ni är klara", plats:"Möbelförrådet", b:"Lägg HDMI-kabeln och fjärrkontrollen på höger sida om projektorn i skåpet där den står.", bild:{src:"img/mobelforrad.jpg", alt:"Dörren till möbelförrådet i den målade väggen, där projektorn står", w:1000, h:434}}
+]}
+};
+
+const ORDNING = ["las","ljus","ljud","mobler","kok","disk","sakringar"];
+const HELA = ["fore","las","ljus","ljud","kok","disk","mobler"];
+
+const W='https://www.buratino.se';
+const LÄNKAR=[
+ ['Paket och priser',[['Silverpaketet','/silverpaketet/'],['Guldpaketet','/guldpaketet/'],['Platinumpaketet','/platinumpaketet/']]],
+ ['Regler och villkor',[['Hyresregler','/bra-att-lasa/hyresregler/'],['Avbokningsregler','/bra-att-lasa/avbokningsregler/'],['Vanliga frågor & svar','/bra-att-lasa/vanliga-fragor-svar/']]],
+ ['För er som bokat',[['Betalning och information','/information/'],['Städrutiner','/information/stadrutiner/'],['Inventarielista kök','/information/inventarielista-kok/'],['Möbler','/information/mobler/']]],
+ ['Kontakt',[['Telefon, e-post och svarstider','/kontakt/']]]
+];
+const länkLista=g=>`<div class="card"><h2>${g[0]}</h2>${g[1].map(([n,u])=>`<a class="länk" href="${W}${u}" target="_blank" rel="noopener">${n}<span>buratino.se ›</span></a>`).join('')}</div>`;
+
+const FELSOK = ["Har ni läst instruktionen för det som inte fungerar?","Är allt korrekt påslaget – t.ex. de silvriga brytarna, en i taget?","Är takljuset i stora salen på?","Ingår det som inte fungerar i ert paket?","Har det fungerat tidigare under kvällen? Vad har ni ändrat?"];
+
+/* ===================== Ikoner ===================== */
+const IK = {
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ sound:'<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+ kitchen:'<path d="M4 4h16v16H4zM4 9h16M8 6.5h.01M11 6.5h.01"/><circle cx="12" cy="15" r="3"/>',
+ table:'<ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M12 12v8M8 20h8"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ box:'<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ dish:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="8" cy="5.5" r=".6"/><circle cx="12" cy="14.5" r="3.5"/>',
+ rot:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+ rect:'<rect x="3" y="8" width="18" height="8" rx="1.5"/>',
+ circ:'<circle cx="12" cy="12" r="7.5"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ clear:'<path d="M6 6l12 12M18 6L6 18"/>',
+ magic:'<path d="M5 19L17 7M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',
+ play:'<path d="M8 5l11 7-11 7z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r=".8"/>',
+ plan:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h6M15 3v7h6M9 21v-5h6"/>',
+ cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+ dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ proj:'<rect x="3" y="8" width="18" height="9" rx="2"/><circle cx="15" cy="12.5" r="2.5"/><path d="M6 11h3"/>'
+};
+const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IK[k]}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const app = document.getElementById('app'), nav = document.getElementById('nav');
+const prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3200)}
+
+/* ===================== Bilder ===================== */
+const BILD={hela:'sal',fore:'lounge',las:'riddare',ljus:'scenljus',ljud:'sal',mobler:'ljus',kok:'kok',disk:'kok',sakringar:'trappa',projektor:'scenljus',plan:'dukat',paket:'dukat',kontakt:'kassa'};
+const banner=(k,rubrik,text='',liten='')=>`<section class="head">${liten?`<small>${liten}</small>`:''}<h1>${esc(rubrik)}</h1>${text?`<p>${text}</p>`:''}</section>`;
+
+/* ===================== Hem ===================== */
+function renderHome(){
+  nav.hidden=true;
+  const tiles=[...ORDNING.map(k=>[k,SEKTIONER[k].namn,SEKTIONER[k].kort,SEKTIONER[k].ikon]),["projektor","Projektor & duk","Om ni hyrt projektor","proj"],["plan","Möbleringsplan","Planera borden","plan"],["paket","Paket & regler","Länkar till buratino.se","box"],["kontakt","Kontakt","Hjälp och felsökning","phone"]];
+  app.innerHTML=`
+  <section class="head"><h1>Så fungerar lokalen</h1><p>Välj det ni behöver hjälp med.</p></section>
+  <div class="tiles">
+   <button class="tile viktig" data-go="fore"><span class="ik">!</span><span><strong>Läs innan ni kommer</strong><span>Dörren, volymen och soporna</span></span></button>
+   ${tiles.map(([k,n,t,i])=>`<button class="tile" data-go="${k}"><span class="ik">${ic(i)}</span><span><strong>${n}</strong><span>${t}</span></span></button>`).join('')}</div>
+  ${KONTAKT.wifiLosen?`<div class="info wifi"><span class="ik">${ic('wifi')}</span><div><b>Wi-Fi</b><br>${KONTAKT.wifiNamn?'Nätverk: '+esc(KONTAKT.wifiNamn)+'<br>':''}Lösenord: <code>${esc(KONTAKT.wifiLosen)}</code></div></div>`:''}
+  <div class="info" id="install"><b>Lägg appen på hemskärmen</b><br>iPhone: dela-ikonen i Safari → ”Lägg till på hemskärmen”. Android: menyn ⋮ → ”Installera app”.</div>
+  <footer class="fot">Priser, regler och kontaktuppgifter finns alltid aktuellt på <a href="${W}" target="_blank" rel="noopener">buratino.se</a>.</footer>`;
+  if(matchMedia('(display-mode: standalone)').matches) document.getElementById('install').remove();
+}
+
+/* ===================== Guide ===================== */
+let cur=null;
+function stepHTML(s){
+  const body=Array.isArray(s.b)?`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(s.b)}</p>`;
+  const foto=s.bild?`<a class="foto" href="${s.bild.src}" target="_blank" rel="noopener"><img src="${s.bild.src}" alt="${esc(s.bild.alt)}" loading="lazy" width="${s.bild.w||900}" height="${s.bild.h||675}"></a>`:'';
+  const act=!s.knapp?'':s.knapp.bild?`<div class="act"><a class="btn ghost" href="${s.knapp.bild}" target="_blank" rel="noopener">${esc(s.knapp.text)}</a></div>`:`<div class="act"><button class="btn ghost" ${s.knapp.timer?`data-timer="${s.knapp.timer}"`:`data-go="${s.knapp.till}"`}>${esc(s.knapp.text)}</button></div>`;
+  return `<li class="punkt"><h2>${esc(s.t)}</h2>${s.plats?`<span class="where">${ic('pin')}${esc(s.plats)}</span>`:''}${body}${foto}
+   ${s.warn?`<div class="note warn"><b>Viktigt:</b> ${esc(s.warn)}</div>`:''}${s.tip?`<div class="note tip"><b>Tips:</b> ${esc(s.tip)}</div>`:''}${act}</li>`;
+}
+function renderGuide(key){
+  nav.hidden=true;
+  const S=SEKTIONER[key],nästa=ORDNING[ORDNING.indexOf(key)+1];
+  app.innerHTML=`${banner(key,S.namn,'',esc(S.kort))}<ol class="lista">${S.steg.map(stepHTML).join('')}</ol>
+   <div class="vidare">${nästa?`<button class="btn" data-go="${nästa}">Nästa: ${esc(SEKTIONER[nästa].namn)}</button>`:''}<button class="btn ghost" data-go="">Till startsidan</button></div>`;
+}
+
+/* ===================== Paket ===================== */
+function renderPaket(){
+  nav.hidden=true;
+  app.innerHTML=`${banner('paket','Paket & regler','Priser, vad som ingår och villkor hittar ni alltid aktuellt på buratino.se.')}
+  ${LÄNKAR.slice(0,3).map(länkLista).join('')}
+  <div class="card"><h2>Har ni hyrt projektor?</h2><div class="act" style="margin-top:10px"><button class="btn" data-go="projektor">Så använder ni projektor och duk</button></div></div>`;
+}
+
+function renderKontakt(){
+  nav.hidden=true;
+  const ck=[];
+  app.innerHTML=`${banner('kontakt','Hjälp & kontakt','Gå igenom felsökningen först – oftast löser det problemet.')}
+  <div class="card"><h2>Innan ni ringer</h2><p>Gå igenom listan – oftast löser det problemet.</p>
+   ${FELSOK.map((f,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ck.includes(i)?'checked':''}><span>${esc(f)}</span></label>`).join('')}
+   <div class="note warn" style="margin-top:14px"><b>Bra att veta:</b> Om felet visar sig bero på hur något hanterats – och inget var trasigt – kan en utkörningsavgift tillkomma.</div></div>
+  <div class="card"><h2>Kontakta oss</h2><p>Hittar ni inte lösningen? Telefonnummer, e-post och när vi svarar finns på kontaktsidan.</p>
+   <p class="liten" id="kvar"></p>
+   <div id="kplats"></div></div>`;
+  const boxar=[...app.querySelectorAll('.check input')],plats=document.getElementById('kplats'),kvar=document.getElementById('kvar');
+  const upd=()=>{const n=boxar.filter(x=>!x.checked).length;
+    // Länken finns bara när allt är ibockat – annars en avstängd knapp utan adress
+    plats.innerHTML=n?`<button class="btn låst" type="button" disabled style="width:100%">Öppna kontaktsidan</button>`
+      :`<a class="btn" style="width:100%" href="${W}/kontakt/" target="_blank" rel="noopener">Öppna kontaktsidan</a>`;
+    kvar.textContent=n?`Bocka i ${n===1?'den sista punkten':`alla ${n} punkter`} i listan ovanför för att öppna kontaktsidan.`:'Tack! Nu kan ni öppna kontaktsidan.'};
+  boxar.forEach(c=>c.onchange=upd);
+  upd();
+}
+
+/* ===================== Städlista ===================== */
+function renderStäd(){
+  nav.hidden=true;
+  const lista=SEKTIONER.kok.steg.find(s=>s.knapp&&s.knapp.till==='stad').b;
+  const ck=store.get('städlista',[]).filter(i=>i<lista.length);
+  app.innerHTML=`${banner('stad','Städlista','Bocka för varje moment när det är klart.','Kök & städ')}
+  <div class="card"><p class="liten" id="sklar"></p>
+   ${lista.map((f,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ck.includes(i)?'checked':''}><span>${esc(f)}</span></label>`).join('')}</div>
+  <div class="vidare"><button class="btn ghost" data-go="kok">Tillbaka till Kök & städ</button><button class="btn ghost" type="button" id="snoll">Börja om</button></div>`;
+  const boxar=[...app.querySelectorAll('.check input')],klar=document.getElementById('sklar');
+  const upd=()=>{const val=boxar.filter(x=>x.checked).map(x=>+x.dataset.i);store.set('städlista',val);
+    const alla=val.length===lista.length;klar.className=alla?'note tip':'liten';klar.style.marginTop=alla?'0':'';
+    klar.innerHTML=alla?'<b>Allt är klart – tack!</b> Glöm inte att ta med soporna.':`<b>${val.length} av ${lista.length}</b> moment klara`};
+  boxar.forEach(c=>c.onchange=upd);
+  document.getElementById('snoll').onclick=()=>{boxar.forEach(c=>c.checked=false);upd()};
+  upd();
+}
+
+/* ===================== Möbleringsplan ===================== */
+/* Ritningen är samma som i gamla appen (map.svg). Enhet: cm.
+   SKALA = cm per ritnings-pixel. Ändra om salens verkliga mått skiljer sig. */
+// Rummet framför scenen är 9 m brett (615 ritnings-pixlar mellan väggarna).
+const SKALA=900/615;
+const S=v=>v*SKALA;
+const SAL={w:S(641),h:S(746),
+  inre:{x:S(13),y:S(7),x2:S(628),y2:S(733)},
+  // Grå ytor där bord inte får stå (förråd/rum)
+  spärr:[{x:S(517),y:S(0),w:S(124),h:S(182)},{x:S(108.5),y:S(0),w:S(7),h:S(186)},{x:S(13),y:S(523),w:S(137),h:S(210)},{x:S(480),y:S(523),w:S(148),h:S(210)}],
+  // Scenen inklusive de svängda trappstegen
+  scen:[[150,523],[200,488],[255,465],[315,457],[375,465],[432,488],[480,523],[480,733],[150,733]].map(([x,y])=>[S(x),S(y)])
+};
+const RUND=120,LÅNG=[182,76],GAP=100,MAXLÅNG=10,MAXRUND=4;
+let bord=store.get('plan2',[]),valt=null;
+function bbox(b){if(b.r)return{x:b.x-RUND/2,y:b.y-RUND/2,w:RUND,h:RUND};const [w,h]=b.rot%180?[LÅNG[1],LÅNG[0]]:LÅNG;return{x:b.x-w/2,y:b.y-h/2,w,h}}
+function kant(b){const p=[[b.x,b.y]];if(b.r){for(let i=0;i<16;i++){const a=i*Math.PI/8;p.push([b.x+Math.cos(a)*RUND/2,b.y+Math.sin(a)*RUND/2])}}else{const B=bbox(b);for(let i=0;i<=4;i++){p.push([B.x+B.w*i/4,B.y],[B.x+B.w*i/4,B.y+B.h],[B.x,B.y+B.h*i/4],[B.x+B.w,B.y+B.h*i/4])}}return p}
+function iPoly([x,y],P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function iZon(b,z){if(b.r){const cx=Math.max(z.x,Math.min(b.x,z.x+z.w)),cy=Math.max(z.y,Math.min(b.y,z.y+z.h));return Math.hypot(b.x-cx,b.y-cy)<RUND/2}const B=bbox(b);return B.x<z.x+z.w&&B.x+B.w>z.x&&B.y<z.y+z.h&&B.y+B.h>z.y}
+function spärrad(b){const I=SAL.inre,B=bbox(b);return B.x<I.x||B.x+B.w>I.x2||B.y<I.y||B.y+B.h>I.y2||SAL.spärr.some(z=>iZon(b,z))}
+const SNÄPP=40;
+function överlapp(a,b){const A=bbox(a),B=bbox(b);return[Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x),Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y)]}
+function rör(a,b){if(a.r||b.r)return false;const[ox,oy]=överlapp(a,b);return(Math.abs(ox)<1&&oy>1)||(Math.abs(oy)<1&&ox>1)}
+function grupper(){const g=bord.map((_,i)=>i),f=i=>g[i]===i?i:(g[i]=f(g[i]));bord.forEach((a,i)=>bord.forEach((b,j)=>{if(j>i&&rör(a,b))g[f(i)]=f(j)}));return bord.map((_,i)=>f(i))}
+function snäpp(b){if(b.r)return;const B=bbox(b);let bäst=null;
+  const pröva=(d,x,y)=>{if(d<SNÄPP&&(!bäst||d<bäst.d))bäst={d,x,y}};
+  bord.forEach(o=>{if(o===b||o.r)return;const O=bbox(o);
+    const vo=Math.min(B.y+B.h,O.y+O.h)-Math.max(B.y,O.y),ho=Math.min(B.x+B.w,O.x+O.w)-Math.max(B.x,O.x);
+    const linje=(v,mål)=>{for(const t of mål)if(Math.abs(t-v)<SNÄPP)return t;return v};
+    if(vo>0){const y=linje(b.y,[O.y+B.h/2,O.y+O.h-B.h/2,o.y]);for(const x of[O.x+O.w+B.w/2,O.x-B.w/2])pröva(Math.abs(x-b.x),x,y)}
+    if(ho>0){const x=linje(b.x,[O.x+B.w/2,O.x+O.w-B.w/2,o.x]);for(const y of[O.y+O.h+B.h/2,O.y-B.h/2])pröva(Math.abs(y-b.y),x,y)}});
+  if(bäst){b.x=bäst.x;b.y=bäst.y}}
+function gap(a,b){if(a.r&&b.r)return Math.hypot(a.x-b.x,a.y-b.y)-RUND;const A=bbox(a),B=bbox(b);return Math.hypot(Math.max(0,A.x-(B.x+B.w),B.x-(A.x+A.w)),Math.max(0,A.y-(B.y+B.h),B.y-(A.y+A.h)))}
+function ritning(){
+  const L=(x1,y1,x2,y2,w)=>`<line x1="${S(x1)}" y1="${S(y1)}" x2="${S(x2)}" y2="${S(y2)}" stroke="var(--ink)" stroke-width="${S(w)}" stroke-linecap="square"/>`;
+  const båge=pts=>`<polyline points="${pts.map(([x,y])=>S(x)+','+S(y)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="${S(1.5)}"/>`;
+  return `<rect width="${SAL.w}" height="${SAL.h}" fill="var(--bg)"/>
+  <defs><pattern id="g" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="var(--line)" stroke-width="2"/></pattern></defs>
+  <rect x="${SAL.inre.x}" y="${SAL.inre.y}" width="${SAL.inre.x2-SAL.inre.x}" height="${SAL.inre.y2-SAL.inre.y}" fill="url(#g)"/>
+  ${SAL.spärr.map(z=>`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="#a3a3a3"/>`).join('')}
+  <polygon points="${SAL.scen.map(p=>p.join(',')).join(' ')}" fill="var(--red)" opacity=".12"/>
+  ${L(7,0,7,746,13)}${L(634,0,634,746,13)}${L(0,739,641,739,13)}
+  ${L(112,4,445,4,7)}${L(445,3,505,3,2)}${L(505,4,520,4,7)}${L(520,4,641,4,7)}
+  ${L(112,0,112,182,7)}${L(520,0,520,182,7)}${L(520,179,558,179,4)}${L(558,179,612,179,2)}${L(612,179,628,179,4)}
+  ${L(13,526,150,526,8)}${L(146,526,146,733,8)}${L(480,526,628,526,8)}${L(484,526,484,733,8)}
+  ${båge([[150,523],[200,488],[255,465],[315,457],[375,465],[432,488],[480,523]])}
+  ${båge([[160,535],[205,500],[258,479],[315,471],[372,479],[425,500],[470,535]])}
+  ${båge([[170,545],[210,515],[260,493],[315,486],[370,493],[422,515],[462,545]])}
+  <text x="${S(315)}" y="${S(640)}" text-anchor="middle" font-size="56" font-family="Barlow Condensed,Impact,sans-serif" fill="var(--red)">SCEN</text>
+  <text x="${S(61)}" y="${S(100)}" text-anchor="middle" font-size="24" fill="var(--mute)" transform="rotate(-90 ${S(61)} ${S(100)})">Korridor 1,4 m</text>
+  <text x="${SAL.inre.x2-14}" y="${S(510)}" text-anchor="end" font-size="26" fill="var(--mute)">Rutor = 1 × 1 m</text>`;
+}
+/* ---------- Förslag på möblering ---------- */
+const MAXGÄST=75,STOL=50; // STOL = fri yta för stolar mot väggar och spärrade ytor (cm)
+const KORRIDOR={x:0,y:0,w:S(116),h:S(186)};
+function fBox(s){return s.r?{x:s.x-RUND/2,y:s.y-RUND/2,w:RUND,h:RUND}:{x:s.x-s.w/2,y:s.y-s.h/2,w:s.w,h:s.h}}
+function fGap(a,b){if(a.r&&b.r)return Math.hypot(a.x-b.x,a.y-b.y)-RUND;const A=fBox(a),B=fBox(b);return Math.hypot(Math.max(0,A.x-(B.x+B.w),B.x-(A.x+A.w)),Math.max(0,A.y-(B.y+B.h),B.y-(A.y+A.h)))}
+function fOk(s,lagda,scen){
+  const B=fBox(s),I=SAL.inre;
+  if(B.x<I.x+STOL||B.x+B.w>I.x2-STOL||B.y<I.y+(väggOK&&!s.r&&s.o==='v'?0:STOL)||B.y+B.h>I.y2-STOL)return false;
+  for(const z of[...SAL.spärr,KORRIDOR]){const Z={x:z.x-STOL,y:z.y-STOL,w:z.w+2*STOL,h:z.h+2*STOL};if(B.x<Z.x+Z.w&&B.x+B.w>Z.x&&B.y<Z.y+Z.h&&B.y+B.h>Z.y)return false}
+  if(!scen){const m=STOL;for(let t=0;t<=1;t+=.1){for(const[x,y]of[[B.x-m+(B.w+2*m)*t,B.y+B.h+m],[B.x-m,B.y-m+(B.h+2*m)*t],[B.x+B.w+m,B.y-m+(B.h+2*m)*t]])if(iPoly([x,y],SAL.scen))return false}}
+  return lagda.every(p=>fGap(s,p)>=GAP-.5);
+}
+const dela=(n,b)=>Array.from({length:b},(_,i)=>Math.floor(n/b)+(i<n%b?1:0));
+const lång=(L,o)=>o==='v'?{w:LÅNG[1],h:LÅNG[0]*L,n:L,o}:{w:LÅNG[0]*L,h:LÅNG[1],n:L,o};
+const FRAM={x1:SAL.inre.x+STOL,x2:SAL.inre.x2-STOL,y1:SAL.inre.y+STOL,y2:S(523)-STOL};
+const SCENYTA={x1:S(150)+STOL,x2:S(480)-STOL,y1:S(530)+STOL,y2:SAL.inre.y2-STOL};
+// Jämnt fördelade mittpunkter för k föremål av storlek s på sträckan a–b
+function sprid(a,b,k,s){const fri=b-a-k*s;if(k<1||fri<(k-1)*GAP)return null;let g=fri/(k+1),m=g;if(g<GAP){g=GAP;m=(fri-(k-1)*GAP)/2}return Array.from({length:k},(_,i)=>a+m+s/2+i*(s+g))}
+// Bord i rader med start närmast scenen. form = runt bord eller ett avlångt bord på längden.
+function radForm(R,scen,lagda,behov,form){
+  if(behov<=0)return[];
+  const w=form.r?RUND:form.w,h=form.r?RUND:form.h,tak=h+GAP;let bäst=null;
+  for(let off=0;off<=200;off+=20){const rader=[];
+    for(let y=R.y1+h/2+off;y<=R.y2-h/2;y+=tak){let start=null,sista=null;
+      const avsluta=()=>{if(start!=null){const k=Math.floor((sista-start+w+GAP+.5)/(w+GAP));if(k>0)rader.push({y,a:start-w/2,b:sista+w/2,k});start=null}};
+      for(let x=R.x1+w/2;x<=R.x2-w/2;x+=10){if(fOk({...form,x,y},lagda,scen)){if(start==null)start=x;sista=x}else avsluta()}avsluta()}
+    const tot=rader.reduce((s,r)=>s+r.k,0);if(!bäst||tot>bäst.tot)bäst={tot,rader}}
+  const ut=[];let kvar=behov;
+  for(const r of bäst?bäst.rader:[]){if(kvar<=0)break;const n=Math.min(r.k,kvar),xs=sprid(r.a,r.b,n,w);if(!xs)continue;
+    const nya=xs.map(x=>({...form,x,y:r.y}));if(nya.every((s,i)=>fOk(s,[...lagda,...ut,...nya.slice(0,i)],scen))){ut.push(...nya);kvar-=n}}
+  return ut;
+}
+// Ledig sträcka för ett avlångt bord längs en rad (h) eller kolumn (v) inom ytan R
+function spann(o,pos,R,scen){
+  let bäst=null,start=null,sista=null;
+  const a=o==='h'?R.x1:R.y1,b=o==='h'?R.x2:R.y2;
+  for(let t=a;t<=b;t+=10){const s=o==='h'?{...lång(1,'h'),x:t,y:pos}:{...lång(1,'v'),x:pos,y:t};
+    if(fOk(s,[],scen)){if(start==null)start=t;sista=t}else if(start!=null){if(!bäst||sista-start>bäst[1]-bäst[0])bäst=[start,sista];start=null}}
+  if(start!=null&&(!bäst||sista-start>bäst[1]-bäst[0]))bäst=[start,sista];
+  if(!bäst)return null;const L=bäst[1]-bäst[0]+LÅNG[0];return{mitt:(bäst[0]+bäst[1])/2,start:bäst[0]-LÅNG[0]/2,plats:Math.floor((L+.5)/LÅNG[0])};
+}
+function linjeAlt(o){
+  const tak=LÅNG[1]+GAP,lin=[];
+  if(o==='h'){for(let y=FRAM.y1+LÅNG[1]/2;y<=FRAM.y2-LÅNG[1]/2;y+=tak)lin.push({p:y,o})}
+  else{const m=Math.floor((FRAM.x2-FRAM.x1-LÅNG[1])/tak)+1,x0=(FRAM.x1+FRAM.x2)/2-(m-1)*tak/2,c=(FRAM.x1+FRAM.x2)/2;
+    Array.from({length:m},(_,i)=>x0+i*tak).sort((a,b)=>Math.abs(a-c)-Math.abs(b-c)).forEach(x=>lin.push({p:x,o}))}
+  const fram=lin.map(l=>({...l,scen:false,...(spann(l.o,l.p,FRAM,false)||{plats:0})}));
+  const sy=(SCENYTA.y1+SCENYTA.y2)/2,sc={p:sy,o:'h',scen:true,...(spann('h',sy,SCENYTA,true)||{plats:0})};
+  return[...fram,sc].filter(l=>l.plats>0);
+}
+function byggLinjer(lin,n){
+  const antal=lin.map(()=>0);let kvar=n;
+  while(kvar>0){let i=-1;lin.forEach((l,j)=>{if(antal[j]<l.plats&&(i<0||antal[j]<antal[i]))i=j});if(i<0)return null;antal[i]++;kvar--}
+  return lin.map((l,j)=>antal[j]?(l.o==='h'?{...lång(antal[j],'h'),x:l.mitt,y:l.p}:{...lång(antal[j],'v'),x:l.p,y:l.start+antal[j]*LÅNG[0]/2}):null).filter(Boolean);
+}
+const påScen=l=>l.filter(t=>iPoly([t.x,t.y],SAL.scen)).length;
+const motVägg=s=>!s.r&&fBox(s).y<SAL.inre.y+STOL-1;
+const platserLång=r=>r.reduce((t,s)=>t+6*s.n+(motVägg(s)?1:2),0);
+let väggOK=false;
+function långbord(g){
+  let bäst=null;const poäng=r=>r?r.kvar*100+påScen(r.lagda)*10+r.lagda.length*.01:1e9;
+  for(const v of[false,true]){väggOK=v;FRAM.y1=SAL.inre.y+(v?0:STOL);const r=långbordV(g);if(r&&(!bäst||poäng(r)<poäng(bäst)))bäst={...r,lagda:r.lagda.map(t=>({...t}))}}
+  väggOK=false;FRAM.y1=SAL.inre.y+STOL;return bäst;
+}
+function långbordV(g){
+  const alt=[];
+  for(const o of['v','h']){const lin=linjeAlt(o);
+    const urval=[];for(let m=1;m<1<<Math.min(lin.length,8);m++){const L=lin.filter((_,i)=>m>>i&1);urval.push({L,u:L.length,idx:lin.reduce((t,_,i)=>t+(m>>i&1?i:0),0)})}
+    urval.sort((a,b)=>(a.u-b.u)||(a.idx-b.idx));
+    for(const {L,u} of urval){const n=Math.max(u,Math.ceil((g-2*u)/6));
+      if(n<=MAXLÅNG&&n<=L.reduce((s,l)=>s+l.plats,0)){const r=byggLinjer(L,n);if(r&&platserLång(r)>=g){alt.push({r,u,scen:L.some(l=>l.scen)});break}}}}
+  if(alt.length)return{lagda:alt.sort((a,b)=>(a.scen-b.scen)||(a.u-b.u))[0].r,kvar:0};
+  // Alla avlånga bord räcker inte: använd så många som får plats och fyll på med runda bord
+  let bäst=null;const poäng=r=>r.kvar*100+påScen(r.lagda);
+  for(const o of['v','h']){const lin=linjeAlt(o);
+    for(let m=1;m<1<<Math.min(lin.length,8);m++){const L=lin.filter((_,i)=>m>>i&1),n=Math.min(MAXLÅNG,L.reduce((s,l)=>s+l.plats,0));if(n<MAXLÅNG&&L.length<lin.length)continue;
+      const r=byggLinjer(L,n);if(r){const res=fyllÖar(g-platserLång(r),r);if(!bäst||poäng(res)<poäng(bäst))bäst=res}}}
+  const öar=fyllÖar(g,[]);if(!bäst||poäng(öar)<poäng(bäst))bäst=öar;
+  return bäst;
+}
+const antalRunda=l=>l.filter(s=>s.r).length,antalLång=l=>l.filter(s=>!s.r).reduce((t,s)=>t+s.n,0);
+// Packar rader från bakväggen mot scenen. Varje rad får den bordstyp som ger flest bord.
+function radSträckor(R,scen,lagda,form,y){
+  const w=form.r?RUND:form.w,ut=[];let start=null,sista=null;
+  const avsluta=()=>{if(start!=null){const k=Math.floor((sista-start+w+GAP+.5)/(w+GAP));if(k>0)ut.push({y,a:start-w/2,b:sista+w/2,k,form});start=null}};
+  for(let x=R.x1+w/2;x<=R.x2-w/2;x+=10){if(fOk({...form,x,y},lagda,scen)){if(start==null)start=x;sista=x}else avsluta()}avsluta();return ut;
+}
+function packaGolv(lagda,behov,maxR,maxE){
+  const R=FRAM,former=[{r:true},lång(1,'h'),lång(1,'v')],cache=new Map();let bäst=null;
+  const rad=(f,y)=>{const k=f.r?'r':f.o;const key=k+Math.round(y);if(!cache.has(key))cache.set(key,radSträckor(R,false,lagda,f,y));return cache.get(key)};
+  const värdera=rader=>{let r=0,e=0;rader.forEach(s=>s.form.r?r+=s.k:e+=s.k);const eff=Math.min(r,maxR)+Math.min(e,maxE);return Math.min(eff,behov)*100+Math.min(r,maxR,behov)};
+  const sök=(y,rader,djup)=>{const v=värdera(rader);if(!bäst||v>bäst.v)bäst={v,rader};if(djup>=5)return;
+    for(const f of former){const h=f.r?RUND:f.h,yc=y+h/2;if(yc+h/2>R.y2)continue;const s=rad(f,yc);sök(yc+h/2+GAP,[...rader,...s],djup+1)}};
+  for(const off of[0,40,80,120])sök(R.y1+off,[],0);
+  const ut=[];let kvar=behov,rR=maxR,rE=maxE;
+  for(const s of bäst.rader){if(kvar<=0)break;const max=s.form.r?rR:rE,n=Math.min(s.k,max,kvar);if(n<=0)continue;
+    const xs=sprid(s.a,s.b,n,s.form.r?RUND:s.form.w);if(!xs)continue;const nya=xs.map(x=>({...s.form,x,y:s.y}));
+    if(nya.every((t,i)=>fOk(t,[...lagda,...ut,...nya.slice(0,i)],false))){ut.push(...nya);kvar-=n;s.form.r?rR-=n:rE-=n}}
+  return ut;
+}
+function fyllÖar(platser,lagda){
+  let alla=[...lagda],kvar=platser;if(kvar<=0)return{lagda:alla,kvar:0};
+  const golv=packaGolv(alla,Math.ceil(kvar/8),MAXRUND-antalRunda(alla),MAXLÅNG-antalLång(alla));alla.push(...golv);kvar-=8*golv.length;
+  // Får inte alla plats på golvet: använd scenen
+  for(const f of[lång(1,'h'),lång(1,'v'),{r:true}]){if(kvar<=0)break;const max=f.r?MAXRUND-antalRunda(alla):MAXLÅNG-antalLång(alla);
+    const nya=radForm(SCENYTA,true,alla,Math.min(max,Math.ceil(kvar/8)),f);alla.push(...nya);kvar-=8*nya.length}
+  return{lagda:alla,kvar:Math.max(0,kvar)};
+}
+const platserAlla=l=>l.reduce((t,s)=>t+(s.r?8:6*s.n+(motVägg(s)?1:2)),0);
+function egnaÖar(g){
+  let bäst=null;const poäng=r=>r.kvar*100+påScen(r.lagda)*10+r.lagda.length*.01;
+  for(const v of[false,true]){väggOK=v;FRAM.y1=SAL.inre.y+(v?0:STOL);
+    let mål=g,r=null;for(let i=0;i<4;i++){r=fyllÖar(mål,[]);const k=g-platserAlla(r.lagda);r.kvar=Math.max(0,k);if(k<=0)break;mål+=k}
+    if(!bäst||poäng(r)<poäng(bäst))bäst={...r,lagda:r.lagda.map(t=>({...t}))}}
+  väggOK=false;FRAM.y1=SAL.inre.y+STOL;return bäst;
+}
+function förslag(g,typ){return typ==='lång'?långbord(g):egnaÖar(g)}
+function tillBord(lagda){return lagda.flatMap(s=>{if(s.r)return[{r:true,x:s.x,y:s.y,rot:0}];
+  const B=fBox(s);return Array.from({length:s.n},(_,i)=>s.o==='v'?{r:false,x:s.x,y:B.y+LÅNG[0]*(i+.5),rot:90}:{r:false,x:B.x+LÅNG[0]*(i+.5),y:s.y,rot:0})})}
+function visaFörslag(klar){
+  const senast=store.get('förslag',{g:40,typ:'lång'});
+  const m=document.createElement('div');m.className='modal';m.innerHTML=`<form class="dlg" novalidate>
+   <h2>Förslag på möblering</h2>
+   <label class="fld">Antal gäster (max ${MAXGÄST})<input id="fg" type="number" inputmode="numeric" min="1" max="${MAXGÄST}" value="${senast.g}" required></label>
+   <fieldset><legend>Hur vill ni sitta?</legend>
+    <label class="val"><input type="radio" name="typ" value="lång" ${senast.typ==='lång'?'checked':''}><span><b>Långbord</b>Rektangulära bord ihop i rader. Max ${MAXLÅNG} bord.</span></label>
+    <label class="val"><input type="radio" name="typ" value="öar" ${senast.typ==='öar'?'checked':''}><span><b>Egna öar</b>Fristående bord – upp till ${MAXRUND} runda och resten rektangulära.</span></label>
+   </fieldset>
+   <p class="fel" id="ffel" hidden></p>
+   <p class="liten">Förslaget ersätter er nuvarande plan. Borden placeras med minst 1 meter mellan sig och borden ställs från bakväggen mot scenen.</p>
+   <div class="knappar"><button type="button" class="btn ghost" id="fav">Avbryt</button><button class="btn" type="submit">Möblera</button></div></form>`;
+  document.body.append(m);const inp=m.querySelector('#fg');inp.focus();inp.select();
+  const stäng=()=>m.remove();
+  m.querySelector('#fav').onclick=stäng;m.onclick=e=>{if(e.target===m)stäng()};
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')stäng()});
+  m.querySelector('form').onsubmit=e=>{e.preventDefault();const g=+inp.value,typ=m.querySelector('input[name=typ]:checked').value,fel=m.querySelector('#ffel');
+    if(!Number.isInteger(g)||g<1||g>MAXGÄST){fel.textContent=`Skriv ett antal mellan 1 och ${MAXGÄST}.`;fel.hidden=false;inp.focus();return}
+    store.set('förslag',{g,typ});const r=förslag(g,typ);
+    if(!r||!r.lagda.length){fel.textContent='Det gick inte att ta fram ett förslag. Prova det andra alternativet.';fel.hidden=false;return}
+    stäng();klar(tillBord(r.lagda),g,typ,Math.floor(r.kvar))};
+}
+/* Spara planen som PNG-bild */
+function planBild(svg,text){
+  const kopia=svg.cloneNode(true),cs=getComputedStyle(document.documentElement);
+  // CSS-variabler fungerar inte i en fristående bild: byt mot färdiga färger
+  let xml=new XMLSerializer().serializeToString(kopia).replace(/var\((--[\w-]+)\)/g,(_,v)=>cs.getPropertyValue(v).trim()||'#000');
+  if(!/xmlns=/.test(xml))xml=xml.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');xml=xml.replace('<svg','<svg font-family="Barlow,Arial,sans-serif"');
+  const vb=svg.viewBox.baseVal,skala=1600/vb.width,W=1600,H=Math.round(vb.height*skala),top=150,bot=70;
+  return new Promise((ok,fel)=>{const img=new Image();
+    img.onload=()=>{const c=document.createElement('canvas');c.width=W+80;c.height=H+top+bot;const g=c.getContext('2d');
+      g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      g.fillStyle='#c8000a';g.font='bold 64px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText('Buratino – möbleringsplan',40,82);
+      g.fillStyle='#1b1414';g.font='32px Barlow,Arial,sans-serif';g.fillText(text,40,128);
+      g.drawImage(img,40,top,W,H);
+      g.fillStyle='#6b5f5c';g.font='26px Barlow,Arial,sans-serif';g.fillText('Rutor = 1 × 1 m · Grå ytor är spärrade · '+new Date().toLocaleDateString('sv-SE'),40,top+H+48);
+      c.toBlob(b=>b?ok(b):fel(new Error('bild')),'image/png')};
+    img.onerror=fel;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)});
+}
+async function laddaNer(svg,text){
+  if(!bord.length)return toast('Lägg till några bord först');
+  const namn='buratino-mobleringsplan.png';let blob;
+  try{blob=await planBild(svg,text)}catch(e){return toast('Det gick inte att skapa bilden – ta en skärmdump i stället')}
+  let dl=null;try{dl=window.claude?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null}catch(e){}
+  if(dl){try{await dl.save({filename:namn,data:blob});toast('Planritningen är sparad')}catch(e){if(e&&e.code!=='declined')toast('Det gick inte att spara här – ta en skärmdump i stället')}return}
+  // Vanlig webbsida (t.ex. buratino.se): dela på mobilen eller ladda ner
+  const fil=new File([blob],namn,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[fil]})){await navigator.share({files:[fil],title:'Möbleringsplan'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=namn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function renderPlan(){
+  nav.hidden=true;
+  app.innerHTML=`${banner('plan','Möbleringsplan','Lägg till bord, dra dem på plats och tryck på ett bord för att välja det. Spara planen med knappen under kartan.')}
+  <button class="btn förslag" id="fbtn">${ic('magic')}Ge förslag på bästa möblering</button>
+  <p class="liten" id="fsum" hidden></p>
+  <div class="planwrap"><svg id="plan" viewBox="0 0 ${SAL.w} ${SAL.h}" role="img" aria-label="Karta över stora salen på Buratino"></svg></div>
+  <div class="stats" id="stats"></div>
+  <button class="btn ghost ladda" id="ladda">${ic('dl')}Ladda ner planritningen</button>
+  <div class="note tip" style="margin-top:14px"><b>Regler i stora salen</b>Mer än 1 meter mellan borden. Grå ytor är spärrade. Det går bra att möblera på scenen. Runt bord: 120 cm, 6–8 personer. Avlångt bord: 182 × 76 cm, 6 personer (8 med kortändarna). Det finns 4 runda och 10 avlånga bord.</div>
+  <div class="note tip" style="margin-top:10px"><b>Långbord</b>Dra avlånga bord kant i kant – de fäster i varandra och blir ett långbord. Mellan borden i ett långbord gäller inte 1-metersregeln.</div>
+  <div class="planbar" id="planbar">
+    <button class="pbtn" id="rot" aria-label="Rotera bordet">${ic('rot')}<span>Rotera</span></button>
+    <button class="pbtn" id="addL" aria-label="Skapa avlångt bord">${ic('rect')}<span>Avlångt</span></button>
+    <button class="pbtn" id="addR" aria-label="Skapa runt bord">${ic('circ')}<span>Runt</span></button>
+    <button class="pbtn" id="del" aria-label="Radera valt bord">${ic('trash')}<span>Radera</span></button>
+    <button class="pbtn" id="clr" aria-label="Töm planen">${ic('clear')}<span>Töm</span></button>
+  </div>`;
+  const svg=document.getElementById('plan');
+  const draw=()=>{
+    const G=grupper(),fel=new Set();
+    bord.forEach((a,i)=>{if(spärrad(a))fel.add(i);bord.forEach((b,j)=>{if(j<=i)return;const[ox,oy]=överlapp(a,b);
+      if((ox>1&&oy>1&&!(a.r||b.r))||(G[i]!==G[j]&&gap(a,b)<GAP-.5)){fel.add(i);fel.add(j)}})});
+    const lag={};bord.forEach((b,i)=>(lag[G[i]]??=[]).push(i));
+    const ram=ids=>{const bx=ids.map(i=>bbox(bord[i])),x=Math.min(...bx.map(b=>b.x)),y=Math.min(...bx.map(b=>b.y)),x2=Math.max(...bx.map(b=>b.x+b.w)),y2=Math.max(...bx.map(b=>b.y+b.h));return{x,y,w:x2-x,h:y2-y,rak:Math.abs(bx.reduce((s,b)=>s+b.w*b.h,0)-(x2-x)*(y2-y))<5}};
+    const lång=Object.values(lag).filter(l=>l.length>1);
+    svg.innerHTML=ritning()+bord.map((b,i)=>{const c=fel.has(i)?'#e0303a':'var(--ink)',f=i===valt?'var(--red)':(fel.has(i)?'#ffd9db':'var(--card)'),sw=i===valt?10:6;
+      return b.r?`<circle data-i="${i}" cx="${b.x}" cy="${b.y}" r="${RUND/2}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`
+      :(lag[G[i]].length>1&&ram(lag[G[i]]).rak?`<rect data-i="${i}" x="${bbox(b).x}" y="${bbox(b).y}" width="${bbox(b).w}" height="${bbox(b).h}" fill="${f}" stroke="${fel.has(i)?c:'var(--mute)'}" stroke-width="${fel.has(i)?sw:2}" stroke-dasharray="${fel.has(i)?'':'8 8'}"/>`
+      :`<rect data-i="${i}" x="${bbox(b).x}" y="${bbox(b).y}" width="${bbox(b).w}" height="${bbox(b).h}" rx="6" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`)}).join('')
+      +lång.map(l=>{const r=ram(l);return r.rak?`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="none" stroke="${l.some(i=>fel.has(i))?'#e0303a':'var(--ink)'}" stroke-width="6" pointer-events="none"/>`:''}).join('');
+    let lo=0,hi=0;Object.values(lag).forEach(l=>{if(bord[l[0]].r){lo+=6;hi+=8;return}const r=ram(l),L=Math.max(r.w,r.h),K=Math.min(r.w,r.h);lo+=2*Math.floor(L/60);hi+=2*Math.floor(L/60)+2*Math.floor(K/60)});
+    document.getElementById('stats').innerHTML=`<span><b>${bord.filter(b=>b.r).length}</b> av ${MAXRUND} runda</span><span><b>${bord.filter(b=>!b.r).length}</b> av ${MAXLÅNG} avlånga</span>${lång.length?`<span><b>${lång.length}</b> långbord</span>`:''}<span><b>${lo}${hi>lo?'–'+hi:''}</b> platser</span>${fel.size?`<span class="bad">${fel.size} bord står för tätt eller spärrat</span>`:''}`;
+    store.set('plan2',bord);
+  };
+  const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{const i=e.target.dataset?.i;if(i==null){valt=null;draw();return}e.preventDefault();valt=+i;const p=pt(e);drag={dx:p.x-bord[valt].x,dy:p.y-bord[valt].y};svg.setPointerCapture(e.pointerId);draw()});
+  svg.addEventListener('pointermove',e=>{if(!drag||valt==null)return;const p=pt(e);bord[valt].x=Math.max(60,Math.min(SAL.w-60,Math.round((p.x-drag.dx)/10)*10));bord[valt].y=Math.max(60,Math.min(SAL.h-60,Math.round((p.y-drag.dy)/10)*10));snäpp(bord[valt]);draw()});
+  const släpp=()=>drag=null;svg.addEventListener('pointerup',släpp);svg.addEventListener('pointercancel',släpp);
+  const ok=n=>!spärrad(n)&&bord.every(b=>gap(n,b)>=GAP-.5);
+  const add=r=>{let n=null;
+    sök:for(let y=SAL.inre.y+100;y<SAL.inre.y2;y+=20)for(let x=SAL.inre.x+100;x<SAL.inre.x2;x+=20){const c={r,x,y,rot:0};if(ok(c)){n=c;break sök}}
+    if(!n){n={r,x:S(315),y:S(300),rot:0};toast('Det finns ingen ledig plats – flytta eller radera ett bord')}
+    bord.push(n);valt=bord.length-1;draw()};
+  document.getElementById('addR').onclick=()=>{if(bord.filter(b=>b.r).length>=MAXRUND)return toast(`Det finns bara ${MAXRUND} runda bord`);add(true)};document.getElementById('addL').onclick=()=>{if(bord.filter(b=>!b.r).length>=MAXLÅNG)return toast(`Det finns bara ${MAXLÅNG} avlånga bord`);add(false)};
+  document.getElementById('rot').onclick=()=>{if(valt==null)return toast('Tryck på ett bord först');if(bord[valt].r)return toast('Runda bord behöver inte roteras');bord[valt].rot=(bord[valt].rot+90)%180;draw()};
+  document.getElementById('del').onclick=()=>{if(valt==null)return toast('Tryck på ett bord först');bord.splice(valt,1);valt=null;draw()};
+  document.getElementById('fbtn').onclick=()=>visaFörslag((nya,g,typ,saknas)=>{bord=nya;valt=null;draw();
+    const G=grupper(),st={};bord.forEach((b,i)=>{if(!b.r)st[G[i]]=(st[G[i]]||0)+1});const lb=Object.values(st).filter(n=>n>1),en=Object.values(st).filter(n=>n===1).length,run=bord.filter(b=>b.r).length,sum=document.getElementById('fsum');
+    sum.textContent=`Förslag för ${g} gäster: `+[lb.length?`${lb.length} långbord (${lb.join(' + ')} bord)`:'',en?`${en} fristående avlånga bord`:'',run?`${run} runda bord`:''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' och $1')+'. '+(saknas>0?`Med 1 meter mellan borden får inte alla plats – det saknas ungefär ${saknas} platser. Prova det andra alternativet eller färre gäster.`:'Dra borden om ni vill ändra.');sum.classList.toggle('varning',saknas>0);sum.hidden=false;
+    svg.scrollIntoView({behavior:'smooth',block:'center'})});
+  document.getElementById('ladda').onclick=()=>laddaNer(svg,document.getElementById('stats').innerText.replace(/\n/g,' · '));
+  let armed=false;const clr=document.getElementById('clr');clr.onclick=()=>{const sp=clr.querySelector('span');if(!armed){armed=true;sp.textContent='Säker?';setTimeout(()=>{armed=false;sp.textContent='Töm'},3000);return}bord=[];valt=null;draw();sp.textContent='Töm';armed=false};
+  draw();
+}
+
+/* ===================== Timer ===================== */
+function timer(min){const end=Date.now()+min*60000;toast(`Timer startad: ${min} minuter`);
+  const t=setInterval(()=>{if(Date.now()>=end){clearInterval(t);toast(`${min} minuter har gått – diskmaskinen är uppvärmd!`);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}},1000)}
+
+/* ===================== Routing ===================== */
+function route(){
+  const h=location.hash.slice(1);cur=null;scrollTo(0,0);
+  if(!h)renderHome();else if(SEKTIONER[h])renderGuide(h);else if(h==='paket')renderPaket();else if(h==='kontakt')renderKontakt();else if(h==='plan')renderPlan();else if(h==='stad')renderStäd();else renderHome();
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;if(!g.dataset.go)route();return}
+  const t=e.target.closest('[data-timer]');if(t)timer(+t.dataset.timer)});
+document.getElementById('home').onclick=()=>{location.hash='';route()};
+addEventListener('hashchange',route);
+route();
+
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
