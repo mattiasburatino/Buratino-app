@@ -88,6 +88,7 @@ header.top .logo img{height:36px;width:auto;display:block}
 .wifi{display:flex;gap:14px;align-items:center}
 .wifi .ik{flex:none;width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center}
 .wifi .ik svg{width:24px;height:24px}
+.visalosen{font:600 15px/1 Barlow,sans-serif;color:var(--red);background:#fff;border:1.5px solid var(--red);border-radius:999px;padding:7px 14px;cursor:pointer;margin-left:4px;vertical-align:middle}
 .wifi code{font:700 20px/1 Barlow,sans-serif;color:var(--red)}
 .fot{margin-top:30px;padding:22px 0 0;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px}
 
@@ -240,7 +241,7 @@ kok: {namn:"Kök & städ", kort:"Disk, kyl och städning", ikon:"cup", steg:[
 ]},
 disk: {namn:"Diskmaskin", kort:"Starta, diska, töm", ikon:"dish", steg:[
  {t:"Starta maskinen", plats:"Köket", b:["Kontrollera att silen och plaströret (stoppet) sitter i botten.","Stäng luckan och tryck på knapp 1 (På/Av).","Vänta ca 15 minuter medan den värms upp. Diskmedel doseras automatiskt."], knapp:{text:"Starta 15-minuterstimer", timer:15}, bild:{src:"img/disk-knappar.jpg", alt:"Diskmaskinens tre knappar: 1 På/Av, 2 Start och 3 Program", w:900, h:374}},
- {t:"Förbered disken", b:["Skölj och skrapa bort alla matrester.","Ställ disken i korgen – överfyll inte."], warn:"Matrester täpper till silen.", bild:{src:"img/disk-korg.jpg", alt:"Diskkorg med tallrikar ställda på högkant, glas upp och ner och bestick i bestickkorgen", w:900, h:528}},
+ {t:"Skölj disken riktigt noga", b:["En industridiskmaskin är inte som en diskmaskin hemma. Den diskar på ett par minuter med hett vatten och hinner inte lösa upp mat som sitter fast.","Skölj varje tallrik, skål och bestick under kranen innan den går in – ingen sås, inga matrester och inget som har klistrat fast.","Häll ur och skölj muggar och glas så att inga kafferester finns kvar i botten.","Ställ disken i korgen – överfyll inte."], warn:"Disk med rester blir inte ren. Resterna täpper dessutom till silen och smutsar ner vattnet, så att all disk efteråt också blir sämre.", bild:{src:"img/disk-korg.jpg", alt:"Diskkorg med tallrikar ställda på högkant, glas upp och ner och bestick i bestickkorgen", w:900, h:528}},
  {t:"Diska", b:["Knapp 3 väljer program: lampa släckt = kort (ca 2 min), tänd = långt (ca 3 min).","Skjut in korgen, stäng luckan och tryck på knapp 2.","Öppna försiktigt när den är klar – ångan är het. Upprepa för nästa korg."], bild:{src:"img/disk-knappar.jpg", alt:"Diskmaskinens tre knappar: 1 På/Av, 2 Start och 3 Program", w:900, h:374}},
  {t:"Stäng av och töm", b:["Tryck på knapp 1 och öppna luckan.","Dra ut plaströret i botten och låt vattnet rinna ut."], warn:"Vattnet kan vara mycket varmt.", bild:{src:"img/disk-sil.jpg", alt:"Botten av diskmaskinen med den runda silen och plaströret (stoppet) som sticker upp i mitten", w:900, h:876}},
  {t:"Rengör silen", b:["Ta ur silen och skölj den ren.","Kontrollera att inga matrester finns kvar i hålet i botten.","Sätt tillbaka silen och sedan plaströret.","Lämna luckan på glänt så att maskinen torkar."], knapp:{text:"Visa hela manualen", bild:"manual-diskmaskin.jpg"}, bild:{src:"img/disk-botten.jpg", alt:"Botten av diskmaskinen med silen och plaströret borttagna – det runda hålet där de sitter är inringat", w:900, h:457}},
@@ -336,10 +337,12 @@ function renderHome(){
   <div class="tiles" id="rutor">
    <button class="tile viktig" data-go="fore"><span class="ik">!</span><span><strong>Läs innan ni kommer</strong><span>Dörren, volymen och soporna</span></span></button>
    ${tiles.map(([k,n,t,i])=>`<button class="tile" data-go="${k}"><span class="ik">${ic(i)}</span><span><strong>${n}</strong><span>${t}</span></span></button>`).join('')}</div>
-  ${KONTAKT.wifiLosen?`<div class="info wifi"><span class="ik">${ic('wifi')}</span><div><b>Wi-Fi</b><br>${KONTAKT.wifiNamn?'Nätverk: '+esc(KONTAKT.wifiNamn)+'<br>':''}Lösenord: <code>${esc(KONTAKT.wifiLosen)}</code></div></div>`:''}
+  ${KONTAKT.wifiLosen?`<div class="info wifi"><span class="ik">${ic('wifi')}</span><div><b>Wi-Fi</b><br>${KONTAKT.wifiNamn?'Nätverk: '+esc(KONTAKT.wifiNamn)+'<br>':''}Lösenord: <button class="visalosen" id="visalosen" type="button">Visa lösenord</button></div></div>`:''}
   <div class="info" id="install"><b>Lägg appen på hemskärmen</b><br>iPhone: dela-ikonen i Safari → ”Lägg till på hemskärmen”. Android: menyn ⋮ → ”Installera app”.</div>
   <footer class="fot">Priser, regler och kontaktuppgifter finns alltid aktuellt på <a href="${W}" target="_blank" rel="noopener">buratino.se</a>.</footer>`;
   if(matchMedia('(display-mode: standalone)').matches) document.getElementById('install').remove();
+  const vl=document.getElementById('visalosen');
+  if(vl)vl.onclick=()=>{const c=document.createElement('code');c.textContent=KONTAKT.wifiLosen;vl.replaceWith(c)};
   kopplaSök();
 }
 
@@ -358,7 +361,7 @@ function byggIndex(){
    ["kontakt","Kontakt","Hjälp och felsökning om något inte fungerar.","kontakt hjälp felsökning ring mejl telefon problem fungerar inte"],
    ["stad","Städlista","Bocka av städningen innan ni går.","städ städning städlista checklista avslut gå hem sopor"]
   ].forEach(([till,titel,utdrag,ord])=>ix.push({till,steg:-1,sektion:'Sida',titel,utdrag,text:norm(titel+' '+utdrag+' '+ord)}));
-  if(KONTAKT.wifiLosen)ix.push({till:'',steg:-1,sektion:'Startsidan',titel:'Wi-Fi',utdrag:'Lösenord: '+KONTAKT.wifiLosen,text:norm('wifi wi-fi trådlöst internet nätverk lösenord '+KONTAKT.wifiLosen)});
+  if(KONTAKT.wifiLosen)ix.push({till:'',steg:-1,sektion:'Startsidan',titel:'Wi-Fi',utdrag:'Tryck på Visa lösenord på startsidan.',text:norm('wifi wi-fi trådlöst internet nätverk lösenord')});
   return ix;
 }
 function sök(q){
