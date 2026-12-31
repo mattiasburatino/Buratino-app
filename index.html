@@ -794,7 +794,7 @@ function renderUtrustning(){
 function bandBehov(d){
   const r={kan:0,sang:0,forst:0,bles:0,di:0,stativ:0,trummis:null};
   d.med.slice(0,d.antal).forEach(m=>{
-    const i=m.i||'sang';
+    const i=m.i;if(!i)return;
     if(i==='sang'||m.s){r.sang++;r.kan++}
     if(KAN_LINEA.includes(i)){if(ljudväg(m)==='mic')r.forst++;else r.di++;r.kan++}
     if(i==='strak'){r.di++;r.kan++}
@@ -810,7 +810,7 @@ function bandBehov(d){
 
 // Kanallista: vad som går in i vilken kanal
 function kanalLista(d){const ut=[];let n=0;const ny=(vad,vem)=>ut.push([++n,vad,vem]);
-  d.med.slice(0,d.antal).forEach((m,x)=>{const i=m.i||'sang',vem=m.n||T('Medlem ','Member ')+(x+1),extra=m.a?` (${m.a})`:'';
+  d.med.slice(0,d.antal).forEach((m,x)=>{const i=m.i;if(!i)return;const vem=m.n||T('Medlem ','Member ')+(x+1),extra=m.a?` (${m.a})`:'';
     if(i==='trummor'){ny(T('Baskagge','Kick drum'),vem);ny(T('Virvel','Snare'),vem);ny(T('Tom','Tom'),vem);ny(T('Golvtom','Floor tom'),vem);ny(T('Överhäng vänster','Overhead left'),vem);ny(T('Överhäng höger','Overhead right'),vem)}
     else if(KAN_LINEA.includes(i))ny(instrNamn(i).replace(T(' med förstärkare',' with amp'),'')+', '+(ljudväg(m)==='mic'?T('mickad förstärkare','miked amp'):T('linebox','DI box')),vem);
     else if(i==='keys'){ny(instrNamn(i)+T(' vänster',' left'),vem);ny(instrNamn(i)+T(' höger',' right'),vem)}
@@ -827,7 +827,7 @@ function bandText(d){
   return [T('BANDETS BEHOV PÅ BURATINO','WHAT THE BAND NEEDS AT BURATINO'),
    rad(T('Band','Band'),d.namn),rad(T('Datum','Date'),d.datum),rad(T('Tider','Times'),tid),rad(T('Kontakt','Contact'),[d.kontakt,d.tel].filter(Boolean).join(', ')),'',
    `${T('Antal bandmedlemmar','Band members')}: ${d.antal}`,
-   ...d.med.slice(0,d.antal).map((m,i)=>`${i+1}. ${m.n?m.n+', ':''}${instrNamn(m.i||'sang')}${m.a?' ('+m.a+')':''}${KAN_LINEA.includes(m.i)?', '+(ljudväg(m)==='mic'?T('micka förstärkaren','mic the amp'):T('kan linas','can be DI\'d')):''}${m.s&&m.i!=='sang'?T(' + sång',' + vocals'):''}`),
+   ...d.med.slice(0,d.antal).map((m,i)=>`${i+1}. ${m.n?m.n+', ':''}${m.i?instrNamn(m.i):T('Instrument inte valt','Instrument not chosen')}${m.a?' ('+m.a+')':''}${KAN_LINEA.includes(m.i)?', '+(ljudväg(m)==='mic'?T('micka förstärkaren','mic the amp'):T('kan linas','can be DI\'d')):''}${m.s&&m.i!=='sang'?T(' + sång',' + vocals'):''}`),
    `${T('Trummisen sjunger','The drummer sings')}: ${harTrummis?(r.trummis?T('Ja','Yes'):T('Nej','No')):T('Ingen trummis','No drummer')}`,'',
    T('KANALLISTA','INPUT LIST'),...kanalLista(d).map(([n,v,w])=>`${n}. ${v}${w?' ('+w+')':''}`),'',
    T('Uppskattat behov:','Estimated needs:'),
