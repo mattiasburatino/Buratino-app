@@ -54,6 +54,21 @@ header.top .logo img{height:36px;width:auto;display:block}
 .hem{text-align:center;padding:20px 0 4px}
 .hem img{width:min(260px,62vw);height:auto}
 .hem p{margin:10px auto 0;color:var(--mute);max-width:36ch}
+[hidden]{display:none!important}
+.sok{position:relative;margin-top:14px}
+.sok svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute);pointer-events:none}
+.sok input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 40px 13px 44px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(80,20,20,.15);-webkit-appearance:none;appearance:none}
+.sok input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,0,10,.15)}
+.sok input::-webkit-search-cancel-button{display:none}
+.sok .rensa{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:22px;color:var(--mute);width:34px;height:34px;cursor:pointer}
+.traffar{display:grid;gap:8px;margin-top:12px}
+.traff{border-radius:14px;border:1px solid var(--line);background:#fff;padding:11px 14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;width:100%}
+.traff small{display:block;color:var(--red);font-weight:600;font-size:13px}
+.traff strong{display:block;font-size:17px}
+.traff span{display:block;color:var(--mute);font-size:14px;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ingen{color:var(--mute);margin:14px 2px}
+.punkt{scroll-margin-top:76px}
+.punkt.markerad{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,0,10,.15);transition:box-shadow .3s}
 .tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
 @media(min-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -178,7 +193,7 @@ const KONTAKT = {wifiNamn: "", wifiLosen: "surfafritt"};
 
 const SEKTIONER = {
 fore: {namn:"Läs innan du kommer", kort:"Regler för kvällen", ikon:"info", steg:[
- {t:"Välkommen till Buratino!", b:"Här går vi igenom lokalen steg för steg – larm, belysning, ljud, kök och utrustning. Läs gärna igenom allt innan ni kommer."},
+ {t:"Välkommen till Buratino!", b:"Här är det viktigaste att veta innan ni kommer: vad som gäller för dörren, volymen och soporna. Hur larm, ljus, ljud och kök fungerar hittar ni under de andra rutorna på startsidan."},
  {t:"Ta bilder när ni kommer", b:"Fotografera hur möbler, bord och blommor står. Då är det lätt att ställa tillbaka allt likadant när ni är klara.", tip:"Ta bilder i stora salen, foajén och vid baren."},
  {t:"Bara vårt ljudsystem", b:"Det är inte tillåtet att ta med egna högtalare eller spela musik från något annat än Buratinos eget PA-system.", warn:"På vardagar gäller strängare regler för volymen."},
  {t:"Använd bakdörren", b:"Var inte på framsidan och låt inte ytterdörren stå öppen. Använd gärna dörren på baksidan när ni går ut och in.", bild:{src:"img/bakdorr.jpg", alt:"Stora salen sett från ingången, med bakdörren på vänster sida inringad", w:1000, h:562}},
@@ -203,7 +218,7 @@ ljus: {namn:"Ljus", kort:"Brytare och ljusskärm", ikon:"bulb", steg:[
  {t:"Starta scenljuset", plats:"Scenens högra sida, bakom draperiet", b:"Mediaplatsen ligger på scenens högra sida, bakom det röda draperiet. Fäll upp alla silvriga strömbrytare mot ON – en i taget, från vänster. Lamporna kalibrerar sig, det hörs. Se fliken Ljud för detaljer.", bild:{src:"img/silverbrytare.jpg", alt:"Panelen på mediaplatsen med de silvriga brytarna i rad – mixerbord/ljuddator, högtalare, ljusrigg stora salen 1–4 och ljusrigg scen 1–2 – och Bluetooth-knappen till höger", w:1400, h:338}, knapp:{text:"Visa ljudguiden", till:"ljud"}},
  {t:"Ljusskärmen", plats:"Väggen mittemot scenen", b:["Tryck på skärmen så visas menyerna.","Välj färger, väggar, mönster och spridning.","Släck ett aktivt ljus genom att trycka på knapparna som lyser lite svagare."], bild:{src:"img/ljusskarm.jpg", alt:"Den lilla ljusskärmen i grön ram på den röda väggen mittemot scenen", w:900, h:488}},
  {t:"Exempel på en fin inställning", plats:"Ljusskärmen", b:["Grundljus salen → lila","Grundljus scen → grönt","Position salen → väggar, färg röd/blå, mönster vågor, lägg till spridning","Position scen → bakvägg, färg vit, mönster stjärna, spridning"]},
- {t:"Rökmaskin och dansljus", plats:"Ljusskärmen", b:["Rökmaskinen slår du på längst ner till vänster på skärmen.","Dansljuset slår du på längst ner till höger på skärmen. Det följer automatiskt musiken i högtalarna."], bild:{src:"img/ljusskarm.jpg", alt:"Ljusskärmen i grön ram på den röda väggen mittemot scenen", w:900, h:488}}
+ {t:"Rökmaskin och dansljus", plats:"Ljusskärmen", b:["Rökmaskinen och dansljuset slår du på längst ner till vänster på skärmen.","Dansljuset följer automatiskt musiken i högtalarna."], bild:{src:"img/ljusskarm.jpg", alt:"Ljusskärmen i grön ram på den röda väggen mittemot scenen", w:900, h:488}}
 ]},
 ljud: {namn:"Ljud", kort:"Starta och spela musik", ikon:"sound", steg:[
  {t:"Bara Buratinos ljudsystem", b:"All musik – från telefon, dator, band eller DJ – spelas genom vårt PA-system. Egna högtalare är inte tillåtna.", warn:"Bryter man mot regeln kan festen avbrytas."},
@@ -249,7 +264,7 @@ projektor: {namn:"Projektor & duk", kort:"Tillägg – om ni hyrt projektor", ik
  {t:"Starta ljudsystemet", plats:"Mediaplatsen – scenens högra sida, bakom draperiet", b:"Gå till mixerbordet/ljudsystemet. Se till att alla silvriga strömbrytare är uppslagna – samma som ni startar när ni kommer.", knapp:{text:"Visa ljudguiden", till:"ljud"}, bild:{src:"img/silverbrytare.jpg", alt:"De silvriga brytarna på mediaplatsen", w:1400, h:338}},
  {t:"Koppla in datorn", plats:"Mixerbordet", b:["HDMI-kabeln hänger upprullad på en krok till höger.","Kontrollera att den sitter i HDMI-uttaget längst ner till höger på mixerbordet.","Koppla in datorn i HDMI-kabeln."]},
  {t:"Starta projektorn", plats:"Möbelförrådet", b:["Projektorn står i möbelförrådet – du ser en liten ruta i den målade väggen med Göteborgsmotivet.","Gå in i förrådet. Tryck en gång på power-knappen längst upp till höger på projektorns baksida.","Genom glasrutan ser du att lampan lyser grönt."], tip:"Starta projektorn två minuter innan ni ska använda den – det tar någon minut innan den är igång.", warn:"Får projektorn ingen signal (t.ex. datorn i viloläge) stänger den av sig efter 5 minuter. Starta den då igen.", bild:{src:"img/projektor-ruta.jpg", alt:"Den lilla rutan i den målade väggen där projektorn lyser ut från möbelförrådet", w:800, h:541}},
- {t:"Aktivera fjärrkontrollen", plats:"Fjärrkontrollen", b:"Tryck på knapparna längst ner som pekar åt höger och vänster. Se till att alla siffror lyser blått."},
+ {t:"Aktivera fjärrkontrollen", plats:"Fjärrkontrollen", b:"Tryck på knapparna längst ner som pekar åt höger och vänster. Se till att alla siffror lyser blått.", bild:{src:"img/fjarrkontroll.jpg", alt:"Fjärrkontrollen till duken: pil upp fäller upp duken, mittenknappen pausar, pil ner fäller ner duken och de två knapparna längst ner aktiverar fjärrkontrollen", w:630, h:351}},
  {t:"Fäll ner duken", plats:"Scenen", b:["Kontrollera att inget står i vägen på scenen – t.ex. mikrofoner eller bord.","Tryck pil ner. Duken (4 m bred) stannar av sig själv när den är nere.","Står något i vägen: tryck på mittenknappen för att pausa."]},
  {t:"Fäll upp duken", plats:"Fjärrkontrollen", b:"Tryck pil upp. Duken stannar av sig själv när den är uppe."},
  {t:"När ni är klara", plats:"Möbelförrådet", b:"Lägg HDMI-kabeln och fjärrkontrollen på höger sida om projektorn i skåpet där den står.", bild:{src:"img/mobelforrad.jpg", alt:"Dörren till möbelförrådet i den målade väggen, där projektorn står", w:1000, h:434}}
@@ -315,14 +330,61 @@ function renderHome(){
   const tiles=[...ORDNING.map(k=>[k,SEKTIONER[k].namn,SEKTIONER[k].kort,SEKTIONER[k].ikon]),["projektor","Projektor & duk","Om ni hyrt projektor","proj"],["plan","Möbleringsplan","Planera borden","plan"],["paket","Paket & regler","Länkar till buratino.se","box"],["kontakt","Kontakt","Hjälp och felsökning","phone"]];
   app.innerHTML=`
   <section class="head"><h1>Så fungerar lokalen</h1><p>Välj det ni behöver hjälp med.</p></section>
-  <div class="tiles">
+  <div class="sok" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sok" type="search" placeholder="Sök, t.ex. mikrofon eller larm" aria-label="Sök i appen" autocomplete="off" enterkeyhint="search"><button class="rensa" id="rensa" aria-label="Rensa sökningen" hidden>×</button></div>
+  <div class="traffar" id="traffar" hidden></div>
+  <div class="tiles" id="rutor">
    <button class="tile viktig" data-go="fore"><span class="ik">!</span><span><strong>Läs innan ni kommer</strong><span>Dörren, volymen och soporna</span></span></button>
    ${tiles.map(([k,n,t,i])=>`<button class="tile" data-go="${k}"><span class="ik">${ic(i)}</span><span><strong>${n}</strong><span>${t}</span></span></button>`).join('')}</div>
   ${KONTAKT.wifiLosen?`<div class="info wifi"><span class="ik">${ic('wifi')}</span><div><b>Wi-Fi</b><br>${KONTAKT.wifiNamn?'Nätverk: '+esc(KONTAKT.wifiNamn)+'<br>':''}Lösenord: <code>${esc(KONTAKT.wifiLosen)}</code></div></div>`:''}
   <div class="info" id="install"><b>Lägg appen på hemskärmen</b><br>iPhone: dela-ikonen i Safari → ”Lägg till på hemskärmen”. Android: menyn ⋮ → ”Installera app”.</div>
   <footer class="fot">Priser, regler och kontaktuppgifter finns alltid aktuellt på <a href="${W}" target="_blank" rel="noopener">buratino.se</a>.</footer>`;
   if(matchMedia('(display-mode: standalone)').matches) document.getElementById('install').remove();
+  kopplaSök();
 }
+
+/* ===================== Sök ===================== */
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SYNONYM={mick:'mikrofon',micke:'mikrofon',mic:'mikrofon',mik:'mikrofon',musik:'spela',spotify:'bluetooth',telefon:'bluetooth',mobil:'bluetooth',ström:'säkring',strom:'sakring',propp:'säkring',proppar:'säkring',wifi:'lösenord',wi:'lösenord',internet:'lösenord',nät:'lösenord',tv:'projektor',film:'projektor',bild:'projektor',duk:'projektor',bord:'bord',stolar:'stol',toa:'toalett',wc:'toalett',sopor:'sopor',skräp:'sopor',diska:'disk',kod:'kod',nyckel:'kod',dörr:'dörr',rök:'rökmaskin',dans:'dansljus',lampor:'ljus',lampa:'ljus',belysning:'ljus',volym:'volym',högtalare:'högtalare',städa:'städ'};
+let SÖKINDEX=null;
+function byggIndex(){
+  const ix=[];
+  for(const [k,S] of Object.entries(SEKTIONER)){
+    S.steg.forEach((st,i)=>{const b=Array.isArray(st.b)?st.b.join(' '):(st.b||'');
+      ix.push({till:k,steg:i,sektion:S.namn,titel:st.t,utdrag:b,text:norm([S.namn,st.t,st.plats,b,st.warn,st.tip,st.knapp&&st.knapp.text].filter(Boolean).join(' '))})});
+  }
+  [["plan","Möbleringsplan","Planera borden och få förslag på möblering.","möblering möbleringsplan planritning bord stolar långbord runda rektangulära ladda ner"],
+   ["paket","Paket & regler","Länkar till paket, priser och regler på buratino.se.","paket priser pris regler villkor tekniker hyra boka bokning"],
+   ["kontakt","Kontakt","Hjälp och felsökning om något inte fungerar.","kontakt hjälp felsökning ring mejl telefon problem fungerar inte"],
+   ["stad","Städlista","Bocka av städningen innan ni går.","städ städning städlista checklista avslut gå hem sopor"]
+  ].forEach(([till,titel,utdrag,ord])=>ix.push({till,steg:-1,sektion:'Sida',titel,utdrag,text:norm(titel+' '+utdrag+' '+ord)}));
+  if(KONTAKT.wifiLosen)ix.push({till:'',steg:-1,sektion:'Startsidan',titel:'Wi-Fi',utdrag:'Lösenord: '+KONTAKT.wifiLosen,text:norm('wifi wi-fi trådlöst internet nätverk lösenord '+KONTAKT.wifiLosen)});
+  return ix;
+}
+function sök(q){
+  SÖKINDEX=SÖKINDEX||byggIndex();
+  const ord=norm(q).split(/[^a-z0-9]+/).filter(w=>w.length>1||/\d/.test(w));
+  if(!ord.length)return null;
+  const SYN=Object.fromEntries(Object.entries(SYNONYM).map(([k,v])=>[norm(k),v]));
+  const alt=ord.map(w=>{const syn=SYN[w];return syn?[w,norm(syn)]:[w]});
+  return SÖKINDEX.map(r=>{let p=0;for(const a of alt){let bäst=0;for(const w of a){if(norm(r.titel).includes(w))bäst=Math.max(bäst,3);else if(norm(r.sektion).includes(w))bäst=Math.max(bäst,2);else if(r.text.includes(w))bäst=Math.max(bäst,1)}if(!bäst)return null;p+=bäst}return{r,p}})
+    .filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,12).map(x=>x.r);
+}
+function kopplaSök(){
+  const inp=document.getElementById('sok'),ut=document.getElementById('traffar'),rutor=document.getElementById('rutor'),rensa=document.getElementById('rensa');
+  if(!inp)return;
+  const visa=()=>{const q=inp.value.trim();rensa.hidden=!q;const res=sök(q);
+    if(!res){ut.hidden=true;rutor.hidden=false;return}
+    rutor.hidden=true;ut.hidden=false;
+    ut.innerHTML=res.length?res.map(r=>`<button class="traff" data-sok="${r.till}|${r.steg}"><small>${esc(r.sektion)}</small><strong>${esc(r.titel)}</strong>${r.utdrag?`<span>${esc(r.utdrag)}</span>`:''}</button>`).join(''):`<p class="ingen">Hittade inget på ”${esc(q)}”. Prova ett annat ord, eller titta under <a href="#kontakt">Kontakt</a>.</p>`;
+  };
+  inp.addEventListener('input',visa);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){inp.blur();const f=ut.querySelector('.traff');if(f&&!ut.hidden)f.click()}});
+  rensa.onclick=()=>{inp.value='';visa();inp.focus()};
+  ut.addEventListener('click',e=>{const b=e.target.closest('[data-sok]');if(!b)return;const [till,steg]=b.dataset.sok.split('|');
+    if(!till){inp.value='';visa();document.querySelector('.wifi')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+    målSteg=+steg;if(location.hash.slice(1)===till)route();else location.hash=till});
+}
+let målSteg=-1;
 
 /* ===================== Guide ===================== */
 let cur=null;
@@ -336,8 +398,10 @@ function stepHTML(s){
 function renderGuide(key){
   nav.hidden=true;
   const S=SEKTIONER[key],nästa=ORDNING[ORDNING.indexOf(key)+1];
-  app.innerHTML=`${banner(key,S.namn,'',esc(S.kort))}<ol class="lista">${S.steg.map(stepHTML).join('')}</ol>
+  app.innerHTML=`${banner(key,S.namn,'',esc(S.kort))}<ol class="lista">${S.steg.map((s,i)=>stepHTML(s).replace('<li class="punkt"',`<li class="punkt" id="steg-${i}"`)).join('')}</ol>
    <div class="vidare">${nästa?`<button class="btn" data-go="${nästa}">Nästa: ${esc(SEKTIONER[nästa].namn)}</button>`:''}<button class="btn ghost" data-go="">Till startsidan</button></div>`;
+  if(målSteg>=0){const el=document.getElementById('steg-'+målSteg);målSteg=-1;
+    if(el)setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('markerad');setTimeout(()=>el.classList.remove('markerad'),2500)},60)}
 }
 
 /* ===================== Paket ===================== */
