@@ -170,6 +170,31 @@ a.btn:not(.ghost){color:#fff}
 .check input{width:26px;height:26px;accent-color:var(--red);flex:none;margin:0}
 
 /* Paket / kontakt */
+.sprak{height:44px;min-width:48px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 15px/1 Barlow,sans-serif;letter-spacing:.04em;cursor:pointer}
+.tile.talknapp{grid-column:1/-1;background:linear-gradient(135deg,#ffd56b,#f5a623);color:#030921;border-color:#e89a12;box-shadow:0 6px 18px -8px rgba(245,166,35,.8)}
+.tile.talknapp .ik{background:#030921;color:#ffd56b}.tile.talknapp strong{font-size:22px}.tile.talknapp span:last-child span{color:#4a3a10}.tile.talknapp::after{color:#030921}
+.tile.hemgang{grid-column:1/-1;background:var(--navy);color:#fff;border-color:var(--navy)}
+.tile.hemgang .ik{background:#fff;color:var(--navy)}.tile.hemgang strong{font-size:22px}.tile.hemgang span:last-child span{color:#cfd5ea}.tile.hemgang::after{color:#fff}
+.felruta{border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:10px;overflow:hidden}
+.felruta summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font:700 21px/1.15 "Barlow Condensed",sans-serif}
+.felruta summary::-webkit-details-marker{display:none}
+.felruta summary .ik{flex:none;width:40px;height:40px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center}.felruta summary .ik svg{width:22px;height:22px}
+.felruta summary::after{content:"›";margin-left:auto;font-size:28px;color:var(--mute);transition:transform .2s}
+.felruta[open] summary::after{transform:rotate(90deg)}
+.felruta .innehall{padding:0 16px 16px 68px}
+.felruta ol{margin:0;padding-left:20px}.felruta li{margin:6px 0}.felruta li::marker{color:var(--red);font-weight:700}
+.felruta .note{margin-top:10px}.felruta .act{margin-top:12px}
+.framsteg{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.framsteg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff5b4f);border-radius:inherit;transition:width .35s}
+.klarkort{text-align:center}.ejaktuell{opacity:.75;background:var(--card2)}.klarkort h2{color:var(--navy)}
+.taknappar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.taknappar .btn{display:inline-flex;align-items:center;gap:8px}.taknappar .btn svg{width:22px;height:22px;flex:none}
+.card.tal p{font-size:19px;line-height:1.55;margin:0 0 14px}.card.tal p:last-child{margin:0}
+mark{background:#fff1b8;color:#6b4500;border-radius:4px;padding:0 4px}
+.talfull{position:fixed;inset:0;z-index:80;background:var(--navy);color:#fff;overflow:auto;padding:calc(70px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-left)) 40px}
+.talfull .taltext{max-width:900px;margin:0 auto}
+.talfull p{font:600 clamp(26px,6.5vw,46px)/1.35 Barlow,sans-serif;margin:0 0 .9em}
+.talfull mark{background:#ffd27a;color:#030921}
+.talstang{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;cursor:pointer}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px}
 .card h2{font-size:28px}
 .card h3{font-size:23px;margin:0 0 6px}
@@ -200,7 +225,7 @@ a.btn:not(.ghost){color:#fff}
 .btn.förslag svg{width:22px;height:22px}
 .liten{font-size:15px;color:var(--mute);margin:0 0 12px}
 .liten.varning{color:var(--warnInk);background:var(--warn);padding:10px 12px;border-radius:12px;font-weight:600}
-.modal{position:fixed;inset:0;z-index:70;background:rgba(30,10,10,.45);display:grid;place-items:end center;padding:12px}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(3,9,33,.55);display:grid;place-items:end center;padding:12px}
 @media(min-width:600px){.modal{place-items:center}}
 .dlg{width:min(480px,100%);background:#fff;color:var(--ink);border-radius:22px;padding:22px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .dlg h2{font-size:32px;margin-bottom:14px}
@@ -214,6 +239,12 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
 .fel{color:var(--red2);font-weight:600;margin:12px 0 0}
 .dlg .liten{margin-top:14px}
 .knappar{display:flex;gap:10px;margin-top:6px}.knappar .btn{flex:1}
+.timerpill{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:var(--navy);color:#fff;padding:10px 10px 10px 16px;border-radius:999px;box-shadow:0 8px 24px -8px rgba(3,9,33,.6);font-weight:600;font-size:15px}
+.timerpill .tid{font:700 20px/1 "Barlow Condensed",sans-serif;color:#ffd27a;margin-right:2px;font-variant-numeric:tabular-nums}
+.timerpill button{flex:none;min-width:36px;height:36px;border-radius:999px;border:0;background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.timerpill.klar{background:#1d7a3a;animation:pulsklar 1.2s ease-in-out 3}
+.timerpill.klar button{font-size:15px;padding:0 14px}
+@keyframes pulsklar{50%{transform:scale(1.06)}}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;max-width:90vw}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -224,7 +255,8 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
 <header class="top">
   <button class="iconbtn" id="home" aria-label="Till startmenyn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></button>
   <a class="logo" href="#" aria-label="Buratino – startsida"><img src="img/logo-vit-kort.png" alt="Buratino"></a>
-  <a class="iconbtn" href="#kontakt" aria-label="Kontakt och hjälp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></a>
+  <button class="sprak" id="sprak" type="button" aria-label="Byt språk / Change language">EN</button>
+  <a class="iconbtn" href="#fel" id="hjalp" aria-label="Felsökning och hjälp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></a>
 </header>
 
 <main class="wrap" id="app"></main>
@@ -233,6 +265,7 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
   <button class="btn" id="next">Nästa →</button>
 </nav>
 
+<script src="innehall-en.js"></script>
 <script>
 {
 /* =====================================================================
@@ -295,6 +328,7 @@ disk: {namn:"Diskmaskin", kort:"Starta, diska, töm", ikon:"dish", steg:[
  {t:"Starta maskinen", plats:"Köket", b:["Kontrollera att silen och plaströret (stoppet) sitter i botten.","Stäng luckan och tryck på knapp 1 (På/Av).","Vänta ca 15 minuter medan den värms upp. Diskmedel doseras automatiskt."], knapp:{text:"Starta 15-minuterstimer", timer:15}, bild:{src:"img/disk-knappar.jpg", alt:"Diskmaskinens tre knappar: 1 På/Av, 2 Start och 3 Program", w:900, h:374}},
  {t:"Skölj disken riktigt noga", b:["En industridiskmaskin är inte som en diskmaskin hemma. Den diskar på ett par minuter med hett vatten och hinner inte lösa upp mat som sitter fast.","Skölj varje tallrik, skål och bestick under kranen innan den går in – ingen sås, inga matrester och inget som har klistrat fast.","Häll ur och skölj muggar och glas så att inga kafferester finns kvar i botten.","Ställ disken i korgen – överfyll inte."], warn:"Disk med rester blir inte ren. Resterna täpper dessutom till silen och smutsar ner vattnet, så att all disk efteråt också blir sämre.", bild:{src:"img/disk-korg.jpg", alt:"Diskkorg med tallrikar ställda på högkant, glas upp och ner och bestick i bestickkorgen", w:900, h:528}},
  {t:"Diska", b:["Knapp 3 väljer program: lampa släckt = kort (ca 2 min), tänd = långt (ca 3 min).","Skjut in korgen, stäng luckan och tryck på knapp 2.","Öppna försiktigt när den är klar – ångan är het. Upprepa för nästa korg."], bild:{src:"img/disk-knappar.jpg", alt:"Diskmaskinens tre knappar: 1 På/Av, 2 Start och 3 Program", w:900, h:374}},
+ {t:"Byt vatten efter 10 korgar", b:["Efter ungefär 10 diskade korgar är vattnet smutsigt och disken blir inte ren längre. Byt då vatten:","Tryck på knapp 1 (På/Av) och öppna luckan.","Dra ut plaströret i botten och låt vattnet rinna ut.","Ta ur silen och skölj den ren. Sätt tillbaka silen och sedan plaströret.","Stäng luckan och tryck på knapp 1. Maskinen fyller på nytt vatten och värms upp igen – vänta ca 15 minuter."], warn:"Vattnet kan vara mycket varmt.", knapp:{text:"Starta 15-minuterstimer", timer:15}, bild:{src:"img/disk-sil.jpg", alt:"Botten av diskmaskinen med den runda silen och plaströret (stoppet) som sticker upp i mitten", w:900, h:876}},
  {t:"Stäng av och töm", b:["Tryck på knapp 1 och öppna luckan.","Dra ut plaströret i botten och låt vattnet rinna ut."], warn:"Vattnet kan vara mycket varmt.", bild:{src:"img/disk-sil.jpg", alt:"Botten av diskmaskinen med den runda silen och plaströret (stoppet) som sticker upp i mitten", w:900, h:876}},
  {t:"Rengör silen", b:["Ta ur silen och skölj den ren.","Kontrollera att inga matrester finns kvar i hålet i botten.","Sätt tillbaka silen och sedan plaströret.","Lämna luckan på glänt så att maskinen torkar."], knapp:{text:"Visa hela manualen", bild:"manual-diskmaskin.jpg"}, bild:{src:"img/disk-botten.jpg", alt:"Botten av diskmaskinen med silen och plaströret borttagna – det runda hålet där de sitter är inringat", w:900, h:457}},
  {t:"Bra att veta", b:"Använd aldrig vanligt handdiskmedel. Verkar något vara fel – kontakta oss, försök inte laga själv."}
@@ -349,6 +383,85 @@ const STÄDLISTA = [
  ["Toaletterna",["Rengör toalettstolarna","Rengör handfat och speglar","Torka ytor","Våttorka golvet","Ta ut soppåsarna"]],
  ["Sist av allt",["Torka fönsterbänkarna i alla rum","Ta med alla sopor när ni går"]]
 ];
+/* ===================== Språk ===================== */
+let SPRÅK=(()=>{try{return localStorage.getItem('språk')==='"en"'?'en':'sv'}catch(e){return 'sv'}})();
+const EN_OK=()=>SPRÅK==='en'&&!!window.EN;
+const T=(sv,en)=>EN_OK()?en:sv;
+const SV_SEK=SEKTIONER;let SEK_EN=null;
+function SEK(){if(!EN_OK())return SV_SEK;if(SEK_EN)return SEK_EN;const E=window.EN.SEKTIONER,ut={};
+  for(const [k,sv] of Object.entries(SV_SEK)){const e=E[k]||{};ut[k]={...sv,namn:e.namn||sv.namn,kort:e.kort||sv.kort,steg:sv.steg.map((st,i)=>{const x=(e.steg||[])[i]||{},r={...st,...x};
+    if(st.bild)r.bild={...st.bild,...(x.bild||{})};if(st.knapp)r.knapp={...st.knapp,...(x.knapp||{})};return r})}}
+  return SEK_EN=ut}
+const STÄD=()=>EN_OK()?window.EN.STÄDLISTA:STÄDLISTA;
+const FELS=()=>EN_OK()?window.EN.FELSOK:FELSOK;
+
+/* ===================== Felsökning ===================== */
+const FELSÖKNING=[
+ {ik:'sound',till:'ljud',sv:['Inget ljud',['Är de silvriga brytarna på mediaplatsen uppfällda mot ON?','Visar skärmen på väggen mixerbordet? Annars – vänta en stund efter att brytarna fällts upp.','Är ”Grundljud Buratino” valt? Tryck på rutan uppe till höger och dubbelklicka på ”Grundljud Buratino”.','Är reglagen uppdragna? Reglage 1–2 styr Bluetooth, 3–4 mikrofonerna.','Bluetooth: håll in Bluetooth-knappen i minst 3 sekunder och anslut till DN-200BR igen.','Sladd: sitter 3,5 mm-kontakten ordentligt i, och är volymen uppe på telefonen eller datorn?']],
+  en:['No sound',['Are the silver switches at the media station flipped up to ON?','Does the screen on the wall show the mixer? If not – wait a while after flipping the switches.','Is “Grundljud Buratino” selected? Tap the box at the top right and double-tap “Grundljud Buratino”.','Are the faders up? Faders 1–2 control Bluetooth, 3–4 the microphones.','Bluetooth: hold the Bluetooth button for at least 3 seconds and connect to DN-200BR again.','Cable: is the 3.5 mm plug pushed in properly, and is the volume up on the phone or computer?']]},
+ {ik:'sound',till:'ljud',steg:8,sv:['Volymen sjunker plötsligt',['Det är limitern som säger ifrån – ni spelar för högt in i systemet.','Sänk volymen på det ni spelar ifrån (dj-bord, gitarr, piano). Oftast är det gain som är för högt.','Volymen kommer tillbaka av sig själv efter ungefär 20 + 20 sekunder.','Kl. 00.00 och 02.00 sänks maxvolymen automatiskt. Det är normalt.']],
+  en:['The volume suddenly drops',['That is the limiter reacting – too strong a signal is going into the system.','Turn down the volume on what you are playing from (DJ deck, guitar, piano). Usually the gain is too high.','The volume comes back by itself after about 20 + 20 seconds.','At 00:00 and 02:00 the maximum volume is lowered automatically. That is normal.']]},
+ {ik:'bulb',till:'ljus',sv:['Ljuset fungerar inte',['Är takljuset i stora salen på? Brytaren sitter bakom den högra dörren i dubbeldörren. Utan takljuset fungerar inte resten av ljuset.','Är de silvriga brytarna för ljusriggarna uppfällda på mediaplatsen?','Ljusskärmen: tryck på skärmen så visas menyerna.','Toaletterna kan vara släckta när det är ljust ute – sensorerna känner av dagsljus.']],
+  en:['The lights don\'t work',['Are the ceiling lights in the main hall on? The switch is behind the right-hand door of the double door. Without the ceiling lights the rest of the lighting doesn\'t work.','Are the silver switches for the lighting rigs flipped up at the media station?','The light screen: tap the screen to show the menus.','The toilet lights may be off when it is bright outside – the sensors detect daylight.']]},
+ {ik:'bolt',till:'sakringar',sv:['Allt slocknade',['Dra ner alla silvriga brytare på mediaplatsen.','Gå till det röda skåpet i mitten bakom bardisken och kontrollera att alla säkringar står rakt upp.','Börja om – dra upp en brytare i taget.','Löste en säkring ut när ni kopplade in en apparat? Koppla ur den, dra upp säkringen och använd inte apparaten igen om det händer en gång till.']],
+  en:['Everything went dark',['Flip down all the silver switches at the media station.','Go to the red cabinet in the middle behind the bar counter and check that all fuses point straight up.','Start again – flip up one switch at a time.','Did a fuse trip when you plugged something in? Unplug it, flip the fuse back up, and don\'t use the appliance again if it happens a second time.']]},
+ {ik:'lock',till:'las',sv:['Det tutar högt',['Tutar det med ungefär 2 sekunders mellanrum? Ingen har rört sig på 20 minuter – rör er, så skjuts det upp 20 minuter till.','Signal vid ytterdörren och en lampa som blinkar rött? Dörren står öppen efter 22.00 – stäng den så återställs larmet.'],'Rör sig ingen inom 1 minut efter varningen larmas lokalen på och dörrarna låses.'],
+  en:['Loud beeping',['Beeping about every 2 seconds? Nobody has moved for 20 minutes – move around and it is postponed another 20 minutes.','A signal by the front door and a flashing red light? The door is open after 10 pm – close it and the alarm resets.'],'If nobody moves within 1 minute of the warning, the alarm is set and the doors lock.']},
+ {ik:'lock',till:'las',sv:['Vi kommer inte in',['Slå er sexsiffriga kod på panelen till vänster om entrédörren och avsluta med fyrkant (#).','Koden gäller bara under er bokade hyrestid.']],
+  en:['We can\'t get in',['Enter your six-digit code on the keypad to the left of the entrance door and finish with the hash key (#).','The code only works during your booked rental time.']]},
+ {ik:'dish',till:'disk',sv:['Diskmaskinen',['Är den påslagen med knapp 1, och har den fått värmas upp i ungefär 15 minuter?','Fylls den inte på med vatten? Kontrollera att diskmaskinskranen på blandaren vid diskbänken är påslagen. Den ska alltid vara på, men någon kan ha stängt av den.','Sitter silen och plaströret (stoppet) i botten?','Blir disken inte ren? Skölj disken noga innan den går in. Har ni diskat ungefär 10 korgar är det dags att byta vatten.','Byta vatten: tryck på knapp 1 och öppna luckan. Dra ut plaströret och låt vattnet rinna ut. Skölj silen, sätt tillbaka silen och plaströret, stäng luckan och tryck på knapp 1. Den fyller på nytt vatten och värms upp – vänta ca 15 minuter.']],
+  en:['The dishwasher',['Is it switched on with button 1, and has it had about 15 minutes to heat up?','Not filling with water? Check that the dishwasher valve on the mixer tap by the sink is turned on. It should always be on, but someone may have turned it off.','Are the strainer and the plastic pipe (stopper) in place at the bottom?','Dishes not coming out clean? Rinse them properly before they go in. If you have washed about 10 baskets, it is time to change the water.','Changing the water: press button 1 and open the door. Pull out the plastic pipe and let the water drain. Rinse the strainer, put the strainer and pipe back, close the door and press button 1. It fills with fresh water and heats up – wait about 15 minutes.']]},
+ {ik:'cup',till:'kok',sv:['Kylen är varm',['Dörren har troligen stått öppen. Stäng den – efter 5–10 minuter är temperaturen normal igen.']],
+  en:['The fridge is warm',['The door has probably been left open. Close it – after 5–10 minutes the temperature is back to normal.']]},
+ {ik:'proj',till:'projektor',sv:['Projektor och duk',['Ingen bild? Får projektorn ingen signal stänger den av sig efter 5 minuter – starta den igen med POWER ON.','Sitter HDMI-kabeln i datorn och i uttaget längst ner till höger på mixerbordet?','Inget ljud till filmen? HDMI ger bara bild – koppla också in 3,5 mm-sladden eller Bluetooth.','Duken rör sig inte? Aktivera fjärrkontrollen med knapparna längst ner.']],
+  en:['Projector and screen',['No picture? Without a signal the projector switches off after 5 minutes – start it again with POWER ON.','Is the HDMI cable plugged into the computer and into the socket at the bottom right of the mixer?','No sound for the film? HDMI only carries picture – also connect the 3.5 mm cable or Bluetooth.','The screen doesn\'t move? Activate the remote with the buttons at the bottom.']]},
+ {ik:'skur',till:'skur',sv:['Skurmaskinen',['Startar inte? Står nyckeln på I? Är nödstoppet intryckt – vrid det så att det släpper. Batteriet kan också vara tomt.','Suger dåligt? Är sugbalken nere? Smutsvattentanken kan vara full – töm den.','Borstarna når inte golvet? Fäll upp stödhjulet med spaken på vänster sida.']],
+  en:['The floor scrubber',['Won\'t start? Is the key at I? Is the emergency stop pressed in – twist it so it releases. The battery may also be flat.','Poor suction? Is the squeegee down? The dirty-water tank may be full – empty it.','Brushes don\'t reach the floor? Fold up the support wheel with the lever on the left side.']]},
+ {ik:'wifi',till:'',sv:['Wi-Fi',['Lösenordet ser ni på startsidan – tryck på ”Visa lösenord”.']],en:['Wi-Fi',['You can see the password on the start page – tap “Show password”.']]}
+];
+
+/* ===================== Vi ska gå hem ===================== */
+const GÅHEM=[
+ {sv:['Kök och disk',['Disken är diskad och ställd tillbaka','Diskmaskinen är avstängd, tömd och silen rengjord – luckan på glänt','Er mat och dryck är tömd ur kylen och kyldörren är stängd','Spis, ugn, mikro, kaffebryggare och vattenkokare är avstängda']],
+  en:['Kitchen and dishes',['The dishes are washed and put back','The dishwasher is switched off, emptied and the strainer cleaned – door left ajar','Your food and drink are out of the fridge and the fridge door is closed','Hob, oven, microwave, coffee maker and kettle are switched off']],till:'disk'},
+ {sv:['Städning',['Städlistan är avbockad','Skurmaskinen är tömd och står på laddning']],en:['Cleaning',['The cleaning list is ticked off','The floor scrubber is emptied and on charge']],till:'stad',städ:true},
+ {sv:['Möbler och utrustning',['Möblerna står som när ni kom – jämför med era bilder','Stolarna står i staplar om tio och borden tio på varje vagn','Har ni hyrt projektor: duken är uppe och HDMI-kabel och fjärrkontroll ligger till höger om projektorn']],
+  en:['Furniture and equipment',['The furniture is placed as when you arrived – compare with your photos','Chairs are in stacks of ten and tables ten on each trolley','If you hired the projector: the screen is up and the HDMI cable and remote are to the right of the projector']]},
+ {sv:['Sopor och era saker',['Alla sopor är med er – inget lämnas vid kyrkans soprum','Soppåsarna på toaletterna är uttagna','Ni har med er allt: telefoner, sladdar och kläder i garderoben']],
+  en:['Rubbish and your things',['All rubbish is coming with you – nothing is left by the church\'s bin room','The bin bags in the toilets are taken out','You have everything with you: phones, cables and coats in the cloakroom']]},
+ {sv:['Ljud och ljus',['Musiken är avstängd och era telefoner och sladdar är urkopplade','Rökmaskin och dansljus är avstängda på ljusskärmen','De silvriga brytarna på mediaplatsen är nerfällda','Ljuset är släckt på övervåningen, i köket, i baren, i garderoben, i korridoren och i stora salen']],
+  en:['Sound and lights',['The music is off and your phones and cables are unplugged','Smoke machine and dance lights are switched off on the light screen','The silver switches at the media station are flipped down','The lights are off upstairs, in the kitchen, the bar, the cloakroom, the corridor and the main hall']]},
+ {sv:['Fönster och dörrar',['Alla fönster är stängda','Alla dörrar är stängda så som de var när ni kom','Bakdörren är låst – ni hör en motor när den låser','Ingen är kvar – kolla toaletterna och övervåningen']],
+  en:['Windows and doors',['All windows are closed','All doors are closed the way they were when you arrived','The back door is locked – you hear a motor when it locks','Nobody is left inside – check the toilets and upstairs']],till:'las'},
+ {sv:['Sist av allt',['Släck foajén och utebelysningen med brytarna innanför entrén','Gå ut genom entrédörren – den låser och larmar på av sig själv']],
+  en:['Last of all',['Switch off the foyer and outdoor lighting with the switches inside the entrance','Leave through the entrance door – it locks and sets the alarm by itself']]}
+];
+/* ===================== Välkomsttal ===================== */
+// Fyll i var nödutgångarna och brandsläckarna finns. Tom text = visas som "fylls i" i appen.
+const NÖDUTGÅNGAR={sv:"i stora salen, till vänster när ni tittar mot scenen, och genom entrédörren där ni kom in",en:"in the main hall, on the left as you look towards the stage, and through the entrance door you came in by"};
+const BRANDSLÄCKARE={sv:"på var sida om scenöppningen, en i loungen och en i entrén bredvid entrédörren. Där hänger också utrymningsplanen, kartan som visar alla utgångar och brandsläckare",en:"on each side of the stage opening, one in the lounge and one in the entrance next to the front door. That is also where the evacuation plan hangs, the map showing all exits and fire extinguishers"};
+const TAL={
+ sv:[
+  "Hej allihop och varmt välkomna till Buratino! Några snabba saker innan vi sätter igång.",
+  "Om något skulle hända: nödutgångarna finns {NÖD}. Brandsläckare hittar ni {BRAND}.",
+  "Vi har grannar, så efter klockan tio ska ytterdörren vara stängd. Använd bakdörren och var tysta utomhus. Står dörren öppen går larmet, och då kommer väktarna.",
+  "Musiken har en maxgräns som sänks automatiskt vid midnatt. Så om ljudet plötsligt blir lägre är det inte vi som har tröttnat.",
+  "Och en rolig grej: lokalen har rörelsesensorer. Sitter alla helt stilla i tjugo minuter börjar det tuta. Så se till att röra på er, gärna på dansgolvet!",
+  "Toaletterna hittar ni i entrén.",
+  "Nu hoppas jag att ni får en fantastisk kväll. Skål och varmt välkomna!"],
+ en:[
+  "Hi everyone, and a warm welcome to Buratino! A few quick things before we get started.",
+  "If anything should happen: the emergency exits are {NÖD}. You'll find fire extinguishers {BRAND}.",
+  "We have neighbours, so after ten o'clock the front door has to stay closed. Use the back door and keep it quiet outdoors. If the door is left open the alarm goes off, and security will turn up.",
+  "The music has a volume limit that is lowered automatically at midnight. So if the sound suddenly gets quieter, it's not us getting tired.",
+  "And a fun one: the venue has motion sensors. If everyone sits completely still for twenty minutes, it starts beeping. So keep moving, preferably on the dance floor!",
+  "You'll find the toilets in the entrance area.",
+  "I hope you all have a fantastic evening. Cheers, and welcome!"]
+};
+function talText(){const L=EN_OK()?'en':'sv',fyll=x=>x||T('[fylls i]','[to be filled in]');
+  return TAL[L].map(st=>st.replace('{NÖD}',fyll(NÖDUTGÅNGAR[L])).replace('{BRAND}',fyll(BRANDSLÄCKARE[L])))}
+const APPURL='https://mattiasburatino.github.io/Buratino-app/';
+
 const ORDNING = ["las","ljus","ljud","mobler","kok","disk","skur","sakringar"];
 const HELA = ["fore","las","ljus","ljud","kok","disk","mobler"];
 
@@ -359,7 +472,7 @@ const LÄNKAR=[
  ['För er som bokat',[['Betalning och information','/information/'],['Städrutiner','/information/stadrutiner/'],['Inventarielista kök','/information/inventarielista-kok/'],['Möbler','/information/mobler/']]],
  ['Kontakt',[['Telefon, e-post och svarstider','/kontakt/']]]
 ];
-const länkLista=g=>`<div class="card"><h2>${g[0]}</h2>${g[1].map(([n,u])=>`<a class="länk" href="${W}${u}" target="_blank" rel="noopener">${n}<span>buratino.se ›</span></a>`).join('')}</div>`;
+const länkLista=(g,gi)=>{const e=EN_OK()?window.EN.LÄNKAR[gi]:null;return `<div class="card"><h2>${e?e[0]:g[0]}</h2>${g[1].map(([n,u],i)=>`<a class="länk" href="${W}${u}" target="_blank" rel="noopener">${e?e[1][i]:n}<span>buratino.se ›${e?' (svenska)':''}</span></a>`).join('')}</div>`};
 
 const FELSOK = ["Har ni läst instruktionen för det som inte fungerar?","Är allt korrekt påslaget – t.ex. de silvriga brytarna, en i taget?","Är takljuset i stora salen på?","Ingår det som inte fungerar i ert paket?","Har det fungerat tidigare under kvällen? Vad har ni ändrat?"];
 
@@ -384,6 +497,7 @@ const IK = {
  magic:'<path d="M5 19L17 7M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',
  play:'<path d="M8 5l11 7-11 7z"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r=".8"/>',
  plan:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h6M15 3v7h6M9 21v-5h6"/>',
@@ -406,17 +520,19 @@ const banner=(k,rubrik,text='',liten='')=>`<section class="head">${liten?`<small
 /* ===================== Hem ===================== */
 function renderHome(){
   nav.hidden=true;
-  const tiles=[...ORDNING.map(k=>[k,SEKTIONER[k].namn,SEKTIONER[k].kort,SEKTIONER[k].ikon]),["projektor","Projektor & duk","Om ni hyrt projektor","proj"],["plan","Möbleringsplan","Planera borden","plan"],["paket","Paket & regler","Länkar till buratino.se","box"],["kontakt","Kontakt","Hjälp och felsökning","phone"]];
+  const tiles=[...ORDNING.map(k=>[k,SEK()[k].namn,SEK()[k].kort,SEK()[k].ikon]),["projektor",T("Projektor & duk","Projector & screen"),T("Om ni hyrt projektor","If you hired a projector"),"proj"],["plan",T("Möbleringsplan","Seating plan"),T("Planera borden","Plan the tables"),"plan"],["fel",T("Något fungerar inte?","Something not working?"),T("Felsökning steg för steg","Step-by-step troubleshooting"),"info"],["paket",T("Paket & regler","Packages & rules"),T("Länkar till buratino.se","Links to buratino.se"),"box"],["kontakt",T("Kontakt","Contact"),T("När inget annat hjälper","When nothing else helps"),"phone"]];
   app.innerHTML=`
-  <section class="hero"><span class="bild" aria-hidden="true"></span><span class="spot" aria-hidden="true"></span><span class="rida v" aria-hidden="true"></span><span class="rida h" aria-hidden="true"></span><div><h1>Så fungerar lokalen</h1><p>Välj det ni behöver hjälp med.</p></div></section>
-  <div class="sok" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sok" type="search" placeholder="Sök, t.ex. mikrofon eller larm" aria-label="Sök i appen" autocomplete="off" enterkeyhint="search"><button class="rensa" id="rensa" aria-label="Rensa sökningen" hidden>×</button></div>
+  <section class="hero"><span class="bild" aria-hidden="true"></span><span class="spot" aria-hidden="true"></span><span class="rida v" aria-hidden="true"></span><span class="rida h" aria-hidden="true"></span><div><h1>${T("Så fungerar lokalen","How the venue works")}</h1><p>${T("Välj det ni behöver hjälp med.","Choose what you need help with.")}</p></div></section>
+  <div class="sok" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sok" type="search" placeholder="${T("Sök, t.ex. mikrofon eller larm","Search, e.g. microphone or alarm")}" aria-label="${T("Sök i appen","Search the app")}" autocomplete="off" enterkeyhint="search"><button class="rensa" id="rensa" aria-label="${T("Rensa sökningen","Clear search")}" hidden>×</button></div>
   <div class="traffar" id="traffar" hidden></div>
   <div class="tiles" id="rutor">
-   <button class="tile viktig" data-go="fore"><span class="ik">!</span><span><strong>Läs innan ni kommer</strong><span>Dörren, volymen och soporna</span></span></button>
-   ${tiles.map(([k,n,t,i],x)=>`<button class="tile" style="--i:${x+1}" data-go="${k}"><span class="ik">${ic(i)}</span><span><strong>${n}</strong><span>${t}</span></span></button>`).join('')}</div>
-  ${KONTAKT.wifiLosen?`<div class="info wifi"><span class="ik">${ic('wifi')}</span><div><b>Wi-Fi</b><br>${KONTAKT.wifiNamn?'Nätverk: '+esc(KONTAKT.wifiNamn)+'<br>':''}Lösenord: <button class="visalosen" id="visalosen" type="button">Visa lösenord</button></div></div>`:''}
-  <div class="info" id="install"><b>Lägg appen på hemskärmen</b><br>iPhone: dela-ikonen i Safari → ”Lägg till på hemskärmen”. Android: menyn ⋮ → ”Installera app”.</div>
-  <footer class="fot">Priser, regler och kontaktuppgifter finns alltid aktuellt på <a href="${W}" target="_blank" rel="noopener">buratino.se</a>.</footer>`;
+   <button class="tile viktig" data-go="fore"><span class="ik">!</span><span><strong>${T("Läs innan ni kommer","Read before you arrive")}</strong><span>${T("Dörren, volymen och soporna","The door, the volume and the rubbish")}</span></span></button>
+   <button class="tile talknapp" style="--i:1" data-go="tal"><span class="ik">${ic('mic')}</span><span><strong>${T('Välkomsttal till gästerna','Welcome speech for your guests')}</strong><span>${T('Nödutgångar, brandsläckare och regler – på en minut','Exits, fire extinguishers and rules – in one minute')}</span></span></button>
+   <button class="tile hemgang" style="--i:2" data-go="gahem"><span class="ik">${ic('check')}</span><span><strong>${T("Vi ska gå hem","We're leaving")}</strong><span>${T("Bocka av allt innan ni går","Tick everything off before you go")}</span></span></button>
+   ${tiles.map(([k,n,t,i],x)=>`<button class="tile" style="--i:${x+2}" data-go="${k}"><span class="ik">${ic(i)}</span><span><strong>${n}</strong><span>${t}</span></span></button>`).join('')}</div>
+  ${KONTAKT.wifiLosen?`<div class="info wifi"><span class="ik">${ic('wifi')}</span><div><b>Wi-Fi</b><br>${KONTAKT.wifiNamn?T('Nätverk: ','Network: ')+esc(KONTAKT.wifiNamn)+'<br>':''}${T('Lösenord:','Password:')} <button class="visalosen" id="visalosen" type="button">${T('Visa lösenord','Show password')}</button></div></div>`:''}
+  <div class="info" id="install"><b>${T("Lägg appen på hemskärmen","Add the app to your home screen")}</b><br>${T("iPhone: dela-ikonen i Safari → ”Lägg till på hemskärmen”. Android: menyn ⋮ → ”Installera app”.","iPhone: the share icon in Safari → “Add to Home Screen”. Android: the ⋮ menu → “Install app”.")}</div>
+  <footer class="fot">${T("Priser, regler och kontaktuppgifter finns alltid aktuellt på","Prices, rules and contact details are always up to date at")} <a href="${W}" target="_blank" rel="noopener">buratino.se</a>.</footer>`;
   if(matchMedia('(display-mode: standalone)').matches) document.getElementById('install').remove();
   if(!sagtHej){sagtHej=true;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){app.classList.add('magi');strössla();const slut=()=>{app.classList.remove('magi');app.querySelectorAll('.gnista').forEach(g=>g.remove());removeEventListener('pointerdown',slut)};setTimeout(slut,7000);setTimeout(()=>addEventListener('pointerdown',slut,{once:true}),50)}}
   const vl=document.getElementById('visalosen');
@@ -442,16 +558,27 @@ const SYNONYM={mick:'mikrofon',micke:'mikrofon',mic:'mikrofon',mik:'mikrofon',mu
 let SÖKINDEX=null;
 function byggIndex(){
   const ix=[];
-  for(const [k,S] of Object.entries(SEKTIONER)){
+  for(const [k,S] of Object.entries(SEK())){
     S.steg.forEach((st,i)=>{const b=Array.isArray(st.b)?st.b.join(' '):(st.b||'');
       ix.push({till:k,steg:i,sektion:S.namn,titel:st.t,utdrag:b,text:norm([S.namn,st.t,st.plats,b,st.warn,st.tip,st.knapp&&st.knapp.text].filter(Boolean).join(' '))})});
   }
-  [["plan","Möbleringsplan","Planera borden och få förslag på möblering.","möblering möbleringsplan planritning bord stolar långbord runda rektangulära ladda ner"],
+  (EN_OK()?[["plan","Seating plan","Plan the tables and get a suggested layout.","seating plan furniture tables chairs long table round rectangular download share"],
+   ["fel","Troubleshooting","Something not working? Step-by-step checks.","troubleshooting problem help not working broken fault"],
+   ["gahem","We're leaving","Tick everything off before you go.","leaving leave go home checklist lock lights windows doors"],
+   ["tal","Welcome speech","A short speech for your guests from the stage.","speech welcome talk stage emergency exit fire extinguisher microphone"],
+   ["paket","Packages & rules","Links to packages, prices and rules on buratino.se.","packages prices price rules terms technician rent book booking"],
+   ["kontakt","Contact","Contact us when nothing else helps.","contact help call email phone"],
+   ["stad","Cleaning list","Tick off the cleaning before you leave.","cleaning clean list checklist rubbish"]]
+  :[["plan","Möbleringsplan","Planera borden och få förslag på möblering.","möblering möbleringsplan planritning bord stolar långbord runda rektangulära ladda ner dela"],
+   ["fel","Felsökning","Något fungerar inte? Kontroller steg för steg.","felsökning problem hjälp fungerar inte trasigt fel"],
+   ["gahem","Vi ska gå hem","Bocka av allt innan ni går.","gå hem avslut checklista låsa släcka fönster dörrar stänga"],
+   ["tal","Välkomsttal","Ett kort tal till era gäster från scenen.","tal välkomsttal välkomna scen nödutgång brandsläckare mikrofon"],
    ["paket","Paket & regler","Länkar till paket, priser och regler på buratino.se.","paket priser pris regler villkor tekniker hyra boka bokning"],
-   ["kontakt","Kontakt","Hjälp och felsökning om något inte fungerar.","kontakt hjälp felsökning ring mejl telefon problem fungerar inte"],
-   ["stad","Städlista","Bocka av städningen innan ni går.","städ städning städlista checklista avslut gå hem sopor"]
-  ].forEach(([till,titel,utdrag,ord])=>ix.push({till,steg:-1,sektion:'Sida',titel,utdrag,text:norm(titel+' '+utdrag+' '+ord)}));
-  if(KONTAKT.wifiLosen)ix.push({till:'',steg:-1,sektion:'Startsidan',titel:'Wi-Fi',utdrag:'Tryck på Visa lösenord på startsidan.',text:norm('wifi wi-fi trådlöst internet nätverk lösenord')});
+   ["kontakt","Kontakt","Kontakta oss när inget annat hjälper.","kontakt hjälp ring mejl telefon"],
+   ["stad","Städlista","Bocka av städningen innan ni går.","städ städning städlista checklista avslut sopor"]]
+  ).forEach(([till,titel,utdrag,ord])=>ix.push({till,steg:-1,sektion:T('Sida','Page'),titel,utdrag,text:norm(titel+' '+utdrag+' '+ord)}));
+  FELSÖKNING.forEach((f,i)=>{const [n,l]=f[SPRÅK==='en'&&window.EN?'en':'sv'];ix.push({till:'fel',steg:-1,felIdx:i,sektion:T('Felsökning','Troubleshooting'),titel:n,utdrag:l[0],text:norm(n+' '+l.join(' '))})});
+  if(KONTAKT.wifiLosen)ix.push({till:'',steg:-1,sektion:T('Startsidan','Start page'),titel:'Wi-Fi',utdrag:T('Tryck på Visa lösenord på startsidan.','Tap Show password on the start page.'),text:norm('wifi wi-fi trådlöst internet nätverk lösenord password network')});
   return ix;
 }
 function sök(q){
@@ -469,12 +596,12 @@ function kopplaSök(){
   const visa=()=>{const q=inp.value.trim();rensa.hidden=!q;const res=sök(q);
     if(!res){ut.hidden=true;rutor.hidden=false;return}
     rutor.hidden=true;ut.hidden=false;
-    ut.innerHTML=res.length?res.map(r=>`<button class="traff" data-sok="${r.till}|${r.steg}"><small>${esc(r.sektion)}</small><strong>${esc(r.titel)}</strong>${r.utdrag?`<span>${esc(r.utdrag)}</span>`:''}</button>`).join(''):`<p class="ingen">Hittade inget på ”${esc(q)}”. Prova ett annat ord, eller titta under <a href="#kontakt">Kontakt</a>.</p>`;
+    ut.innerHTML=res.length?res.map(r=>`<button class="traff" data-sok="${r.till}|${r.steg}|${r.felIdx??''}"><small>${esc(r.sektion)}</small><strong>${esc(r.titel)}</strong>${r.utdrag?`<span>${esc(r.utdrag)}</span>`:''}</button>`).join(''):`<p class="ingen">${T('Hittade inget på','Nothing found for')} ”${esc(q)}”. ${T('Prova ett annat ord, eller titta under','Try another word, or look under')} <a href="#fel">${T('Felsökning','Troubleshooting')}</a>.</p>`;
   };
   inp.addEventListener('input',visa);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){inp.blur();const f=ut.querySelector('.traff');if(f&&!ut.hidden)f.click()}});
   rensa.onclick=()=>{inp.value='';visa();inp.focus()};
-  ut.addEventListener('click',e=>{const b=e.target.closest('[data-sok]');if(!b)return;const [till,steg]=b.dataset.sok.split('|');
+  ut.addEventListener('click',e=>{const b=e.target.closest('[data-sok]');if(!b)return;const [till,steg,fi]=b.dataset.sok.split('|');if(fi!==''&&fi!=null)öppnaFel=+fi;
     if(!till){inp.value='';visa();document.querySelector('.wifi')?.scrollIntoView({behavior:'smooth',block:'center'});return}
     målSteg=+steg;if(location.hash.slice(1)===till)route();else location.hash=till});
 }
@@ -487,13 +614,13 @@ function stepHTML(s){
   const foto=s.bild?`<a class="foto" href="${s.bild.src}" target="_blank" rel="noopener"><img src="${s.bild.src}" alt="${esc(s.bild.alt)}" loading="lazy" width="${s.bild.w||900}" height="${s.bild.h||675}"></a>`:'';
   const act=!s.knapp?'':s.knapp.bild?`<div class="act"><a class="btn ghost" href="${s.knapp.bild}" target="_blank" rel="noopener">${esc(s.knapp.text)}</a></div>`:`<div class="act"><button class="btn ghost" ${s.knapp.timer?`data-timer="${s.knapp.timer}"`:`data-go="${s.knapp.till}"${s.knapp.steg!=null?` data-steg="${s.knapp.steg}"`:''}`}>${esc(s.knapp.text)}</button></div>`;
   return `<li class="punkt"><h2>${esc(s.t)}</h2>${s.plats?`<span class="where">${ic('pin')}${esc(s.plats)}</span>`:''}${body}${foto}
-   ${s.warn?`<div class="note warn"><b>Viktigt:</b> ${esc(s.warn)}</div>`:''}${s.tip?`<div class="note tip"><b>Tips:</b> ${esc(s.tip)}</div>`:''}${act}</li>`;
+   ${s.warn?`<div class="note warn"><b>${T('Viktigt:','Important:')}</b> ${esc(s.warn)}</div>`:''}${s.tip?`<div class="note tip"><b>${T('Tips:','Tip:')}</b> ${esc(s.tip)}</div>`:''}${act}</li>`;
 }
 function renderGuide(key){
   nav.hidden=true;
-  const S=SEKTIONER[key],nästa=ORDNING[ORDNING.indexOf(key)+1];
+  const S=SEK()[key],nästa=ORDNING[ORDNING.indexOf(key)+1];
   app.innerHTML=`${banner(key,S.namn,'',esc(S.kort))}<ol class="lista">${S.steg.map((s,i)=>stepHTML(s).replace('<li class="punkt"',`<li class="punkt" id="steg-${i}"`)).join('')}</ol>
-   <div class="vidare">${nästa?`<button class="btn" data-go="${nästa}">Nästa: ${esc(SEKTIONER[nästa].namn)}</button>`:''}<button class="btn ghost" data-go="">Till startsidan</button></div>`;
+   <div class="vidare">${nästa?`<button class="btn" data-go="${nästa}">${T('Nästa','Next')}: ${esc(SEK()[nästa].namn)}</button>`:''}<button class="btn ghost" data-go="">${T('Till startsidan','Start page')}</button></div>`;
   if(målSteg>=0){const el=document.getElementById('steg-'+målSteg);målSteg=-1;
     if(el)setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('markerad');setTimeout(()=>el.classList.remove('markerad'),2500)},60)}
 }
@@ -501,50 +628,99 @@ function renderGuide(key){
 /* ===================== Paket ===================== */
 function renderPaket(){
   nav.hidden=true;
-  app.innerHTML=`${banner('paket','Paket & regler','Priser, vad som ingår och villkor hittar ni alltid aktuellt på buratino.se.')}
+  app.innerHTML=`${banner('paket',T('Paket & regler','Packages & rules'),T('Priser, vad som ingår och villkor hittar ni alltid aktuellt på buratino.se.','Prices, what is included and terms are always up to date on buratino.se (in Swedish).'))}
   ${LÄNKAR.slice(0,3).map(länkLista).join('')}
-  <div class="card"><h2>Har ni hyrt projektor?</h2><div class="act" style="margin-top:10px"><button class="btn" data-go="projektor">Så använder ni projektor och duk</button></div></div>`;
+  <div class="card"><h2>${T('Har ni hyrt projektor?','Have you hired the projector?')}</h2><div class="act" style="margin-top:10px"><button class="btn" data-go="projektor">${T('Så använder ni projektor och duk','How to use the projector and screen')}</button></div></div>`;
 }
 
 function renderKontakt(){
   nav.hidden=true;
   const ck=[];
-  app.innerHTML=`${banner('kontakt','Hjälp & kontakt','Gå igenom felsökningen först – oftast löser det problemet.')}
-  <div class="card"><h2>Innan ni ringer</h2><p>Gå igenom listan – oftast löser det problemet.</p>
-   ${FELSOK.map((f,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ck.includes(i)?'checked':''}><span>${esc(f)}</span></label>`).join('')}
-   <div class="note warn" style="margin-top:14px"><b>Bra att veta:</b> Om felet visar sig bero på hur något hanterats – och inget var trasigt – kan en utkörningsavgift tillkomma.</div></div>
-  <div class="card"><h2>Kontakta oss</h2><p>Hittar ni inte lösningen? Telefonnummer, e-post och när vi svarar finns på kontaktsidan.</p>
+  app.innerHTML=`${banner('kontakt',T('Hjälp & kontakt','Help & contact'),T('Gå igenom felsökningen först – oftast löser det problemet.','Go through the troubleshooting first – it usually solves the problem.'))}
+  <div class="card"><h2>${T('Har ni testat felsökningen?','Have you tried the troubleshooting?')}</h2><p>${T('Där finns kontroller för de vanligaste problemen: ljud, ljus, larm, diskmaskin, projektor och skurmaskin.','It has checks for the most common problems: sound, lights, alarm, dishwasher, projector and floor scrubber.')}</p><div class="act"><button class="btn" data-go="fel">${T('Öppna felsökningen','Open the troubleshooting')}</button></div></div>
+  <div class="card"><h2>${T('Innan ni ringer','Before you call')}</h2><p>${T('Gå igenom listan – oftast löser det problemet.','Go through the list – it usually solves the problem.')}</p>
+   ${FELS().map((f,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ck.includes(i)?'checked':''}><span>${esc(f)}</span></label>`).join('')}
+   <div class="note warn" style="margin-top:14px"><b>${T('Bra att veta:','Good to know:')}</b> ${T('Om felet visar sig bero på hur något hanterats – och inget var trasigt – kan en utkörningsavgift tillkomma.','If the problem turns out to be caused by how something was handled – and nothing was broken – a call-out fee may be charged.')}</div></div>
+  <div class="card"><h2>${T('Kontakta oss','Contact us')}</h2><p>${T('Hittar ni inte lösningen? Telefonnummer, e-post och när vi svarar finns på kontaktsidan.','Can\'t find the solution? Phone number, email and response times are on the contact page (in Swedish).')}</p>
    <p class="liten" id="kvar"></p>
    <div id="kplats"></div></div>`;
   const boxar=[...app.querySelectorAll('.check input')],plats=document.getElementById('kplats'),kvar=document.getElementById('kvar');
   const upd=()=>{const n=boxar.filter(x=>!x.checked).length;
     // Länken finns bara när allt är ibockat – annars en avstängd knapp utan adress
-    plats.innerHTML=n?`<button class="btn låst" type="button" disabled style="width:100%">Öppna kontaktsidan</button>`
-      :`<a class="btn" style="width:100%" href="${W}/kontakt/" target="_blank" rel="noopener">Öppna kontaktsidan</a>`;
-    kvar.textContent=n?`Bocka i ${n===1?'den sista punkten':`alla ${n} punkter`} i listan ovanför för att öppna kontaktsidan.`:'Tack! Nu kan ni öppna kontaktsidan.'};
+    plats.innerHTML=n?`<button class="btn låst" type="button" disabled style="width:100%">${T('Öppna kontaktsidan','Open the contact page')}</button>`
+      :`<a class="btn" style="width:100%" href="${W}/kontakt/" target="_blank" rel="noopener">${T('Öppna kontaktsidan','Open the contact page')}</a>`;
+    kvar.textContent=n?T(`Bocka i ${n===1?'den sista punkten':`alla ${n} punkter`} i listan ovanför för att öppna kontaktsidan.`,`Tick ${n===1?'the last item':`all ${n} items`} in the list above to open the contact page.`):T('Tack! Nu kan ni öppna kontaktsidan.','Thank you! You can now open the contact page.')};
   boxar.forEach(c=>c.onchange=upd);
   upd();
 }
 
 /* ===================== Städlista ===================== */
+function bocklista(id,grupper,nyckel,klartext){
+  const gid=(g,gi)=>g[3]??gi;
+  const alla=grupper.flatMap((g,gi)=>g[4]?[]:g[1].map((_,i)=>gid(g,gi)+'-'+i));
+  const ck=new Set(store.get(nyckel,[]).filter(k=>alla.includes(k)));
+  const html=`<div class="card" style="padding:14px 18px"><p class="liten" id="${id}-sum" style="margin:0"></p><div class="framsteg"><i id="${id}-bar"></i></div></div>
+  ${grupper.map((g,gi)=>g[4]?`<div class="card rum ejaktuell"><div class="rumhuvud"><h2>${esc(g[0])}</h2><span class="rumklar ok">${T('Gäller inte er','Not for you')}</span></div><p class="liten" style="margin:10px 0 0">${g[4]}</p></div>`:`<div class="card rum"><div class="rumhuvud"><h2>${esc(g[0])}</h2><span class="rumklar" data-g="${gi}"></span></div>
+   ${g[1].map((x,i)=>`<label class="check"><input type="checkbox" data-k="${gid(g,gi)}-${i}" ${ck.has(gid(g,gi)+'-'+i)?'checked':''}><span>${esc(x)}</span></label>`).join('')}${g[2]||''}</div>`).join('')}
+  <div class="card klarkort" id="${id}-klar" hidden></div>`;
+  const koppla=()=>{const boxar=[...app.querySelectorAll('.check input[data-k]')],sum=document.getElementById(id+'-sum'),bar=document.getElementById(id+'-bar'),klar=document.getElementById(id+'-klar');
+    const upd=()=>{const val=boxar.filter(x=>x.checked).map(x=>x.dataset.k);store.set(nyckel,[...new Set([...store.get(nyckel,[]).filter(k=>!alla.includes(k)),...val])]);
+      grupper.forEach((g,gi)=>{if(g[4])return;const n=g[1].filter((_,i)=>val.includes(gid(g,gi)+'-'+i)).length,el=app.querySelector(`.rumklar[data-g="${gi}"]`);if(el){el.textContent=n===g[1].length?T('✓ Klart','✓ Done'):`${n}/${g[1].length}`;el.classList.toggle('ok',n===g[1].length)}});
+      sum.innerHTML=`<b>${val.length} ${T('av','of')} ${alla.length}</b> ${T('klara','done')}`;bar.style.width=(100*val.length/alla.length)+'%';
+      const allt=val.length===alla.length;klar.hidden=!allt;if(allt)klar.innerHTML=klartext};
+    boxar.forEach(c=>c.onchange=upd);upd();
+    return ()=>{boxar.forEach(c=>c.checked=false);upd()}};
+  return {html,koppla}}
 function renderStäd(){
   nav.hidden=true;
-  const alla=STÄDLISTA.flatMap(([rum,p])=>p.map(x=>rum+'|'+x));
-  const ck=new Set(store.get('städlista2',[]).filter(k=>alla.includes(k)));
-  app.innerHTML=`${banner('stad','Städlista','Bocka för varje moment när det är klart.','Kök & städ')}
-  <p class="liten" id="sklar"></p>
-  ${STÄDLISTA.map(([rum,p])=>`<div class="card rum"><div class="rumhuvud"><h2>${esc(rum)}</h2><span class="rumklar" data-rum="${esc(rum)}"></span></div>
-   ${p.map(x=>{const k=rum+'|'+x;return`<label class="check"><input type="checkbox" data-k="${esc(k)}" ${ck.has(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('')}
-  <div class="vidare"><button class="btn" data-go="skur">Så använder ni skurmaskinen</button><button class="btn ghost" data-go="kok">Tillbaka till Kök & städ</button><button class="btn ghost" type="button" id="snoll">Börja om</button></div>`;
-  const boxar=[...app.querySelectorAll('.check input')],klar=document.getElementById('sklar');
-  const upd=()=>{const val=boxar.filter(x=>x.checked).map(x=>x.dataset.k);store.set('städlista2',val);
-    STÄDLISTA.forEach(([rum,p])=>{const n=p.filter(x=>val.includes(rum+'|'+x)).length,el=app.querySelector(`.rumklar[data-rum="${CSS.escape(rum)}"]`);if(el){el.textContent=n===p.length?'✓ Klart':`${n}/${p.length}`;el.classList.toggle('ok',n===p.length)}});
-    const allt=val.length===alla.length;klar.className=allt?'note tip':'liten';
-    klar.innerHTML=allt?'<b>Allt är klart – tack!</b> Glöm inte att ta med soporna.':`<b>${val.length} av ${alla.length}</b> moment klara`};
-  boxar.forEach(c=>c.onchange=upd);
-  document.getElementById('snoll').onclick=()=>{boxar.forEach(c=>c.checked=false);upd()};
-  upd();
+  const b=bocklista('st',STÄD(),'städlista3',`<h2>${T('Allt är klart – tack!','All done – thank you!')}</h2><p>${T('Glöm inte att ta med soporna.','Don\'t forget to take the rubbish with you.')}</p><div class="act"><button class="btn" data-go="gahem">${T('Vidare: Vi ska gå hem','Next: We\'re leaving')}</button></div>`);
+  app.innerHTML=`${banner('stad',T('Städlista','Cleaning list'),T('Bocka för varje moment när det är klart.','Tick each task when it is done.'),T('Kök & städ','Kitchen & cleaning'))}
+  ${b.html}
+  <div class="vidare"><button class="btn" data-go="skur">${T('Så använder ni skurmaskinen','How to use the floor scrubber')}</button><button class="btn ghost" data-go="kok">${T('Tillbaka till Kök & städ','Back to Kitchen & cleaning')}</button><button class="btn ghost" type="button" id="snoll">${T('Börja om','Start over')}</button></div>`;
+  const nolla=b.koppla();document.getElementById('snoll').onclick=nolla;
 }
+
+/* ===================== Vi ska gå hem ===================== */
+function renderGåHem(){
+  nav.hidden=true;
+  const städ=store.get('bokatStäd',false),L=EN_OK()?'en':'sv';
+  const gr=GÅHEM.map((g,gi)=>{const [n,l]=g[L];const länk=g.till?`<div class="act" style="margin-top:8px"><button class="btn ghost" data-go="${g.till}">${g.till==='stad'?T('Öppna städlistan','Open the cleaning list'):g.till==='disk'?T('Diskmaskinsguiden','Dishwasher guide'):T('Lås & larm','Locks & alarm')}</button></div>`:'';
+    return [n,l,länk,gi,g.städ&&städ?T('Ni har bokat städning, så städlistan och skurmaskinen sköter vi.','You have booked cleaning, so we take care of the cleaning list and the floor scrubber.'):'']});
+  const b=bocklista('gh',gr,'gåhem',`<h2>${T('Tack för att ni var på Buratino!','Thank you for being at Buratino!')}</h2><p>${T('Allt är avbockat. Lokalen låser och larmar på sig själv när ni har gått ut genom entrédörren.','Everything is ticked off. The venue locks and sets the alarm by itself once you have left through the entrance door.')}</p>`);
+  app.innerHTML=`${banner('gahem',T('Vi ska gå hem','We\'re leaving'),T('Gå igenom listan i lugn och ro och bocka av varje punkt. Då blir inget glömt.','Go through the list calmly and tick off each item. That way nothing gets forgotten.'))}
+  <div class="card" style="padding:6px 18px"><label class="check" style="border:0"><input type="checkbox" id="bokatstad" ${städ?'checked':''}><span><b>${T('Vi har bokat städning','We have booked cleaning')}</b><br><span class="liten">${T('Då hoppar ni över städpunkterna – resten gäller fortfarande.','Then you skip the cleaning items – everything else still applies.')}</span></span></label></div>
+  ${b.html}
+  <div class="vidare"><button class="btn ghost" type="button" id="gnoll">${T('Börja om','Start over')}</button><button class="btn ghost" data-go="">${T('Till startsidan','Start page')}</button></div>`;
+  const nolla=b.koppla();document.getElementById('gnoll').onclick=nolla;
+  document.getElementById('bokatstad').onchange=e=>{store.set('bokatStäd',e.target.checked);const y=scrollY;renderGåHem();scrollTo(0,y)};
+}
+
+
+/* ===================== Välkomsttal ===================== */
+function renderTal(){
+  nav.hidden=true;const st=talText(),markera=x=>esc(x).replace(/\[(fylls i|to be filled in)\]/g,'<mark>$&</mark>');
+  app.innerHTML=`${banner('tal',T('Välkomsttal','Welcome speech'),T('Ett kort och trevligt tal på under en minut att säga från scenen när gästerna har kommit. Det tar upp det viktigaste: nödutgångar, brandsläckare och husets regler.','A short, friendly speech of under a minute to say from the stage once your guests have arrived. It covers the essentials: emergency exits, fire extinguishers and the house rules.'))}
+  <div class="taknappar"><button class="btn" id="talfull">${ic('mic')}${T('Visa i stor text på scenen','Show in large text on stage')}</button><button class="btn ghost" id="talkopiera">${T('Kopiera talet','Copy the speech')}</button></div>
+  <div class="card tal">${st.map(x=>`<p>${markera(x)}</p>`).join('')}</div>
+  <div class="note tip" style="margin-top:12px"><b>${T('Tips:','Tip:')}</b> ${T('Använd en mikrofon – de är alltid inkopplade och styrs med reglage 3 och 4 på skärmen vid mediaplatsen. Byt gärna ut orden så att det låter som du.','Use a microphone – they are always connected and controlled with faders 3 and 4 on the screen at the media station. Feel free to change the words so it sounds like you.')}</div>`;
+  document.getElementById('talkopiera').onclick=async()=>{try{await navigator.clipboard.writeText(st.join('\n\n'));toast(T('Talet är kopierat','The speech is copied'))}catch(e){toast(T('Det gick inte att kopiera','Could not copy'))}};
+  document.getElementById('talfull').onclick=()=>{const m=document.createElement('div');m.className='talfull';m.setAttribute('role','dialog');
+    m.innerHTML=`<button type="button" class="talstang">${T('Stäng','Close')} ×</button><div class="taltext">${st.map(x=>`<p>${markera(x)}</p>`).join('')}</div>`;
+    document.body.append(m);m.querySelector('.talstang').onclick=()=>m.remove();try{m.requestFullscreen&&m.requestFullscreen().catch(()=>{})}catch(e){}
+    try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{m.addEventListener('remove',()=>l.release())}).catch(()=>{})}catch(e){}};
+}
+
+/* ===================== Felsökning ===================== */
+let öppnaFel=-1;
+function renderFel(){
+  nav.hidden=true;
+  const L=EN_OK()?'en':'sv';
+  app.innerHTML=`${banner('fel',T('Något fungerar inte?','Something not working?'),T('Tryck på det som krånglar och gå igenom kontrollerna uppifrån.','Tap what is not working and go through the checks from the top.'))}
+  ${FELSÖKNING.map((f,i)=>{const [n,l,w]=f[L];return `<details class="felruta" id="fel-${i}"${i===öppnaFel?' open':''}><summary><span class="ik">${ic(f.ik)}</span>${esc(n)}</summary><div class="innehall"><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${w?`<div class="note warn"><b>${T('Viktigt:','Important:')}</b> ${esc(w)}</div>`:''}<div class="act"><button class="btn ghost" data-go="${f.till}"${f.steg!=null?` data-steg="${f.steg}"`:''}>${f.till?T('Öppna guiden','Open the guide'):T('Till startsidan','Start page')}</button></div></div></details>`}).join('')}
+  <div class="card"><h2>${T('Löste det sig inte?','Still not solved?')}</h2><p>${T('Kontakta oss – men gå gärna igenom listan på kontaktsidan först.','Contact us – but please go through the list on the contact page first.')}</p><div class="act"><button class="btn" data-go="kontakt">${T('Till kontakt','Go to contact')}</button></div></div>`;
+  if(öppnaFel>=0){const el=document.getElementById('fel-'+öppnaFel);öppnaFel=-1;if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+}
+
 
 
 /* ===================== Möbleringsplan ===================== */
@@ -721,23 +897,23 @@ function tillBord(lagda){return lagda.flatMap(s=>{if(s.r)return[{r:true,x:s.x,y:
 function visaFörslag(klar){
   const senast=store.get('förslag',{g:40,typ:'lång'});
   const m=document.createElement('div');m.className='modal';m.innerHTML=`<form class="dlg" novalidate>
-   <h2>Förslag på möblering</h2>
-   <label class="fld">Antal gäster (max ${MAXGÄST})<input id="fg" type="number" inputmode="numeric" min="1" max="${MAXGÄST}" value="${senast.g}" required></label>
-   <fieldset><legend>Hur vill ni sitta?</legend>
-    <label class="val"><input type="radio" name="typ" value="lång" ${senast.typ==='lång'?'checked':''}><span><b>Långbord</b>Rektangulära bord ihop i rader. Max ${MAXLÅNG} bord.</span></label>
-    <label class="val"><input type="radio" name="typ" value="öar" ${senast.typ==='öar'?'checked':''}><span><b>Egna öar</b>Fristående bord – upp till ${MAXRUND} runda och resten rektangulära.</span></label>
+   <h2>${T('Förslag på möblering','Suggested layout')}</h2>
+   <label class="fld">${T('Antal gäster','Number of guests')} (max ${MAXGÄST})<input id="fg" type="number" inputmode="numeric" min="1" max="${MAXGÄST}" value="${senast.g}" required></label>
+   <fieldset><legend>${T('Hur vill ni sitta?','How do you want to sit?')}</legend>
+    <label class="val"><input type="radio" name="typ" value="lång" ${senast.typ==='lång'?'checked':''}><span><b>${T('Långbord','Long tables')}</b>${T(`Rektangulära bord ihop i rader. Max ${MAXLÅNG} bord.`,`Rectangular tables joined in rows. Max ${MAXLÅNG} tables.`)}</span></label>
+    <label class="val"><input type="radio" name="typ" value="öar" ${senast.typ==='öar'?'checked':''}><span><b>${T('Egna öar','Separate islands')}</b>${T(`Fristående bord – upp till ${MAXRUND} runda och resten rektangulära.`,`Free-standing tables – up to ${MAXRUND} round and the rest rectangular.`)}</span></label>
    </fieldset>
    <p class="fel" id="ffel" hidden></p>
-   <p class="liten">Förslaget ersätter er nuvarande plan. Borden placeras med minst 1 meter mellan sig och borden ställs från bakväggen mot scenen.</p>
-   <div class="knappar"><button type="button" class="btn ghost" id="fav">Avbryt</button><button class="btn" type="submit">Möblera</button></div></form>`;
+   <p class="liten">${T('Förslaget ersätter er nuvarande plan. Borden placeras med minst 1 meter mellan sig och borden ställs från bakväggen mot scenen.','The suggestion replaces your current plan. Tables are placed at least 1 metre apart, from the back wall towards the stage.')}</p>
+   <div class="knappar"><button type="button" class="btn ghost" id="fav">${T('Avbryt','Cancel')}</button><button class="btn" type="submit">${T('Möblera','Arrange')}</button></div></form>`;
   document.body.append(m);const inp=m.querySelector('#fg');inp.focus();inp.select();
   const stäng=()=>m.remove();
   m.querySelector('#fav').onclick=stäng;m.onclick=e=>{if(e.target===m)stäng()};
   m.addEventListener('keydown',e=>{if(e.key==='Escape')stäng()});
   m.querySelector('form').onsubmit=e=>{e.preventDefault();const g=+inp.value,typ=m.querySelector('input[name=typ]:checked').value,fel=m.querySelector('#ffel');
-    if(!Number.isInteger(g)||g<1||g>MAXGÄST){fel.textContent=`Skriv ett antal mellan 1 och ${MAXGÄST}.`;fel.hidden=false;inp.focus();return}
+    if(!Number.isInteger(g)||g<1||g>MAXGÄST){fel.textContent=T(`Skriv ett antal mellan 1 och ${MAXGÄST}.`,`Enter a number between 1 and ${MAXGÄST}.`);fel.hidden=false;inp.focus();return}
     store.set('förslag',{g,typ});const r=förslag(g,typ);
-    if(!r||!r.lagda.length){fel.textContent='Det gick inte att ta fram ett förslag. Prova det andra alternativet.';fel.hidden=false;return}
+    if(!r||!r.lagda.length){fel.textContent=T('Det gick inte att ta fram ett förslag. Prova det andra alternativet.','Could not create a suggestion. Try the other option.');fel.hidden=false;return}
     stäng();klar(tillBord(r.lagda),g,typ,Math.floor(r.kvar))};
 }
 /* Spara planen som PNG-bild */
@@ -750,40 +926,63 @@ function planBild(svg,text){
   return new Promise((ok,fel)=>{const img=new Image();
     img.onload=()=>{const c=document.createElement('canvas');c.width=W+80;c.height=H+top+bot;const g=c.getContext('2d');
       g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
-      g.fillStyle='#cc0000';g.font='bold 64px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText('Buratino – möbleringsplan',40,82);
+      g.fillStyle='#cc0000';g.font='bold 64px "Barlow Condensed",Arial Narrow,sans-serif';g.fillText(T('Buratino – möbleringsplan','Buratino – seating plan'),40,82);
       g.fillStyle='#0d1230';g.font='32px Barlow,Arial,sans-serif';g.fillText(text,40,128);
       g.drawImage(img,40,top,W,H);
-      g.fillStyle='#5d6275';g.font='26px Barlow,Arial,sans-serif';g.fillText('Rutor = 1 × 1 m · Grå ytor är spärrade · '+new Date().toLocaleDateString('sv-SE'),40,top+H+48);
+      g.fillStyle='#5d6275';g.font='26px Barlow,Arial,sans-serif';g.fillText(T('Rutor = 1 × 1 m · Grå ytor är spärrade · ','Squares = 1 × 1 m · Grey areas are off limits · ')+new Date().toLocaleDateString(T('sv-SE','en-GB')),40,top+H+48);
       c.toBlob(b=>b?ok(b):fel(new Error('bild')),'image/png')};
     img.onerror=fel;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)});
 }
 async function laddaNer(svg,text){
-  if(!bord.length)return toast('Lägg till några bord först');
+  if(!bord.length)return toast(T('Lägg till några bord först','Add some tables first'));
   const namn='buratino-mobleringsplan.png';let blob;
-  try{blob=await planBild(svg,text)}catch(e){return toast('Det gick inte att skapa bilden – ta en skärmdump i stället')}
+  try{blob=await planBild(svg,text)}catch(e){return toast(T('Det gick inte att skapa bilden – ta en skärmdump i stället','Could not create the image – take a screenshot instead'))}
   let dl=null;try{dl=window.claude?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null}catch(e){}
-  if(dl){try{await dl.save({filename:namn,data:blob});toast('Planritningen är sparad')}catch(e){if(e&&e.code!=='declined')toast('Det gick inte att spara här – ta en skärmdump i stället')}return}
+  if(dl){try{await dl.save({filename:namn,data:blob});toast(T('Planritningen är sparad','The plan has been saved'))}catch(e){if(e&&e.code!=='declined')toast(T('Det gick inte att spara här – ta en skärmdump i stället','Could not save here – take a screenshot instead'))}return}
   // Vanlig webbsida (t.ex. buratino.se): dela på mobilen eller ladda ner
   const fil=new File([blob],namn,{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[fil]})){await navigator.share({files:[fil],title:'Möbleringsplan'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.canShare&&navigator.canShare({files:[fil]})){await navigator.share({files:[fil],title:T('Möbleringsplan','Seating plan')});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=namn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+/* Dela planen som länk – borden kodas i adressen */
+function kodaPlan(lista){return lista.map(b=>(b.r?'r':'l'+(b.rot?1:0))+Math.round(b.x).toString(36)+'.'+Math.round(b.y).toString(36)).join('_')}
+function avkodaPlan(k){try{const ut=k.split('_').filter(Boolean).map(p=>{const m=p.match(/^(r|l[01])([0-9a-z]+)\.([0-9a-z]+)$/);if(!m)throw 0;return{r:m[1]==='r',x:parseInt(m[2],36),y:parseInt(m[3],36),rot:m[1]==='l1'?90:0}});
+  if(ut.filter(b=>b.r).length>MAXRUND||ut.filter(b=>!b.r).length>MAXLÅNG||ut.some(b=>!(b.x>=0&&b.x<=SAL.w&&b.y>=0&&b.y<=SAL.h)))return null;return ut}catch(e){return null}}
+async function delaPlan(){
+  if(!bord.length)return toast(T('Lägg till några bord först','Add some tables first'));
+  const url=APPURL+'#plan='+kodaPlan(bord),text=T('Här är min möbleringsplan för Buratino – öppna länken så ser du borden:','Here is my seating plan for Buratino – open the link to see the tables:');
+  try{if(navigator.share){await navigator.share({title:T('Möbleringsplan – Buratino','Seating plan – Buratino'),text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast(T('Länken är kopierad – klistra in den i ett meddelande till din vän','The link is copied – paste it into a message to your friend'))}
+  catch(e){prompt(T('Kopiera länken och skicka den till din vän:','Copy the link and send it to your friend:'),url)}
+}
+function öppnaDeladPlan(kod){
+  const ny=avkodaPlan(kod);
+  if(!ny||!ny.length){toast(T('Länken till planen fungerar inte','The plan link does not work'));location.hash='plan';return}
+  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="dlg"><h2>${T('En vän har delat en möbleringsplan','A friend has shared a seating plan')}</h2>
+   <p>${T(`Planen har ${ny.filter(b=>b.r).length} runda och ${ny.filter(b=>!b.r).length} avlånga bord.`,`The plan has ${ny.filter(b=>b.r).length} round and ${ny.filter(b=>!b.r).length} rectangular tables.`)}</p>
+   ${bord.length?`<p class="liten">${T('Din egen plan på den här telefonen ersätts.','Your own plan on this phone will be replaced.')}</p>`:''}
+   <div class="knappar"><button type="button" class="btn ghost" id="dnej">${T('Avbryt','Cancel')}</button><button type="button" class="btn" id="dja">${T('Öppna planen','Open the plan')}</button></div></div>`;
+  document.body.append(m);
+  const klar=ja=>{m.remove();if(ja){bord=ny;valt=null;store.set('plan2',bord)}location.hash='plan';if(location.hash==='#plan')route()};
+  m.querySelector('#dja').onclick=()=>klar(true);m.querySelector('#dnej').onclick=()=>klar(false);
 }
 function renderPlan(){
   nav.hidden=true;
-  app.innerHTML=`${banner('plan','Möbleringsplan','Lägg till bord, dra dem på plats och tryck på ett bord för att välja det. Spara planen med knappen under kartan.')}
-  <button class="btn förslag" id="fbtn">${ic('magic')}Ge förslag på bästa möblering</button>
+  app.innerHTML=`${banner('plan',T('Möbleringsplan','Seating plan'),T('Lägg till bord, dra dem på plats och tryck på ett bord för att välja det. Spara eller dela planen med knapparna under kartan.','Add tables, drag them into place and tap a table to select it. Save or share the plan with the buttons below the map.'))}
+  <button class="btn förslag" id="fbtn">${ic('magic')}${T('Ge förslag på bästa möblering','Suggest the best layout')}</button>
   <p class="liten" id="fsum" hidden></p>
-  <div class="planwrap"><svg id="plan" viewBox="0 0 ${SAL.w} ${SAL.h}" role="img" aria-label="Karta över stora salen på Buratino"></svg></div>
+  <div class="planwrap"><svg id="plan" viewBox="0 0 ${SAL.w} ${SAL.h}" role="img" aria-label="${T('Karta över stora salen på Buratino','Map of the main hall at Buratino')}"></svg></div>
   <div class="stats" id="stats"></div>
-  <button class="btn ghost ladda" id="ladda">${ic('dl')}Ladda ner planritningen</button>
-  <div class="note tip" style="margin-top:14px"><b>Regler i stora salen</b>Mer än 1 meter mellan borden. Grå ytor är spärrade. Det går bra att möblera på scenen. Runt bord: 120 cm, 6–8 personer. Avlångt bord: 182 × 76 cm, 6 personer (8 med kortändarna). Det finns 4 runda och 10 avlånga bord.</div>
-  <div class="note tip" style="margin-top:10px"><b>Långbord</b>Dra avlånga bord kant i kant – de fäster i varandra och blir ett långbord. Mellan borden i ett långbord gäller inte 1-metersregeln.</div>
+  <button class="btn ghost ladda" id="ladda">${ic('dl')}${T('Ladda ner planritningen','Download the plan')}</button>
+  <button class="btn ghost ladda" id="dela">${ic('play')}${T('Dela planen med en vän','Share the plan with a friend')}</button>
+  <div class="note tip" style="margin-top:14px"><b>${T("Regler i stora salen","Rules in the main hall")}</b>${T("Mer än 1 meter mellan borden. Grå ytor är spärrade. Det går bra att möblera på scenen. Runt bord: 120 cm, 6–8 personer. Avlångt bord: 182 × 76 cm, 6 personer (8 med kortändarna). Det finns 4 runda och 10 avlånga bord.","More than 1 metre between tables. Grey areas are off limits. You may place tables on the stage. Round table: 120 cm, 6–8 people. Rectangular table: 182 × 76 cm, 6 people (8 using the ends). There are 4 round and 10 rectangular tables.")}</div>
+  <div class="note tip" style="margin-top:10px"><b>${T("Långbord","Long tables")}</b>${T("Dra avlånga bord kant i kant – de fäster i varandra och blir ett långbord. Mellan borden i ett långbord gäller inte 1-metersregeln.","Drag rectangular tables edge to edge – they snap together into a long table. The 1-metre rule does not apply between the tables in a long table.")}</div>
   <div class="planbar" id="planbar">
-    <button class="pbtn" id="rot" aria-label="Rotera bordet">${ic('rot')}<span>Rotera</span></button>
-    <button class="pbtn" id="addL" aria-label="Skapa avlångt bord">${ic('rect')}<span>Avlångt</span></button>
-    <button class="pbtn" id="addR" aria-label="Skapa runt bord">${ic('circ')}<span>Runt</span></button>
-    <button class="pbtn" id="del" aria-label="Radera valt bord">${ic('trash')}<span>Radera</span></button>
-    <button class="pbtn" id="clr" aria-label="Töm planen">${ic('clear')}<span>Töm</span></button>
+    <button class="pbtn" id="rot" aria-label="${T('Rotera bordet','Rotate the table')}">${ic('rot')}<span>${T('Rotera','Rotate')}</span></button>
+    <button class="pbtn" id="addL" aria-label="${T('Skapa avlångt bord','Add rectangular table')}">${ic('rect')}<span>${T('Avlångt','Rectangle')}</span></button>
+    <button class="pbtn" id="addR" aria-label="${T('Skapa runt bord','Add round table')}">${ic('circ')}<span>${T('Runt','Round')}</span></button>
+    <button class="pbtn" id="del" aria-label="${T('Radera valt bord','Delete selected table')}">${ic('trash')}<span>${T('Radera','Delete')}</span></button>
+    <button class="pbtn" id="clr" aria-label="${T('Töm planen','Clear the plan')}">${ic('clear')}<span>${T('Töm','Clear')}</span></button>
   </div>`;
   const svg=document.getElementById('plan');
   const draw=()=>{
@@ -799,7 +998,7 @@ function renderPlan(){
       :`<rect data-i="${i}" x="${bbox(b).x}" y="${bbox(b).y}" width="${bbox(b).w}" height="${bbox(b).h}" rx="6" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`)}).join('')
       +lång.map(l=>{const r=ram(l);return r.rak?`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="none" stroke="${l.some(i=>fel.has(i))?'#e0303a':'var(--ink)'}" stroke-width="6" pointer-events="none"/>`:''}).join('');
     let lo=0,hi=0;Object.values(lag).forEach(l=>{if(bord[l[0]].r){lo+=6;hi+=8;return}const r=ram(l),L=Math.max(r.w,r.h),K=Math.min(r.w,r.h);lo+=2*Math.floor(L/60);hi+=2*Math.floor(L/60)+2*Math.floor(K/60)});
-    document.getElementById('stats').innerHTML=`<span><b>${bord.filter(b=>b.r).length}</b> av ${MAXRUND} runda</span><span><b>${bord.filter(b=>!b.r).length}</b> av ${MAXLÅNG} avlånga</span>${lång.length?`<span><b>${lång.length}</b> långbord</span>`:''}<span><b>${lo}${hi>lo?'–'+hi:''}</b> platser</span>${fel.size?`<span class="bad">${fel.size} bord står för tätt eller spärrat</span>`:''}`;
+    document.getElementById('stats').innerHTML=`<span><b>${bord.filter(b=>b.r).length}</b> ${T('av','of')} ${MAXRUND} ${T('runda','round')}</span><span><b>${bord.filter(b=>!b.r).length}</b> ${T('av','of')} ${MAXLÅNG} ${T('avlånga','rectangular')}</span>${lång.length?`<span><b>${lång.length}</b> ${T('långbord','long tables')}</span>`:''}<span><b>${lo}${hi>lo?'–'+hi:''}</b> ${T('platser','seats')}</span>${fel.size?`<span class="bad">${fel.size} ${T('bord står för tätt eller spärrat','tables too close or in a blocked area')}</span>`:''}`;
     store.set('plan2',bord);
   };
   const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
@@ -810,28 +1009,49 @@ function renderPlan(){
   const ok=n=>!spärrad(n)&&bord.every(b=>gap(n,b)>=GAP-.5);
   const add=r=>{let n=null;
     sök:for(let y=SAL.inre.y+100;y<SAL.inre.y2;y+=20)for(let x=SAL.inre.x+100;x<SAL.inre.x2;x+=20){const c={r,x,y,rot:0};if(ok(c)){n=c;break sök}}
-    if(!n){n={r,x:S(315),y:S(300),rot:0};toast('Det finns ingen ledig plats – flytta eller radera ett bord')}
+    if(!n){n={r,x:S(315),y:S(300),rot:0};toast(T('Det finns ingen ledig plats – flytta eller radera ett bord','There is no free space – move or delete a table'))}
     bord.push(n);valt=bord.length-1;draw()};
-  document.getElementById('addR').onclick=()=>{if(bord.filter(b=>b.r).length>=MAXRUND)return toast(`Det finns bara ${MAXRUND} runda bord`);add(true)};document.getElementById('addL').onclick=()=>{if(bord.filter(b=>!b.r).length>=MAXLÅNG)return toast(`Det finns bara ${MAXLÅNG} avlånga bord`);add(false)};
-  document.getElementById('rot').onclick=()=>{if(valt==null)return toast('Tryck på ett bord först');if(bord[valt].r)return toast('Runda bord behöver inte roteras');bord[valt].rot=(bord[valt].rot+90)%180;draw()};
-  document.getElementById('del').onclick=()=>{if(valt==null)return toast('Tryck på ett bord först');bord.splice(valt,1);valt=null;draw()};
+  document.getElementById('addR').onclick=()=>{if(bord.filter(b=>b.r).length>=MAXRUND)return toast(T(`Det finns bara ${MAXRUND} runda bord`,`There are only ${MAXRUND} round tables`));add(true)};document.getElementById('addL').onclick=()=>{if(bord.filter(b=>!b.r).length>=MAXLÅNG)return toast(T(`Det finns bara ${MAXLÅNG} avlånga bord`,`There are only ${MAXLÅNG} rectangular tables`));add(false)};
+  document.getElementById('rot').onclick=()=>{if(valt==null)return toast(T('Tryck på ett bord först','Tap a table first'));if(bord[valt].r)return toast(T('Runda bord behöver inte roteras','Round tables don\'t need rotating'));bord[valt].rot=(bord[valt].rot+90)%180;draw()};
+  document.getElementById('del').onclick=()=>{if(valt==null)return toast(T('Tryck på ett bord först','Tap a table first'));bord.splice(valt,1);valt=null;draw()};
   document.getElementById('fbtn').onclick=()=>visaFörslag((nya,g,typ,saknas)=>{bord=nya;valt=null;draw();
     const G=grupper(),st={};bord.forEach((b,i)=>{if(!b.r)st[G[i]]=(st[G[i]]||0)+1});const lb=Object.values(st).filter(n=>n>1),en=Object.values(st).filter(n=>n===1).length,run=bord.filter(b=>b.r).length,sum=document.getElementById('fsum');
-    sum.textContent=`Förslag för ${g} gäster: `+[lb.length?`${lb.length} långbord (${lb.join(' + ')} bord)`:'',en?`${en} fristående avlånga bord`:'',run?`${run} runda bord`:''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' och $1')+'. '+(saknas>0?`Med 1 meter mellan borden får inte alla plats – det saknas ungefär ${saknas} platser. Prova det andra alternativet eller färre gäster.`:'Dra borden om ni vill ändra.');sum.classList.toggle('varning',saknas>0);sum.hidden=false;
+    sum.textContent=T(`Förslag för ${g} gäster: `,`Suggestion for ${g} guests: `)+[lb.length?T(`${lb.length} långbord (${lb.join(' + ')} bord)`,`${lb.length} long tables (${lb.join(' + ')} tables)`):'',en?T(`${en} fristående avlånga bord`,`${en} free-standing rectangular tables`):'',run?T(`${run} runda bord`,`${run} round tables`):''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,T(' och $1',' and $1'))+'. '+(saknas>0?T(`Med 1 meter mellan borden får inte alla plats – det saknas ungefär ${saknas} platser. Prova det andra alternativet eller färre gäster.`,`With 1 metre between tables not everyone fits – about ${saknas} seats are missing. Try the other option or fewer guests.`):T('Dra borden om ni vill ändra.','Drag the tables if you want to change anything.'));sum.classList.toggle('varning',saknas>0);sum.hidden=false;
     svg.scrollIntoView({behavior:'smooth',block:'center'})});
   document.getElementById('ladda').onclick=()=>laddaNer(svg,document.getElementById('stats').innerText.replace(/\n/g,' · '));
-  let armed=false;const clr=document.getElementById('clr');clr.onclick=()=>{const sp=clr.querySelector('span');if(!armed){armed=true;sp.textContent='Säker?';setTimeout(()=>{armed=false;sp.textContent='Töm'},3000);return}bord=[];valt=null;draw();sp.textContent='Töm';armed=false};
+  let armed=false;const clr=document.getElementById('clr');clr.onclick=()=>{const sp=clr.querySelector('span');if(!armed){armed=true;sp.textContent=T('Säker?','Sure?');setTimeout(()=>{armed=false;sp.textContent=T('Töm','Clear')},3000);return}bord=[];valt=null;draw();sp.textContent=T('Töm','Clear');armed=false};
+  document.getElementById('dela').onclick=()=>delaPlan();
   draw();
 }
 
 /* ===================== Timer ===================== */
-function timer(min){const end=Date.now()+min*60000;toast(`Timer startad: ${min} minuter`);
-  const t=setInterval(()=>{if(Date.now()>=end){clearInterval(t);toast(`${min} minuter har gått – diskmaskinen är uppvärmd!`);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}},1000)}
+let ljud=null,timerTick=null;
+function pling(){try{ljud=ljud||new (window.AudioContext||window.webkitAudioContext)();ljud.resume&&ljud.resume();const t0=ljud.currentTime;
+  [0,.35,.7].forEach((d,k)=>{const o=ljud.createOscillator(),g=ljud.createGain();o.type='sine';o.frequency.value=k===2?1175:880;
+    g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(.35,t0+d+.02);g.gain.exponentialRampToValueAtTime(.001,t0+d+.32);o.connect(g).connect(ljud.destination);o.start(t0+d);o.stop(t0+d+.34)})}catch(e){}}
+function timer(min){
+  // Låser upp ljudet medan användaren trycker (krävs av telefonerna)
+  try{ljud=ljud||new (window.AudioContext||window.webkitAudioContext)();ljud.resume&&ljud.resume()}catch(e){}
+  store.set('timer',{end:Date.now()+min*60000,min,klar:false});toast(T(`Timer startad: ${min} minuter`,`Timer started: ${min} minutes`));visaTimer();
+}
+function visaTimer(){
+  const t=store.get('timer',null);let el=document.getElementById('timerpill');
+  if(!t){el&&el.remove();clearInterval(timerTick);timerTick=null;return}
+  if(!el){el=document.createElement('div');el.id='timerpill';el.className='timerpill';el.setAttribute('role','status');document.body.append(el)}
+  const rita=()=>{const t=store.get('timer',null);if(!t){visaTimer();return}const kvar=t.end-Date.now();
+    if(kvar<=0){if(!t.klar){t.klar=true;store.set('timer',t);pling();toast(T('Diskmaskinen är uppvärmd!','The dishwasher has heated up!'));try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+      el.classList.add('klar');el.innerHTML=`<span>✓ ${T('Diskmaskinen är uppvärmd','The dishwasher has heated up')}</span><button type="button" id="tstang">OK</button>`;clearInterval(timerTick);timerTick=null}
+    else{const m=Math.floor(kvar/60000),s=Math.floor(kvar%60000/1000);el.classList.remove('klar');
+      el.innerHTML=`<span><span class="tid">${m}:${String(s).padStart(2,'0')}</span> ${T('kvar – diskmaskinen värms upp','left – dishwasher heating up')}</span><button type="button" id="tstang" aria-label="${T('Avbryt timern','Cancel the timer')}">×</button>`}
+    el.querySelector('#tstang').onclick=()=>{store.set('timer',null);visaTimer()}};
+  rita();if(!timerTick&&!el.classList.contains('klar'))timerTick=setInterval(rita,1000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)visaTimer()});
 
 /* ===================== Routing ===================== */
 function route(){
   const h=location.hash.slice(1);cur=null;scrollTo(0,0);app.classList.remove('sidbyte');
-  if(!h)renderHome();else if(SEKTIONER[h])renderGuide(h);else if(h==='paket')renderPaket();else if(h==='kontakt')renderKontakt();else if(h==='plan')renderPlan();else if(h==='stad')renderStäd();else renderHome();
+  if(!h)renderHome();else if(SEKTIONER[h])renderGuide(h);else if(h==='paket')renderPaket();else if(h==='kontakt')renderKontakt();else if(h==='plan')renderPlan();else if(h==='stad')renderStäd();else if(h==='fel')renderFel();else if(h==='tal')renderTal();else if(h==='gahem')renderGåHem();else if(h.startsWith('plan=')){renderPlan();öppnaDeladPlan(h.slice(5))}else renderHome();
   if(sagtHej&&!app.classList.contains('magi')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){[...app.querySelectorAll('.punkt,.card,.tiles>.tile,.info,.vidare,.sok')].forEach((e,n)=>e.style.setProperty('--k',Math.min(n,10)));void app.offsetWidth;app.classList.add('sidbyte');clearTimeout(route.t);route.t=setTimeout(()=>app.classList.remove('sidbyte'),1600)}
 }
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-go],.btn,.traff,.tile');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -842,6 +1062,11 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-go],
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.steg)målSteg=+g.dataset.steg;location.hash=g.dataset.go;if(!g.dataset.go)route();return}
   const t=e.target.closest('[data-timer]');if(t)timer(+t.dataset.timer)});
 document.getElementById('home').onclick=()=>{location.hash='';route()};
+const språkUI=()=>{document.documentElement.lang=SPRÅK;const b=document.getElementById('sprak');b.textContent=SPRÅK==='en'?'SV':'EN';b.setAttribute('aria-label',SPRÅK==='en'?'Byt till svenska':'Switch to English');
+  document.getElementById('home').setAttribute('aria-label',T('Till startmenyn','Start page'));document.getElementById('hjalp').setAttribute('aria-label',T('Felsökning och hjälp','Troubleshooting and help'))};
+document.getElementById('sprak').onclick=()=>{if(!window.EN)return;SPRÅK=SPRÅK==='en'?'sv':'en';store.set('språk',SPRÅK);SÖKINDEX=null;språkUI();const y=scrollY;route();scrollTo(0,0);toast(SPRÅK==='en'?'English':'Svenska')};
+språkUI();
+visaTimer();
 addEventListener('hashchange',route);
 route();
 
