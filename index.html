@@ -251,6 +251,10 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
 .bralista{margin:8px 0 0;padding-left:22px}.bralista li{padding:4px 0}
 .forhand{margin-top:14px}.forhand summary{cursor:pointer;font-weight:600;color:var(--red)}.forhand pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;background:var(--soft);padding:12px;border-radius:12px;margin:10px 0 0}
 .storvarning{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:18px;border-radius:18px;background:var(--red);color:#fff;box-shadow:0 8px 22px -10px rgba(204,0,0,.7)}.storvarning .ik{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font:800 26px/1 Barlow,sans-serif}.storvarning b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:23px;line-height:1.15}.storvarning p{margin:8px 0 0;color:#fff}
+.felgenvag{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line)}.felgenvag>span{display:flex;align-items:center;gap:6px;font-weight:700;width:100%;font-size:15px;color:var(--mute)}.felgenvag>span svg{width:18px;height:18px}
+.felknapp{font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--red);background:#fff1f1;color:var(--red);cursor:pointer;min-height:40px}
+.felruta{scroll-margin-top:84px}
+.felfraga{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft)}.felfraga p{margin:0 0 10px;font-weight:600}.felfraga .btn{width:100%}
 .knappar{display:flex;gap:10px;margin-top:6px}.knappar .btn{flex:1}
 .timerpill{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:var(--navy);color:#fff;padding:10px 10px 10px 16px;border-radius:999px;box-shadow:0 8px 24px -8px rgba(3,9,33,.6);font-weight:600;font-size:15px}
 .timerpill .tid{font:700 20px/1 "Barlow Condensed",sans-serif;color:#ffd27a;margin-right:2px;font-variant-numeric:tabular-nums}
@@ -638,7 +642,9 @@ function stepHTML(s){
 function renderGuide(key){
   nav.hidden=true;
   const S=SEK()[key],nästa=ORDNING[ORDNING.indexOf(key)+1];
-  app.innerHTML=`${banner(key,S.namn,'',esc(S.kort))}<ol class="lista">${S.steg.map((s,i)=>stepHTML(s).replace('<li class="punkt"',`<li class="punkt" id="steg-${i}"`)).join('')}</ol>
+  const L=EN_OK()?'en':'sv',fels=FELSÖKNING.map((f,i)=>[f,i]).filter(([f])=>f.till===key);
+  const felrad=fels.length?`<div class="felgenvag"><span>${ic('info')}${T('Krånglar något?','Something not working?')}</span>${fels.map(([f,i])=>`<button type="button" class="felknapp" data-fel="${i}">${esc(f[L][0])}</button>`).join('')}</div>`:'';
+  app.innerHTML=`${banner(key,S.namn,'',esc(S.kort))}${felrad}<ol class="lista">${S.steg.map((s,i)=>stepHTML(s).replace('<li class="punkt"',`<li class="punkt" id="steg-${i}"`)).join('')}</ol>
    <div class="vidare">${nästa?`<button class="btn" data-go="${nästa}">${T('Nästa','Next')}: ${esc(SEK()[nästa].namn)}</button>`:''}<button class="btn ghost" data-go="">${T('Till startsidan','Start page')}</button></div>`;
   if(målSteg>=0){const el=document.getElementById('steg-'+målSteg);målSteg=-1;
     if(el)setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('markerad');setTimeout(()=>el.classList.remove('markerad'),2500)},60)}
@@ -932,7 +938,7 @@ function renderFel(){
   nav.hidden=true;
   const L=EN_OK()?'en':'sv';
   app.innerHTML=`${banner('fel',T('Något fungerar inte?','Something not working?'),T('Tryck på det som krånglar och gå igenom kontrollerna uppifrån.','Tap what is not working and go through the checks from the top.'))}
-  ${FELSÖKNING.map((f,i)=>{const [n,l,w]=f[L];return `<details class="felruta" id="fel-${i}"${i===öppnaFel?' open':''}><summary><span class="ik">${ic(f.ik)}</span>${esc(n)}</summary><div class="innehall"><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${w?`<div class="note warn"><b>${T('Viktigt:','Important:')}</b> ${esc(w)}</div>`:''}<div class="act"><button class="btn ghost" data-go="${f.till}"${f.steg!=null?` data-steg="${f.steg}"`:''}>${f.till?T('Öppna guiden','Open the guide'):T('Till startsidan','Start page')}</button></div></div></details>`}).join('')}
+  ${FELSÖKNING.map((f,i)=>{const [n,l,w]=f[L];return `<details class="felruta" id="fel-${i}"${i===öppnaFel?' open':''}><summary><span class="ik">${ic(f.ik)}</span>${esc(n)}</summary><div class="innehall"><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${w?`<div class="note warn"><b>${T('Viktigt:','Important:')}</b> ${esc(w)}</div>`:''}${f.till?`<div class="felfraga"><p>${T('Har ni gått igenom instruktionen för','Have you gone through the instructions for')} ${esc(SEK()[f.till]?SEK()[f.till].namn:'')}?</p><button class="btn" data-go="${f.till}"${f.steg!=null?` data-steg="${f.steg}"`:''}>${T('Öppna instruktionen','Open the instructions')}</button></div>`:`<div class="act"><button class="btn ghost" data-go="">${T('Till startsidan','Start page')}</button></div>`}</div></div></details>`}).join('')}
   <div class="card"><h2>${T('Löste det sig inte?','Still not solved?')}</h2><p>${T('Kontakta oss – men gå gärna igenom listan på kontaktsidan först.','Contact us – but please go through the list on the contact page first.')}</p><div class="act"><button class="btn" data-go="kontakt">${T('Till kontakt','Go to contact')}</button></div></div>`;
   if(öppnaFel>=0){const el=document.getElementById('fel-'+öppnaFel);öppnaFel=-1;if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
 }
@@ -1276,6 +1282,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-go],
     g.style.left=x+'px';g.style.top=y+'px';g.style.width=g.style.height=sz+'px';g.style.setProperty('--dx',Math.cos(a)*d+'px');g.style.setProperty('--dy',(Math.sin(a)*d-20)+'px');
     g.style.setProperty('--t',(.55+Math.random()*.5)+'s');g.style.setProperty('--d','0s');document.body.appendChild(g);setTimeout(()=>g.remove(),1200)}},{passive:true});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.steg)målSteg=+g.dataset.steg;location.hash=g.dataset.go;if(!g.dataset.go)route();return}
+  const fk=e.target.closest('[data-fel]');if(fk){öppnaFel=+fk.dataset.fel;if(location.hash==='#fel')route();else location.hash='fel';return}
   const t=e.target.closest('[data-timer]');if(t)timer(+t.dataset.timer)});
 document.getElementById('home').onclick=()=>{location.hash='';route()};
 const språkUI=()=>{document.documentElement.lang=SPRÅK;const b=document.getElementById('sprak');b.textContent=SPRÅK==='en'?'SV':'EN';b.setAttribute('aria-label',SPRÅK==='en'?'Byt till svenska':'Switch to English');
