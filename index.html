@@ -250,6 +250,7 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
 .liten-ik{display:inline-grid;vertical-align:-6px;margin-right:8px}.liten-ik svg{width:24px;height:24px}
 .bralista{margin:8px 0 0;padding-left:22px}.bralista li{padding:4px 0}
 .forhand{margin-top:14px}.forhand summary{cursor:pointer;font-weight:600;color:var(--red)}.forhand pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;background:var(--soft);padding:12px;border-radius:12px;margin:10px 0 0}
+.storvarning{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:18px;border-radius:18px;background:var(--red);color:#fff;box-shadow:0 8px 22px -10px rgba(204,0,0,.7)}.storvarning .ik{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font:800 26px/1 Barlow,sans-serif}.storvarning b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:23px;line-height:1.15}.storvarning p{margin:8px 0 0;color:#fff}
 .knappar{display:flex;gap:10px;margin-top:6px}.knappar .btn{flex:1}
 .timerpill{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:var(--navy);color:#fff;padding:10px 10px 10px 16px;border-radius:999px;box-shadow:0 8px 24px -8px rgba(3,9,33,.6);font-weight:600;font-size:15px}
 .timerpill .tid{font:700 20px/1 "Barlow Condensed",sans-serif;color:#ffd27a;margin-right:2px;font-variant-numeric:tabular-nums}
@@ -761,9 +762,11 @@ const instrNamn=k=>{const i=INSTR.find(x=>x[0]===k)||INSTR[INSTR.length-1];retur
 const BAND0={namn:'',datum:'',sound:'12:45',start:'',slut:'',kontakt:'',tel:'',antal:4,med:[],egetTrumset:false,egnaForst:false,paus:false,mon:'',ovrigt:''};
 const bandData=()=>({...BAND0,...store.get('bandinfo',{})});
 
+const teknikerVarning=()=>`<div class="storvarning" role="note"><span class="ik">!</span><div><b>${T('Tekniker är inte med under kvällen','The technician is not there during the evening')}</b><p>${T('Tekniker är bara med och förbereder och riggar. Under kvällen behöver ni själva ha någon på plats som kan styra volymen.','The technician only prepares and rigs. During the evening you need to have someone on site who can control the volume.')}</p><p>${T('Innan tekniker går visar hen vad som är gjort och hur ni ändrar något om det behövs.','Before leaving, the technician shows you what has been done and how to change something if needed.')}</p></div></div>`;
 function renderTekniker(){
   nav.hidden=true;
   app.innerHTML=`${banner('tekniker',T('För dig som bokat tekniker','If you have booked a technician'),T('Gäller er som hyrt premiumpaketet med tekniker. Här ser ni vad som finns på scenen, och bandet kan berätta vad de behöver så att tekniker kan förbereda allt innan.','For those who have hired the premium package with a technician. See what is on the stage, and let the band tell you what they need so the technician can prepare everything in advance.'))}
+  ${teknikerVarning()}
   <div class="tiles">
    <button class="tile hemgang" data-go="utrustning"><span class="ik">${ic('check')}</span><span><strong>${T('Detta finns på plats','This is on site')}</strong><span>${T('Mixer, högtalare, mikrofoner, stativ och kablar','Mixer, speakers, microphones, stands and cables')}</span></span></button>
    <button class="tile talknapp" data-go="bandinfo"><span class="ik">${ic('mic')}</span><span><strong>${T('Bandets behov','What the band needs')}</strong><span>${T('Bandet fyller i innan och mejlar till oss','The band fills it in beforehand and emails it to us')}</span></span></button>
@@ -805,7 +808,6 @@ function bandBehov(d){
     if(i==='annat'){r.kan++}});
   if(d.paus)r.kan+=2;
   r.stativ=r.sang+r.bles+Math.max(0,r.forst-2);
-  r.mon=+d.mon||Math.min(d.antal,LAGER.mon);
   return r}
 
 // Kanallista: vad som går in i vilken kanal
@@ -832,7 +834,7 @@ function bandText(d){
    T('KANALLISTA','INPUT LIST'),...kanalLista(d).map(([n,v,w])=>`${n}. ${v}${w?' ('+w+')':''}`),'',
    T('Uppskattat behov:','Estimated needs:'),
    `${T('Kanaler i mixern','Mixer channels')}: ${r.kan} ${T('av','of')} ${LAGER.kan}`,
-   `${T('Sångmikrofoner','Vocal microphones')}: ${r.sang}`,`${T('Förstärkarmikrofoner','Amplifier microphones')}: ${r.forst}`,`${T('Blåsmikrofoner','Wind instrument microphones')}: ${r.bles}`,`${T('Lineboxar','DI boxes')}: ${r.di}`,`${T('Monitorer','Monitors')}: ${r.mon}`,'',
+   `${T('Sångmikrofoner','Vocal microphones')}: ${r.sang}`,`${T('Förstärkarmikrofoner','Amplifier microphones')}: ${r.forst}`,`${T('Blåsmikrofoner','Wind instrument microphones')}: ${r.bles}`,`${T('Lineboxar','DI boxes')}: ${r.di}`,'',
    `${T('Eget trumset','Own drum kit')}: ${d.egetTrumset?T('Ja','Yes'):T('Nej','No')}`,`${T('Egna förstärkare','Own amplifiers')}: ${d.egnaForst?T('Ja','Yes'):T('Nej','No')}`,
    `${T('Musik från dator eller telefon i pauserna','Music from a computer or phone during breaks')}: ${d.paus?T('Ja','Yes'):T('Nej','No')}`,
    d.ovrigt?'\n'+T('Övrigt','Other')+':\n'+d.ovrigt:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').trim()}
@@ -846,6 +848,7 @@ function renderBandinfo(){
   nav.hidden=true;let d=bandData();
   const spara=()=>store.set('bandinfo',d);
   app.innerHTML=`${banner('bandinfo',T('Bandets behov','What the band needs'),T('Fyll i innan spelningen och skicka det med mejl till bokning@buratino.se. Då kan tekniker förbereda allt innan hen kommer.','Fill this in before the gig and send it by email to bokning@buratino.se. Then the technician can prepare everything before arriving.'),T('För dig som bokat tekniker','Booked a technician'))}
+  ${teknikerVarning()}
   <form id="bandform" class="bandform" autocomplete="on" onsubmit="return false">
   <div class="card"><h2>${T('Spelningen','The gig')}</h2>
    <label class="fält">${T('Bandets namn','Band name')}<input name="namn" value="${esc(d.namn)}"></label>
@@ -865,7 +868,7 @@ function renderBandinfo(){
    <label class="check"><input type="checkbox" name="egetTrumset" ${d.egetTrumset?'checked':''}><span>${T('Vi tar med eget trumset','We bring our own drum kit')}</span></label>
    <label class="check"><input type="checkbox" name="egnaForst" ${d.egnaForst?'checked':''}><span>${T('Vi tar med egna förstärkare','We bring our own amplifiers')}</span></label>
    <label class="check"><input type="checkbox" name="paus" ${d.paus?'checked':''}><span>${T('Vi vill spela musik från dator eller telefon i pauserna','We want to play music from a computer or phone during breaks')}</span></label>
-   <label class="fält">${T('Antal monitorer ni behöver','Number of monitors you need')} <span class="liten">(${T('lämna tomt så räknar vi en per person','leave empty and we count one per person')})</span><input name="mon" type="number" inputmode="numeric" min="0" max="10" value="${esc(d.mon)}"></label>
+   
    <label class="fält">${T('Övrigt till tekniker','Anything else for the technician')}<textarea name="ovrigt" rows="4" placeholder="${T('T.ex. egen utrustning ni tar med, uppställning på scenen eller särskilda önskemål','E.g. your own equipment, stage layout or special requests')}">${esc(d.ovrigt)}</textarea></label></div>
   </form>
   <div class="card skicka"><h2>${T('Skicka till Buratino','Send to Buratino')}</h2><p class="liten">${T('Det ni fyller i sparas på den här telefonen, så ni kan fortsätta senare.','What you fill in is saved on this phone, so you can continue later.')}</p>
@@ -880,10 +883,10 @@ function renderBandinfo(){
      ${KAN_LINEA.includes(m.i)?`<div class="vagval" role="radiogroup" aria-label="${T('Hur ska det kopplas?','How should it be connected?')}"><label><input type="radio" name="k${i}" data-f="k" value="di" ${ljudväg(m)==='di'?'checked':''}> ${T('Kan linas (linebox)','Can be DI\'d (DI box)')}</label><label><input type="radio" name="k${i}" data-f="k" value="mic" ${ljudväg(m)==='mic'?'checked':''}> ${T('Måste micka förstärkaren','Must mic the amp')}</label></div>`:''}
      ${m.i&&m.i!=='sang'?`<label class="sjung"><input type="checkbox" data-f="s" ${m.s?'checked':''}> ${m.i==='trummor'?T('Trummisen sjunger','The drummer sings'):T('Sjunger också','Also sings')}</label>`:''}</div></div>`).join('')};
   const upd=()=>{const r=bandBehov(d),rad=(n,v,max)=>`<div class="behovrad${v>max?' over':''}"><span>${n}</span><b>${v} / ${max}</b></div>`;
-    const over=[['kan',r.kan],['sang',r.sang],['forst',r.forst],['bles',r.bles],['di',r.di],['mon',r.mon],['stativ',r.stativ]].some(([k,v])=>v>LAGER[k]);
+    const over=[['kan',r.kan],['sang',r.sang],['forst',r.forst],['bles',r.bles],['di',r.di],['stativ',r.stativ]].some(([k,v])=>v>LAGER[k]);
     const harTrummor=d.med.slice(0,d.antal).some(m=>m.i==='trummor'),harGit=d.med.slice(0,d.antal).some(m=>m.i==='elgitarr'||m.i==='bas');
     behov.innerHTML=`<p class="liten" style="margin-top:0">${T('Uppskattat utifrån bandet ovan, jämfört med det som finns på plats:','Estimated from the band above, compared with what is on site:')}</p>
-     ${rad(T('Kanaler i mixern','Mixer channels'),r.kan,LAGER.kan)}${rad(T('Sångmikrofoner','Vocal microphones'),r.sang,LAGER.sang)}${rad(T('Förstärkarmikrofoner','Amplifier microphones'),r.forst,LAGER.forst)}${rad(T('Blåsmikrofoner','Wind microphones'),r.bles,LAGER.bles)}${rad(T('Lineboxar','DI boxes'),r.di,LAGER.di)}${rad(T('Monitorer','Monitors'),r.mon,LAGER.mon)}${rad(T('Mikrofonstativ','Microphone stands'),r.stativ,LAGER.stativ)}
+     ${rad(T('Kanaler i mixern','Mixer channels'),r.kan,LAGER.kan)}${rad(T('Sångmikrofoner','Vocal microphones'),r.sang,LAGER.sang)}${rad(T('Förstärkarmikrofoner','Amplifier microphones'),r.forst,LAGER.forst)}${rad(T('Blåsmikrofoner','Wind microphones'),r.bles,LAGER.bles)}${rad(T('Lineboxar','DI boxes'),r.di,LAGER.di)}${rad(T('Mikrofonstativ','Microphone stands'),r.stativ,LAGER.stativ)}
      ${over?`<div class="note warn"><b>${T('Mer än det som finns:','More than is on site:')}</b> ${T('Vi har mer utrustning än det som står i listan och brukar kunna lösa det mesta. Hör av er och fråga innan, och skriv det under Övrigt.','We have more equipment than the list shows and can usually solve most things. Get in touch and ask beforehand, and write it under Anything else.')}</div>`:''}
      ${harTrummor&&!d.egetTrumset?`<div class="note warn"><b>${T('Trumset:','Drum kit:')}</b> ${T('Bandet tar med sina egna instrument, även trumset. Bocka i nedan när ni har koll på det.','The band brings their own instruments, including the drum kit. Tick below once that is sorted.')}</div>`:''}
      ${!d.egnaForst&&d.med.slice(0,d.antal).some(m=>KAN_LINEA.includes(m.i)&&m.i!=='akgitarr'&&ljudväg(m)==='mic')?`<div class="note warn"><b>${T('Förstärkare:','Amplifiers:')}</b> ${T('Bandet tar med sina egna förstärkare. Bocka i nedan när ni har koll på det.','The band brings their own amplifiers. Tick below once that is sorted.')}</div>`:''}`;
