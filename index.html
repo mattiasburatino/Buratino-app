@@ -116,6 +116,12 @@ a.btn:not(.ghost){color:#fff}
 .btn.låst{pointer-events:none;background:#d9cfcc;border-color:#d9cfcc;color:#6b5f5c!important;cursor:not-allowed}
 .btn.ghost{background:#fff;color:var(--red2)!important;border-color:var(--line)}
 .nav{display:none}
+.rum{margin-top:12px}
+.rumhuvud{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:4px;border-bottom:2px solid var(--red)}
+.rumhuvud h2{font-size:22px;margin:0}
+.rumklar{font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap}
+.rumklar.ok{color:#1d7a3a}
+.rum .check:last-child{border-bottom:0}
 .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .check input{width:26px;height:26px;accent-color:var(--red);flex:none;margin:0}
 
@@ -237,7 +243,7 @@ kok: {namn:"Kök & städ", kort:"Disk, kyl och städning", ikon:"cup", steg:[
  {t:"Håll kylen stängd", plats:"Köket", b:"Kylen är en industrimodell med nästan ingen isolering, så den blir snabbt varm om dörren står öppen.", tip:"Stäng dörren så är temperaturen normal igen efter 5–10 minuter."},
  {t:"Diskmaskinen", plats:"Köket", b:"Diskmaskinen har en egen steg-för-steg-guide. Starta den i god tid – den behöver cirka 15 minuter för att värmas upp.", knapp:{text:"Öppna diskmaskinsguiden", till:"disk"}, bild:{src:"img/disk-korg.jpg", alt:"Diskkorg med tallrikar, glas och bestick", w:900, h:528}},
  {t:"Toaletterna", plats:"Toaletterna", b:"Det finns tvål, cirka tre rullar toalettpapper per toalett och soppåsar.", warn:"Ni ansvarar för att tömma soppåsarna när evenemanget är slut."},
- {t:"Städar ni själva?", b:["Stora salen och scenen: dammsug och våttorka golvet (golvskurmaskinen får användas), torka ytor och ta bort skräp.","Loungen: dammsug och våttorka, torka bord, möbler och balkongräcket.","Entrén och garderoben: dammsug och våttorka, torka ytor, dörrhandtag, hyllor och galgar.","Kök och bardisk: torka bänkar, spis, ugn, mikro och kylen in- och utvändigt. Torka bardisken, även under. Stäng av alla apparater.","Toaletter: rengör toalettstolar, handfat och speglar, torka ytor och våttorka golvet. Ta ut soppåsarna.","Torka fönsterbänkarna i alla rum."], tip:"Lokalen ska vara i samma skick som när ni kom. Vill ni slippa städa kan ni boka städning – se villkoren i ert paket på buratino.se.", warn:"Är lokalen inte städad kan en extra städavgift tillkomma.", knapp:{text:"Öppna städlistan och bocka av", till:"stad"}},
+ {t:"Städar ni själva?", b:["Stora salen, scenen och korridoren: dammsug och våttorka golvet (golvskurmaskinen får användas), torka ytor och ta bort skräp.","Loungen: dammsug och våttorka, torka bord, möbler och balkongräcket.","Entrén, hallen och garderoben: dammsug och våttorka golvet (golvskurmaskinen får användas), torka ytor, dörrhandtag, hyllor och galgar.","Kök och bardisk: torka bänkar, spis, ugn, mikro och kylen in- och utvändigt. Torka bardisken, även under. Stäng av alla apparater.","Toaletter: rengör toalettstolar, handfat och speglar, torka ytor och våttorka golvet. Ta ut soppåsarna.","Torka fönsterbänkarna i alla rum."], tip:"Lokalen ska vara i samma skick som när ni kom. Vill ni slippa städa kan ni boka städning – se villkoren i ert paket på buratino.se.", warn:"Är lokalen inte städad kan en extra städavgift tillkomma.", knapp:{text:"Öppna städlistan och bocka av", till:"stad"}},
  {t:"Sopor", b:"Buratino har ingen sophantering. Ta med soporna hem eller till en återvinningscentral.", warn:"Lämna aldrig sopor vid kyrkans soprum."}
 ]},
 disk: {namn:"Diskmaskin", kort:"Starta, diska, töm", ikon:"dish", steg:[
@@ -253,6 +259,19 @@ mobler: {namn:"Möbler", kort:"Förråd och möbleringsplan", ikon:"table", steg
  {t:"Möbelförrådet", plats:"Dörren i den målade väggen i stora salen", b:"Stolar och bord hittar ni i möbelförrådet, bakom dörren i väggen med Göteborgsmotivet i stora salen.", bild:{src:"img/mobelforrad.jpg", alt:"Den röda väggen med Göteborgsmotiv i stora salen, där dörren till möbelförrådet är inringad", w:1000, h:434}},
  {t:"Planera borden", b:["Runt bord: 120 cm i diameter, 6–8 personer.","Avlångt bord: 182 × 76 cm, 6 personer – 8 om ni även sitter på kortändarna.","Det finns 4 runda och 10 avlånga bord.","Ha mer än 1 meter mellan borden.","Vill ni ha långbord? Ställ avlånga bord kant i kant."], knapp:{text:"Öppna möbleringsplanen", till:"plan"}},
  {t:"Återställ när ni är klara", plats:"Möbelförrådet", b:["Ställ tillbaka allt som det stod när ni kom.","Tio stolar per stapel.","Tio bord på varje vagn."]}
+]},
+skur: {namn:"Skurmaskin", kort:"Tvätta golven", ikon:"skur", steg:[
+ {t:"Hämta skurmaskinen", plats:"Möbelförrådet", b:["Skurmaskinen (Kärcher BR 55/40 W) står i möbelförrådet, som också är städförråd.","Dra ur laddkabeln ur vägguttaget och häng upp den på maskinen innan ni kör iväg."], bild:{src:"img/skur-maskin.jpg", alt:"Skurmaskinen Kärcher BR 55/40 W", w:900, h:675}},
+ {t:"Plocka upp och dammsug först", b:"Skurmaskinen tvättar golvet – den tar inte upp skräp. Plocka upp skräp och dammsug innan ni börjar."},
+ {t:"Fyll på vatten och medel", plats:"Under det svarta locket", b:["Fäll upp det svarta locket. Under det finns ett hål för rent vatten (se bilden).","Fyll på ljummet vatten i hålet.","Häll i Effektol Extra: ca 1 dl till full tank (40 liter). Är golvet väldigt smutsigt kan ni ta upp till 2 dl.","Fäll ner locket."], warn:"Använd bara Effektol Extra – aldrig diskmedel eller annat som skummar.", bild:{src:"img/skur-pafyllning.jpg", alt:"Under skurmaskinens lock: hålet där man fyller på rent vatten och rengöringsmedel är inringat", w:900, h:923}},
+ {t:"Starta och kör dit ni ska", plats:"Reglagepanelen", b:["Vrid nyckeln (1) till I.","Slå på körmotorn med brytaren längst till vänster (2).","Vrid programväljaren (3) till läge 1 – bilsymbolen (körläget).","Håll in körbygeln på handtaget och kör maskinen dit ni ska börja."], bild:{src:"img/skur-panel.jpg", alt:"Skurmaskinens reglagepanel med siffror: 1 nyckeln, 2 körmotorn, 3 programväljaren, 4 vattenmängden, 5 nödstoppet och 6 spaken för sugbalken", w:1000, h:593}},
+ {t:"Fäll upp stödhjulet", plats:"Vänster sida, nere vid golvet", b:["Stödhjulet sitter fram under maskinen. När ni kör maskinen till och från platsen ska det vara utfällt (nedre bilden).","Är det inte utfällt: tippa maskinen bakåt mot er så att framdelen lyfter – då fälls stödhjulet ut automatiskt.","Innan ni börjar skura: fäll upp stödhjulet med spaken nere på vänster sida (övre bilden), så att borstarna kommer ner mot golvet."], bild:{src:"img/skur-stodhjul.jpg", alt:"Överst spaken för stödhjulet nere på vänster sida, nederst stödhjulet fram under maskinen när det är utfällt", w:1000, h:1178}},
+ {t:"Fäll ner sugbalken", plats:"Bak på maskinen", b:"Fäll ner sugbalken med spaken nere till höger bak på maskinen. Sugbalken är skrapan längst bak som suger upp det smutsiga vattnet.", bild:{src:"img/skur-sugbalk.jpg", alt:"Överst spaken för sugbalken, nederst själva sugbalken längst bak på maskinen", w:1000, h:910}},
+ {t:"Välj program och börja skura", plats:"Programväljaren", b:["Vrid programväljaren till läge 2 – ”Skura + suga”.","Vrid upp vattenmängden (4) – börja lågt och öka lite i taget.","Håll in körbygeln och kör lugnt framåt i raka banor som överlappar varandra lite."], warn:"Stå inte still på samma ställe med borstarna igång.", tip:"Stora salen, scenen, korridoren, entrén, hallen och garderoben får skuras med maskinen.", bild:{src:"img/skur-program.jpg", alt:"Programväljaren med lägena 1 Kör och 2 Skura + suga (det som ska väljas), samt Bara skura, Bara suga, Polera och Polera + suga", w:1300, h:728}},
+ {t:"Avsluta", b:["Stäng vattnet (4) och kör någon meter till, så att det sista vattnet sugs upp.","Fäll upp sugbalken med spaken.","Fäll ut stödhjulet: tippa maskinen bakåt mot er så att framdelen lyfter – då fälls det ut automatiskt och borstarna lyfts från golvet.","Vrid programväljaren till OFF och vrid sedan nyckeln till 0."], tip:"Vrider ni av nyckeln först fortsätter sugen ca 10 sekunder. Det är normalt."},
+ {t:"Töm smutsvattnet", plats:"Vänstra toaletten i entrén", b:["Kör maskinen till den vänstra toaletten i entrén.","Ta ner tömningsslangen från sidan av maskinen, håll den över golvbrunnen och öppna den.","Skölj ur smutsvattentanken med lite rent vatten.","Häng tillbaka slangen. Låt locket stå på glänt så att tanken torkar."], warn:"Töm aldrig smutsvattnet i handfatet eller ute.", bild:{src:"img/skur-reglage.jpg", alt:"Skurmaskinen från sidan med tömningsslangen för smutsvatten inringad", w:860, h:663}},
+ {t:"Ställ tillbaka och ladda", plats:"Möbelförrådet", b:["Ställ tillbaka maskinen i möbelförrådet.","Sätt laddkabeln i vägguttaget. Displayen blinkar gult när den laddar och lyser grönt när batteriet är fullt."], warn:"Glöm inte att sätta den på laddning – nästa gäst behöver ett laddat batteri."},
+ {t:"Om något krånglar", b:["Nödstopp: tryck på den röda knappen (5). För att starta igen – vrid nyckeln till 0, vrid nödstoppsknappen så att den släpper och vrid nyckeln till I.","Suger den dåligt? Smutsvattentanken kan vara full – töm den.","Startar den inte? Batteriet kan vara tomt. Kontakta oss – försök inte laga själv."], knapp:{text:"Kontakt", till:"kontakt"}}
 ]},
 sakringar: {namn:"Säkringar", kort:"Om strömmen går", ikon:"bolt", steg:[
  {t:"Huvudsäkringarna", plats:"Bakom bardisken, i mitten", b:"Huvudsäkringarna sitter i det röda skåpet i mitten bakom bardisken – det med skivomslaget på. Grundregeln: alla säkringar ska stå rakt upp.", bild:{src:"img/sakringsskap.jpg", alt:"Baren sedd framifrån, med det röda säkringsskåpet i mitten bakom bardisken inringat", w:1000, h:618}},
@@ -274,7 +293,18 @@ projektor: {namn:"Projektor & duk", kort:"Tillägg – om ni hyrt projektor", ik
 ]}
 };
 
-const ORDNING = ["las","ljus","ljud","mobler","kok","disk","sakringar"];
+const STÄDLISTA = [
+ ["Stora salen",["Ta bort allt skräp","Torka bord och ytor","Dammsug golvet","Våttorka golvet (golvskurmaskinen får användas)"]],
+ ["Scenen",["Ta bort allt skräp","Torka ytor","Dammsug golvet","Våttorka golvet"]],
+ ["Korridoren",["Ta bort allt skräp","Dammsug golvet","Våttorka golvet (golvskurmaskinen får användas)"]],
+ ["Loungen",["Torka bord och möbler","Torka balkongräcket","Dammsug golvet","Våttorka golvet"]],
+ ["Entrén, hallen och garderoben",["Torka ytor och dörrhandtag","Torka hyllor och galgar","Dammsug golvet","Våttorka golvet (golvskurmaskinen får användas)"]],
+ ["Köket",["Torka bänkarna","Rengör spis och ugn","Rengör mikron","Torka kylen in- och utvändigt","Stäng av alla apparater"]],
+ ["Bardisken",["Torka bardisken","Torka under bardisken"]],
+ ["Toaletterna",["Rengör toalettstolarna","Rengör handfat och speglar","Torka ytor","Våttorka golvet","Ta ut soppåsarna"]],
+ ["Sist av allt",["Torka fönsterbänkarna i alla rum","Ta med alla sopor när ni går"]]
+];
+const ORDNING = ["las","ljus","ljud","mobler","kok","disk","skur","sakringar"];
 const HELA = ["fore","las","ljus","ljud","kok","disk","mobler"];
 
 const W='https://www.buratino.se';
@@ -304,6 +334,7 @@ const IK = {
  rect:'<rect x="3" y="8" width="18" height="8" rx="1.5"/>',
  circ:'<circle cx="12" cy="12" r="7.5"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ skur:'<path d="M6 4h9a3 3 0 0 1 3 3v9H6z"/><path d="M15 4l3-2"/><circle cx="8.5" cy="19" r="2"/><circle cx="15.5" cy="19" r="2"/>',
  clear:'<path d="M6 6l12 12M18 6L6 18"/>',
  magic:'<path d="M5 19L17 7M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',
  play:'<path d="M8 5l11 7-11 7z"/>',
@@ -349,7 +380,7 @@ function renderHome(){
 
 /* ===================== Sök ===================== */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const SYNONYM={mick:'mikrofon',micke:'mikrofon',mic:'mikrofon',mik:'mikrofon',musik:'spela',spotify:'bluetooth',telefon:'bluetooth',mobil:'bluetooth',ström:'säkring',strom:'sakring',propp:'säkring',proppar:'säkring',wifi:'lösenord',wi:'lösenord',internet:'lösenord',nät:'lösenord',tv:'projektor',film:'projektor',bild:'projektor',duk:'projektor',bord:'bord',stolar:'stol',toa:'toalett',wc:'toalett',sopor:'sopor',skräp:'sopor',diska:'disk',kod:'kod',nyckel:'kod',dörr:'dörr',rök:'rökmaskin',dans:'dansljus',lampor:'ljus',lampa:'ljus',belysning:'ljus',volym:'volym',limiter:'limiter',begränsare:'limiter',tyst:'limiter',gain:'gain',band:'band',dj:'dj',högtalare:'högtalare',städa:'städ'};
+const SYNONYM={mick:'mikrofon',micke:'mikrofon',mic:'mikrofon',mik:'mikrofon',musik:'spela',spotify:'bluetooth',telefon:'bluetooth',mobil:'bluetooth',ström:'säkring',strom:'sakring',propp:'säkring',proppar:'säkring',wifi:'lösenord',wi:'lösenord',internet:'lösenord',nät:'lösenord',tv:'projektor',film:'projektor',bild:'projektor',duk:'projektor',bord:'bord',stolar:'stol',toa:'toalett',wc:'toalett',sopor:'sopor',skräp:'sopor',diska:'disk',kod:'kod',nyckel:'kod',dörr:'dörr',rök:'rökmaskin',dans:'dansljus',lampor:'ljus',lampa:'ljus',belysning:'ljus',volym:'volym',limiter:'limiter',begränsare:'limiter',tyst:'limiter',gain:'gain',band:'band',dj:'dj',högtalare:'högtalare',städa:'städ',skurmaskin:'skurmaskin',golvskurmaskin:'skurmaskin',kärcher:'skurmaskin',moppa:'skurmaskin',effektol:'effektol'};
 let SÖKINDEX=null;
 function byggIndex(){
   const ix=[];
@@ -440,20 +471,23 @@ function renderKontakt(){
 /* ===================== Städlista ===================== */
 function renderStäd(){
   nav.hidden=true;
-  const lista=SEKTIONER.kok.steg.find(s=>s.knapp&&s.knapp.till==='stad').b;
-  const ck=store.get('städlista',[]).filter(i=>i<lista.length);
+  const alla=STÄDLISTA.flatMap(([rum,p])=>p.map(x=>rum+'|'+x));
+  const ck=new Set(store.get('städlista2',[]).filter(k=>alla.includes(k)));
   app.innerHTML=`${banner('stad','Städlista','Bocka för varje moment när det är klart.','Kök & städ')}
-  <div class="card"><p class="liten" id="sklar"></p>
-   ${lista.map((f,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ck.includes(i)?'checked':''}><span>${esc(f)}</span></label>`).join('')}</div>
-  <div class="vidare"><button class="btn ghost" data-go="kok">Tillbaka till Kök & städ</button><button class="btn ghost" type="button" id="snoll">Börja om</button></div>`;
+  <p class="liten" id="sklar"></p>
+  ${STÄDLISTA.map(([rum,p])=>`<div class="card rum"><div class="rumhuvud"><h2>${esc(rum)}</h2><span class="rumklar" data-rum="${esc(rum)}"></span></div>
+   ${p.map(x=>{const k=rum+'|'+x;return`<label class="check"><input type="checkbox" data-k="${esc(k)}" ${ck.has(k)?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('')}
+  <div class="vidare"><button class="btn" data-go="skur">Så använder ni skurmaskinen</button><button class="btn ghost" data-go="kok">Tillbaka till Kök & städ</button><button class="btn ghost" type="button" id="snoll">Börja om</button></div>`;
   const boxar=[...app.querySelectorAll('.check input')],klar=document.getElementById('sklar');
-  const upd=()=>{const val=boxar.filter(x=>x.checked).map(x=>+x.dataset.i);store.set('städlista',val);
-    const alla=val.length===lista.length;klar.className=alla?'note tip':'liten';klar.style.marginTop=alla?'0':'';
-    klar.innerHTML=alla?'<b>Allt är klart – tack!</b> Glöm inte att ta med soporna.':`<b>${val.length} av ${lista.length}</b> moment klara`};
+  const upd=()=>{const val=boxar.filter(x=>x.checked).map(x=>x.dataset.k);store.set('städlista2',val);
+    STÄDLISTA.forEach(([rum,p])=>{const n=p.filter(x=>val.includes(rum+'|'+x)).length,el=app.querySelector(`.rumklar[data-rum="${CSS.escape(rum)}"]`);if(el){el.textContent=n===p.length?'✓ Klart':`${n}/${p.length}`;el.classList.toggle('ok',n===p.length)}});
+    const allt=val.length===alla.length;klar.className=allt?'note tip':'liten';
+    klar.innerHTML=allt?'<b>Allt är klart – tack!</b> Glöm inte att ta med soporna.':`<b>${val.length} av ${alla.length}</b> moment klara`};
   boxar.forEach(c=>c.onchange=upd);
   document.getElementById('snoll').onclick=()=>{boxar.forEach(c=>c.checked=false);upd()};
   upd();
 }
+
 
 /* ===================== Möbleringsplan ===================== */
 /* Ritningen är samma som i gamla appen (map.svg). Enhet: cm.
