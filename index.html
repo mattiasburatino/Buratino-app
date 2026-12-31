@@ -196,7 +196,7 @@ const SEKTIONER = {
 fore: {namn:"Läs innan du kommer", kort:"Regler för kvällen", ikon:"info", steg:[
  {t:"Välkommen till Buratino!", b:"Här är det viktigaste att veta innan ni kommer: vad som gäller för dörren, volymen och soporna. Hur larm, ljus, ljud och kök fungerar hittar ni under de andra rutorna på startsidan."},
  {t:"Ta bilder när ni kommer", b:"Fotografera hur möbler, bord och blommor står. Då är det lätt att ställa tillbaka allt likadant när ni är klara.", tip:"Ta bilder i stora salen, foajén och vid baren."},
- {t:"Bara vårt ljudsystem", b:"Det är inte tillåtet att ta med egna högtalare eller spela musik från något annat än Buratinos eget PA-system.", warn:"På vardagar gäller strängare regler för volymen."},
+ {t:"Bara vårt ljudsystem", b:"Det är inte tillåtet att ta med egna högtalare eller spela musik från något annat än Buratinos eget PA-system.", warn:"Ljudsystemet har en maxvolym som beror på dag och tid och sänks automatiskt kl. 00.00 och kl. 02.00. Har ni band – planera att vara klara före kl. 00.00.", knapp:{text:"Läs om maxvolymen", till:"ljud", steg:8}},
  {t:"Använd bakdörren", b:"Var inte på framsidan och låt inte ytterdörren stå öppen. Använd gärna dörren på baksidan när ni går ut och in.", bild:{src:"img/bakdorr.jpg", alt:"Stora salen sett från ingången, med bakdörren på vänster sida inringad", w:1000, h:562}},
  {t:"Efter klockan 22.00", b:["Var inne i lokalen och undvik att låta utomhus.","Ytterdörren ska vara stängd – det dämpar ljudet ut från huset så att vi håller volymreglerna.","Det går bra att gå in och ut, men dörren får inte stå öppen."], bild:{src:"img/dorr-varning.jpg", alt:"Gul varningsskylt på ytterdörren: Dörren är larmad – denna dörr skall hållas stängd efter 22.00", w:700, h:475}},
  {t:"Om ytterdörren står öppen efter 22.00", b:"Då ljuder en signal vid dörren och en lampa blinkar rött. Stäng dörren så återställs larmet.", warn:"Ignoreras signalen skickas larmet efter en stund vidare till väktarbolaget, som kommer ut och ber er stänga dörren. En kostnad kan då tillkomma.", tip:"Berätta för gästerna så att ingen ställer upp dörren."},
@@ -229,7 +229,8 @@ ljud: {namn:"Ljud", kort:"Starta och spela musik", ikon:"sound", steg:[
  {t:"Välj ”Grundljud Buratino”", plats:"Skärmen på väggen", b:"Tryck på rutan uppe till höger och välj ”Grundljud Buratino”.", bild:{src:"img/mixer-ruta.jpg", alt:"Mixerskärmen där rutan uppe till höger är markerad", w:900, h:570}},
  {t:"Spela med sladd (rekommenderas)", plats:"Väggen vid mediaplatsen", b:"Koppla in telefonen eller datorn i det vanliga 3,5 mm-uttaget på väggen.", tip:"Sladd ger bäst stabilitet och ljudkvalitet. Saknar din telefon uttag – ta med en adapter som passar din modell."},
  {t:"Eller spela via Bluetooth", plats:"Mediaplatsen", b:["Håll in den runda svarta knappen till höger om strömbrytarna (märkt Bluetooth) i minst 3 sekunder.","Anslut din telefon till DN-200BR.","Volymen styr du på skärmen med reglage 1 och 2.","Ska någon annan ansluta senare: håll in knappen igen."], bild:{src:"img/bluetooth.jpg", alt:"Den runda svarta Bluetooth-knappen under skylten Bluetooth – håll inne 3 sek", w:600, h:782}},
- {t:"Mikrofonerna", plats:"Skärmen på väggen", b:"Mikrofonerna är alltid inkopplade. Volymen styr du på skärmen – dra reglage 3 och 4 upp eller ner med fingret.", tip:"Reglage 1 och 2 styr volymen för Bluetooth.", bild:{src:"img/mixer-kanaler.jpg", alt:"Mixerskärmen där reglage 1 och 2 (Bluetooth) och reglage 3 och 4 (mikrofonerna) är markerade", w:900, h:570}}
+ {t:"Mikrofonerna", plats:"Skärmen på väggen", b:"Mikrofonerna är alltid inkopplade. Volymen styr du på skärmen – dra reglage 3 och 4 upp eller ner med fingret.", tip:"Reglage 1 och 2 styr volymen för Bluetooth.", bild:{src:"img/mixer-kanaler.jpg", alt:"Mixerskärmen där reglage 1 och 2 (Bluetooth) och reglage 3 och 4 (mikrofonerna) är markerade", w:900, h:570}},
+ {t:"Maxvolym och limiter", plats:"Hela ljudsystemet", b:["Ljudsystemet har en inbyggd maxvolym som beror på dag och tid. Fredag och lördag tillåts lite högre volym än på vardagar.","Kl. 00.00 sänks maxvolymen något, och kl. 02.00 sänks den en gång till.","Spelar en dj eller ett band för högt säger systemet ifrån: volymen sänks kraftigt i ca 20 sekunder och går sedan tillbaka till rätt nivå under ca 20 sekunder."], warn:"Sjunker volymen plötsligt? Sänk volymen på det ni spelar ifrån – dj-bordet, elgitarren, pianot osv. Oftast är det gain som är för högt inställt.", tip:"Har ni band rekommenderar vi att spelningen är klar före kl. 00.00, när den första sänkningen kommer."}
 ]},
 kok: {namn:"Kök & städ", kort:"Disk, kyl och städning", ikon:"cup", steg:[
  {t:"Köket", plats:"Köket", b:"Här finns kaffebryggare, vattenkokare, mikro, spis, ugn, kylskåp och industridiskmaskin. Allt fungerar direkt när det är inkopplat – inga timers eller specialinställningar.", bild:{src:"img/kok.jpg", alt:"Köksbänken med kaffebryggare, vattenkokare och mikro", w:900, h:845}},
@@ -348,7 +349,7 @@ function renderHome(){
 
 /* ===================== Sök ===================== */
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const SYNONYM={mick:'mikrofon',micke:'mikrofon',mic:'mikrofon',mik:'mikrofon',musik:'spela',spotify:'bluetooth',telefon:'bluetooth',mobil:'bluetooth',ström:'säkring',strom:'sakring',propp:'säkring',proppar:'säkring',wifi:'lösenord',wi:'lösenord',internet:'lösenord',nät:'lösenord',tv:'projektor',film:'projektor',bild:'projektor',duk:'projektor',bord:'bord',stolar:'stol',toa:'toalett',wc:'toalett',sopor:'sopor',skräp:'sopor',diska:'disk',kod:'kod',nyckel:'kod',dörr:'dörr',rök:'rökmaskin',dans:'dansljus',lampor:'ljus',lampa:'ljus',belysning:'ljus',volym:'volym',högtalare:'högtalare',städa:'städ'};
+const SYNONYM={mick:'mikrofon',micke:'mikrofon',mic:'mikrofon',mik:'mikrofon',musik:'spela',spotify:'bluetooth',telefon:'bluetooth',mobil:'bluetooth',ström:'säkring',strom:'sakring',propp:'säkring',proppar:'säkring',wifi:'lösenord',wi:'lösenord',internet:'lösenord',nät:'lösenord',tv:'projektor',film:'projektor',bild:'projektor',duk:'projektor',bord:'bord',stolar:'stol',toa:'toalett',wc:'toalett',sopor:'sopor',skräp:'sopor',diska:'disk',kod:'kod',nyckel:'kod',dörr:'dörr',rök:'rökmaskin',dans:'dansljus',lampor:'ljus',lampa:'ljus',belysning:'ljus',volym:'volym',limiter:'limiter',begränsare:'limiter',tyst:'limiter',gain:'gain',band:'band',dj:'dj',högtalare:'högtalare',städa:'städ'};
 let SÖKINDEX=null;
 function byggIndex(){
   const ix=[];
@@ -395,7 +396,7 @@ let cur=null;
 function stepHTML(s){
   const body=Array.isArray(s.b)?`<ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(s.b)}</p>`;
   const foto=s.bild?`<a class="foto" href="${s.bild.src}" target="_blank" rel="noopener"><img src="${s.bild.src}" alt="${esc(s.bild.alt)}" loading="lazy" width="${s.bild.w||900}" height="${s.bild.h||675}"></a>`:'';
-  const act=!s.knapp?'':s.knapp.bild?`<div class="act"><a class="btn ghost" href="${s.knapp.bild}" target="_blank" rel="noopener">${esc(s.knapp.text)}</a></div>`:`<div class="act"><button class="btn ghost" ${s.knapp.timer?`data-timer="${s.knapp.timer}"`:`data-go="${s.knapp.till}"`}>${esc(s.knapp.text)}</button></div>`;
+  const act=!s.knapp?'':s.knapp.bild?`<div class="act"><a class="btn ghost" href="${s.knapp.bild}" target="_blank" rel="noopener">${esc(s.knapp.text)}</a></div>`:`<div class="act"><button class="btn ghost" ${s.knapp.timer?`data-timer="${s.knapp.timer}"`:`data-go="${s.knapp.till}"${s.knapp.steg!=null?` data-steg="${s.knapp.steg}"`:''}`}>${esc(s.knapp.text)}</button></div>`;
   return `<li class="punkt"><h2>${esc(s.t)}</h2>${s.plats?`<span class="where">${ic('pin')}${esc(s.plats)}</span>`:''}${body}${foto}
    ${s.warn?`<div class="note warn"><b>Viktigt:</b> ${esc(s.warn)}</div>`:''}${s.tip?`<div class="note tip"><b>Tips:</b> ${esc(s.tip)}</div>`:''}${act}</li>`;
 }
@@ -740,7 +741,7 @@ function route(){
   const h=location.hash.slice(1);cur=null;scrollTo(0,0);
   if(!h)renderHome();else if(SEKTIONER[h])renderGuide(h);else if(h==='paket')renderPaket();else if(h==='kontakt')renderKontakt();else if(h==='plan')renderPlan();else if(h==='stad')renderStäd();else renderHome();
 }
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;if(!g.dataset.go)route();return}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.steg)målSteg=+g.dataset.steg;location.hash=g.dataset.go;if(!g.dataset.go)route();return}
   const t=e.target.closest('[data-timer]');if(t)timer(+t.dataset.timer)});
 document.getElementById('home').onclick=()=>{location.hash='';route()};
 addEventListener('hashchange',route);
