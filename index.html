@@ -871,6 +871,7 @@ function renderBandinfo(){
    <div id="behov"></div>
    <label class="check"><input type="checkbox" name="egetTrumset" ${d.egetTrumset?'checked':''}><span>${T('Vi tar med eget trumset','We bring our own drum kit')}</span></label>
    <label class="check"><input type="checkbox" name="egnaForst" ${d.egnaForst?'checked':''}><span>${T('Vi tar med egna förstärkare','We bring our own amplifiers')}</span></label>
+   <div class="note warn" style="margin:10px 0 4px"><b>${T('Obs!','Note!')}</b> ${T('Buratino tillhandahåller inte trumset eller förstärkare till instrument, till exempel gitarr- och basförstärkare. Dem tar bandet med själva.','Buratino does not provide drum kits or instrument amplifiers, for example guitar and bass amps. The band brings these themselves.')}</div>
    <label class="check"><input type="checkbox" name="paus" ${d.paus?'checked':''}><span>${T('Vi vill spela musik från dator eller telefon i pauserna','We want to play music from a computer or phone during breaks')}</span></label>
    
    <label class="fält">${T('Övrigt till tekniker','Anything else for the technician')}<textarea name="ovrigt" rows="4" placeholder="${T('T.ex. egen utrustning ni tar med, uppställning på scenen eller särskilda önskemål','E.g. your own equipment, stage layout or special requests')}">${esc(d.ovrigt)}</textarea></label></div>
