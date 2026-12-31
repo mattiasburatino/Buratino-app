@@ -238,6 +238,18 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
 .val b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:21px}.val span{font-size:15px;color:var(--mute)}
 .fel{color:var(--red2);font-weight:600;margin:12px 0 0}
 .dlg .liten{margin-top:14px}
+.fält{display:block;font-weight:600;margin-top:14px}.fält input,.fält select,.fält textarea,.medlem input:not([type=checkbox]):not([type=radio]),.medlem select{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);min-height:48px}
+.fält textarea{resize:vertical;min-height:96px}.fältrad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fältrad .fält input{padding:12px 6px}
+.steg-in{display:flex;align-items:center;gap:12px;margin-top:8px}.steg-in .btn{width:56px;padding:0;font-size:26px}.steg-in output{font:700 34px/1 Barlow,sans-serif;min-width:44px;text-align:center}
+.medlem{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.medlem>b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin-top:8px}.medlem>div{flex:1;display:grid;gap:8px;min-width:0}.medlem input,.medlem select{margin:0!important}
+.sjung,.vagval label{display:flex;gap:10px;align-items:center;font-weight:600}.sjung input,.vagval input{width:24px;height:24px;margin:0;accent-color:var(--red);flex:none}
+.vagval{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.behovrad{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.behovrad b{font-variant-numeric:tabular-nums;color:#1d7a3e}.behovrad.over b{color:var(--red)}.behovrad.over b::after{content:" !"}
+.kanaler{list-style:none;margin:8px 0 0;padding:0}.kanaler li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.kanaler li b{flex:none;min-width:28px;text-align:center;background:var(--soft);border-radius:8px;padding:2px 4px;font-variant-numeric:tabular-nums}.kanaler li span{flex:1;font-weight:600}.kanaler li i{color:var(--mute);font-style:normal;font-size:15px}
+.utrlista{margin:10px 0 0;padding-left:22px}.utrlista li{padding:7px 0;border-bottom:1px solid var(--line)}.utrlista li:last-child{border:0}
+.liten-ik{display:inline-grid;vertical-align:-6px;margin-right:8px}.liten-ik svg{width:24px;height:24px}
+.bralista{margin:8px 0 0;padding-left:22px}.bralista li{padding:4px 0}
+.forhand{margin-top:14px}.forhand summary{cursor:pointer;font-weight:600;color:var(--red)}.forhand pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;background:var(--soft);padding:12px;border-radius:12px;margin:10px 0 0}
 .knappar{display:flex;gap:10px;margin-top:6px}.knappar .btn{flex:1}
 .timerpill{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);background:var(--navy);color:#fff;padding:10px 10px 10px 16px;border-radius:999px;box-shadow:0 8px 24px -8px rgba(3,9,33,.6);font-weight:600;font-size:15px}
 .timerpill .tid{font:700 20px/1 "Barlow Condensed",sans-serif;color:#ffd27a;margin-right:2px;font-variant-numeric:tabular-nums}
@@ -520,7 +532,7 @@ const banner=(k,rubrik,text='',liten='')=>`<section class="head">${liten?`<small
 /* ===================== Hem ===================== */
 function renderHome(){
   nav.hidden=true;
-  const tiles=[...ORDNING.map(k=>[k,SEK()[k].namn,SEK()[k].kort,SEK()[k].ikon]),["projektor",T("Projektor & duk","Projector & screen"),T("Om ni hyrt projektor","If you hired a projector"),"proj"],["plan",T("Möbleringsplan","Seating plan"),T("Planera borden","Plan the tables"),"plan"],["fel",T("Något fungerar inte?","Something not working?"),T("Felsökning steg för steg","Step-by-step troubleshooting"),"info"],["paket",T("Paket & regler","Packages & rules"),T("Länkar till buratino.se","Links to buratino.se"),"box"],["kontakt",T("Kontakt","Contact"),T("När inget annat hjälper","When nothing else helps"),"phone"]];
+  const tiles=[...ORDNING.map(k=>[k,SEK()[k].namn,SEK()[k].kort,SEK()[k].ikon]),["projektor",T("Projektor & duk","Projector & screen"),T("Om ni hyrt projektor","If you hired a projector"),"proj"],["tekniker",T("För dig som bokat tekniker","Booked a technician?"),T("Scenutrustning och bandets behov","Stage equipment and the band's needs"),"mic"],["plan",T("Möbleringsplan","Seating plan"),T("Planera borden","Plan the tables"),"plan"],["fel",T("Något fungerar inte?","Something not working?"),T("Felsökning steg för steg","Step-by-step troubleshooting"),"info"],["paket",T("Paket & regler","Packages & rules"),T("Länkar till buratino.se","Links to buratino.se"),"box"],["kontakt",T("Kontakt","Contact"),T("När inget annat hjälper","When nothing else helps"),"phone"]];
   app.innerHTML=`
   <section class="hero"><span class="bild" aria-hidden="true"></span><span class="spot" aria-hidden="true"></span><span class="rida v" aria-hidden="true"></span><span class="rida h" aria-hidden="true"></span><div><h1>${T("Så fungerar lokalen","How the venue works")}</h1><p>${T("Välj det ni behöver hjälp med.","Choose what you need help with.")}</p></div></section>
   <div class="sok" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sok" type="search" placeholder="${T("Sök, t.ex. mikrofon eller larm","Search, e.g. microphone or alarm")}" aria-label="${T("Sök i appen","Search the app")}" autocomplete="off" enterkeyhint="search"><button class="rensa" id="rensa" aria-label="${T("Rensa sökningen","Clear search")}" hidden>×</button></div>
@@ -568,14 +580,20 @@ function byggIndex(){
    ["tal","Welcome speech","A short speech for your guests from the stage.","speech welcome talk stage emergency exit fire extinguisher microphone"],
    ["paket","Packages & rules","Links to packages, prices and rules on buratino.se.","packages prices price rules terms technician rent book booking"],
    ["kontakt","Contact","Contact us when nothing else helps.","contact help call email phone"],
-   ["stad","Cleaning list","Tick off the cleaning before you leave.","cleaning clean list checklist rubbish"]]
+   ["stad","Cleaning list","Tick off the cleaning before you leave.","cleaning clean list checklist rubbish"],
+   ["tekniker","Booked a technician","Stage equipment and the band's needs for the premium package with a technician.","technician premium package stage equipment band gig"],
+   ["utrustning","This is on site","Mixer, speakers, monitors, microphones, stands and cables.","equipment mixer soundcraft ui24 speakers subwoofer monitors microphone vocal drum overhead kick stand music plexiglass di box xlr jack aux rca adapter power strip cables"],
+   ["bandinfo","What the band needs","The band fills in what they need and emails it to bokning@buratino.se.","band form needs drummer drums vocals monitors soundcheck technician send email booking rider input list channel di amp"]]
   :[["plan","Möbleringsplan","Planera borden och få förslag på möblering.","möblering möbleringsplan planritning bord stolar långbord runda rektangulära ladda ner dela"],
    ["fel","Felsökning","Något fungerar inte? Kontroller steg för steg.","felsökning problem hjälp fungerar inte trasigt fel"],
    ["gahem","Vi ska gå hem","Bocka av allt innan ni går.","gå hem avslut checklista låsa släcka fönster dörrar stänga"],
    ["tal","Välkomsttal","Ett kort tal till era gäster från scenen.","tal välkomsttal välkomna scen nödutgång brandsläckare mikrofon"],
    ["paket","Paket & regler","Länkar till paket, priser och regler på buratino.se.","paket priser pris regler villkor tekniker hyra boka bokning"],
    ["kontakt","Kontakt","Kontakta oss när inget annat hjälper.","kontakt hjälp ring mejl telefon"],
-   ["stad","Städlista","Bocka av städningen innan ni går.","städ städning städlista checklista avslut sopor"]]
+   ["stad","Städlista","Bocka av städningen innan ni går.","städ städning städlista checklista avslut sopor"],
+   ["tekniker","För dig som bokat tekniker","Scenutrustning och bandets behov för er som hyrt premiumpaketet med tekniker.","tekniker premium premiumpaket scen scenutrustning band spelning"],
+   ["utrustning","Detta finns på plats","Mixer, högtalare, monitorer, mikrofoner, stativ och kablar.","utrustning mixer soundcraft ui24 högtalare toppar basar monitorer mikrofon sångmikrofon trummikrofon överhäng baskagge stativ notställ plexiglas linebox di xlr tele aux rca adapter grenuttag kablar"],
+   ["bandinfo","Bandets behov","Bandet fyller i vad de behöver och mejlar det till bokning@buratino.se.","band bandet formulär behov trummis trummor sång monitorer soundcheck tekniker skicka mejl mail bokning rider kanallista linea micka förstärkare"]]
   ).forEach(([till,titel,utdrag,ord])=>ix.push({till,steg:-1,sektion:T('Sida','Page'),titel,utdrag,text:norm(titel+' '+utdrag+' '+ord)}));
   FELSÖKNING.forEach((f,i)=>{const [n,l]=f[SPRÅK==='en'&&window.EN?'en':'sv'];ix.push({till:'fel',steg:-1,felIdx:i,sektion:T('Felsökning','Troubleshooting'),titel:n,utdrag:l[0],text:norm(n+' '+l.join(' '))})});
   if(KONTAKT.wifiLosen)ix.push({till:'',steg:-1,sektion:T('Startsidan','Start page'),titel:'Wi-Fi',utdrag:T('Tryck på Visa lösenord på startsidan.','Tap Show password on the start page.'),text:norm('wifi wi-fi trådlöst internet nätverk lösenord password network')});
@@ -695,6 +713,195 @@ function renderGåHem(){
   document.getElementById('bokatstad').onchange=e=>{store.set('bokatStäd',e.target.checked);const y=scrollY;renderGåHem();scrollTo(0,y)};
 }
 
+
+/* ===================== För dig som bokat tekniker ===================== */
+const UTRUSTNING=[
+ {sv:'Mixer och högtalare',en:'Mixer and speakers',ik:'sound',l:[
+  ['Digital mixer Soundcraft Ui24R med 24 kanaler','Soundcraft Ui24R digital mixer with 24 channels'],
+  ['2 topphögtalare','2 main speakers (tops)'],
+  ['2 bashögtalare','2 bass speakers (subwoofers)'],
+  ['5 monitorer med kablar','5 stage monitors with cables']]},
+ {sv:'Mikrofoner',en:'Microphones',ik:'mic',l:[
+  ['5 sångmikrofoner','5 vocal microphones'],
+  ['1 baskaggemikrofon','1 kick drum microphone'],
+  ['3 trummikrofoner','3 drum microphones'],
+  ['2 överhängsmikrofoner','2 overhead microphones'],
+  ['3 mikrofoner till förstärkare','3 microphones for amplifiers'],
+  ['2 mikrofoner till blåsinstrument','2 microphones for wind instruments']]},
+ {sv:'Stativ och scen',en:'Stands and stage',ik:'table',l:[
+  ['6 mikrofonstativ','6 microphone stands'],
+  ['2 stativ till förstärkarmikrofoner','2 stands for amplifier microphones'],
+  ['1 notställ','1 music stand'],
+  ['Plexiglasskydd','Plexiglass shield']]},
+ {sv:'Kablar och anslutningar',en:'Cables and connections',ik:'bolt',l:[
+  ['4 lineboxar (DI-boxar)','4 DI boxes'],
+  ['XLR-kablar','XLR cables'],
+  ['Telekablar','Jack cables (6.3 mm)'],
+  ['AUX-kablar','AUX cables'],
+  ['RCA-kablar (RCA till RCA)','RCA cables (RCA to RCA)'],
+  ['Adaptrar för kablar','Cable adapters'],
+  ['Grenuttag','Power strips']]}];
+// Det som finns på plats, för att jämföra med bandets behov
+const LAGER={kan:24,sang:5,forst:3,bles:2,di:4,mon:5,stativ:6};
+const INSTR=[
+ ['sang','Bara sång','Vocals only'],
+ ['elgitarr','Elgitarr med förstärkare','Electric guitar with amp'],
+ ['akgitarr','Akustisk gitarr','Acoustic guitar'],
+ ['bas','Elbas','Bass guitar'],
+ ['keys','Keyboard eller piano','Keyboard or piano'],
+ ['trummor','Trummor','Drums'],
+ ['bles','Blåsinstrument','Wind instrument'],
+ ['strak','Fiol eller annat stråkinstrument','Violin or other strings'],
+ ['dj','DJ eller dator','DJ or computer'],
+ ['annat','Annat','Other']];
+const KAN_LINEA=['bas','elgitarr','akgitarr'],MED_TEXT=['bles','strak','annat'];
+// Standard: elgitarr mickas, bas och akustisk gitarr linas
+const ljudväg=m=>m.k||(m.i==='elgitarr'?'mic':'di');
+const instrNamn=k=>{const i=INSTR.find(x=>x[0]===k)||INSTR[INSTR.length-1];return T(i[1],i[2])};
+const BAND0={namn:'',datum:'',sound:'12:45',start:'',slut:'',kontakt:'',tel:'',antal:4,med:[],egetTrumset:false,egnaForst:false,paus:false,mon:'',ovrigt:''};
+const bandData=()=>({...BAND0,...store.get('bandinfo',{})});
+
+function renderTekniker(){
+  nav.hidden=true;
+  app.innerHTML=`${banner('tekniker',T('För dig som bokat tekniker','If you have booked a technician'),T('Gäller er som hyrt premiumpaketet med tekniker. Här ser ni vad som finns på scenen, och bandet kan berätta vad de behöver så att tekniker kan förbereda allt innan.','For those who have hired the premium package with a technician. See what is on the stage, and let the band tell you what they need so the technician can prepare everything in advance.'))}
+  <div class="tiles">
+   <button class="tile hemgang" data-go="utrustning"><span class="ik">${ic('check')}</span><span><strong>${T('Detta finns på plats','This is on site')}</strong><span>${T('Mixer, högtalare, mikrofoner, stativ och kablar','Mixer, speakers, microphones, stands and cables')}</span></span></button>
+   <button class="tile talknapp" data-go="bandinfo"><span class="ik">${ic('mic')}</span><span><strong>${T('Bandets behov','What the band needs')}</strong><span>${T('Bandet fyller i innan och mejlar till oss','The band fills it in beforehand and emails it to us')}</span></span></button>
+  </div>
+  <div class="card"><h2>${T('Skicka formuläret till bandet','Send the form to the band')}</h2><p>${T('Det är bandet som vet bäst vad de behöver. Skicka länken till dem, så fyller de i formuläret själva och mejlar svaret till bokning@buratino.se.','The band knows best what they need. Send them the link, so they can fill in the form themselves and email the answers to bokning@buratino.se.')}</p><div class="act"><button class="btn" type="button" id="delaform">${T('Skicka länken till bandet','Send the link to the band')}</button></div></div>
+  <div class="card"><h2>${T('Bra att veta för bandet','Good to know for the band')}</h2><ul class="bralista">
+   <li>${T('Soundcheck sker kl. 12.45 samma dag som evenemanget, om inget annat har avtalats.','Soundcheck is at 12:45 on the day of the event, unless something else has been agreed.')}</li>
+   <li>${T('Börja gärna med trummorna, eftersom de tar längst tid.','Please start with the drums, since they take the longest.')}</li>
+   <li>${T('Ni behöver inte ta med matta till trummorna. Ni kan köra spikarna rakt ner i golvet.','You do not need to bring a rug for the drums. You can put the spikes straight into the floor.')}</li>
+   <li>${T('Ljudsystemet har en limiter. Spelar bandet för högt sänks volymen en stund.','The sound system has a limiter. If the band plays too loud, the volume drops for a while.')}</li>
+   <li>${T('Vi rekommenderar att spelningen är klar före kl. 00.00, då maxvolymen sänks.','We recommend that the gig is finished before 00:00, when the maximum volume is lowered.')}</li>
+   <li>${T('Bandet tar med sina instrument, eventuella förstärkare och specialutrustning om de använder det.','The band brings their own instruments, any amplifiers and special equipment if they use it.')}</li>
+   <li>${T('Vi har mer utrustning än det som står i listan, så vi brukar kunna lösa de flesta behov. Behöver bandet något som inte finns med, hör av er och fråga innan.','We have more equipment than what is in the list, so we can usually solve most needs. If the band needs something that is not listed, get in touch and ask beforehand.')}</li></ul>
+   <div class="act"><button class="btn ghost" data-go="ljud" data-steg="8">${T('Läs mer om limitern','Read more about the limiter')}</button></div></div>`;
+  document.getElementById('delaform').onclick=()=>delaText(T('Bandets behov på Buratino','What the band needs at Buratino'),T('Hej! Fyll gärna i vad ni behöver inför spelningen på Buratino, så kan tekniker förbereda allt innan. Skicka sedan svaret med mejl till bokning@buratino.se direkt från formuläret:','Hi! Please fill in what you need for the gig at Buratino, so the technician can prepare everything in advance. Then email the answers to bokning@buratino.se straight from the form:'),APPURL+'#bandinfo');
+}
+
+function renderUtrustning(){
+  nav.hidden=true;const L=EN_OK()?'en':'sv';
+  app.innerHTML=`${banner('utrustning',T('Detta finns på plats','This is on site'),T('Scenutrustningen som ingår när ni hyrt premiumpaketet med tekniker.','The stage equipment included when you hire the premium package with a technician.'),T('För dig som bokat tekniker','Booked a technician'))}
+  ${UTRUSTNING.map(g=>`<div class="card rum"><div class="rumhuvud"><h2><span class="ik liten-ik">${ic(g.ik)}</span>${esc(g[L])}</h2><span class="rumklar ok">${g.l.length} ${T('st','items')}</span></div><ul class="utrlista">${g.l.map(x=>`<li>${esc(L==='en'?x[1]:x[0])}</li>`).join('')}</ul></div>`).join('')}
+  <div class="note warn"><b>${T('Ta med:','Bring:')}</b> ${T('Bandet tar med sina instrument, eventuella förstärkare och specialutrustning om de använder det.','The band brings their own instruments, any amplifiers and special equipment if they use it.')}</div>
+  <div class="note tip"><b>${T('Tips:','Tip:')}</b> ${T('Vi har mer saker än det som står här, så vi brukar kunna lösa de flesta behov. Behöver bandet något som inte finns i listan, hör av er och fråga innan.','We have more things than what is listed here, so we can usually solve most needs. If the band needs something that is not in the list, get in touch and ask beforehand.')}</div>
+  <div class="vidare"><button class="btn" data-go="bandinfo">${T('Fyll i bandets behov','Fill in what the band needs')}</button><button class="btn ghost" data-go="tekniker">${T('Tillbaka','Back')}</button></div>`;
+}
+
+// Räknar ut vad bandet behöver utifrån medlemmarna
+function bandBehov(d){
+  const r={kan:0,sang:0,forst:0,bles:0,di:0,stativ:0,trummis:null};
+  d.med.slice(0,d.antal).forEach(m=>{
+    const i=m.i||'sang';
+    if(i==='sang'||m.s){r.sang++;r.kan++}
+    if(KAN_LINEA.includes(i)){if(ljudväg(m)==='mic')r.forst++;else r.di++;r.kan++}
+    if(i==='strak'){r.di++;r.kan++}
+    if(i==='keys'){r.di+=2;r.kan+=2}
+    if(i==='trummor'){r.kan+=6;r.trummis=r.trummis||!!m.s}
+    if(i==='bles'){r.bles++;r.kan++}
+    if(i==='dj'){r.kan+=2}
+    if(i==='annat'){r.kan++}});
+  if(d.paus)r.kan+=2;
+  r.stativ=r.sang+r.bles+Math.max(0,r.forst-2);
+  r.mon=+d.mon||Math.min(d.antal,LAGER.mon);
+  return r}
+
+// Kanallista: vad som går in i vilken kanal
+function kanalLista(d){const ut=[];let n=0;const ny=(vad,vem)=>ut.push([++n,vad,vem]);
+  d.med.slice(0,d.antal).forEach((m,x)=>{const i=m.i||'sang',vem=m.n||T('Medlem ','Member ')+(x+1),extra=m.a?` (${m.a})`:'';
+    if(i==='trummor'){ny(T('Baskagge','Kick drum'),vem);ny(T('Virvel','Snare'),vem);ny(T('Tom','Tom'),vem);ny(T('Golvtom','Floor tom'),vem);ny(T('Överhäng vänster','Overhead left'),vem);ny(T('Överhäng höger','Overhead right'),vem)}
+    else if(KAN_LINEA.includes(i))ny(instrNamn(i).replace(T(' med förstärkare',' with amp'),'')+', '+(ljudväg(m)==='mic'?T('mickad förstärkare','miked amp'):T('linebox','DI box')),vem);
+    else if(i==='keys'){ny(instrNamn(i)+T(' vänster',' left'),vem);ny(instrNamn(i)+T(' höger',' right'),vem)}
+    else if(i==='dj'){ny(instrNamn(i)+T(' vänster',' left'),vem);ny(instrNamn(i)+T(' höger',' right'),vem)}
+    else if(i!=='sang')ny(instrNamn(i)+extra,vem);
+    if(i==='sang'||m.s)ny(i==='sang'?T('Sång','Vocals'):T('Kör/sång','Backing vocals'),vem)});
+  if(d.paus){ny(T('Pausmusik vänster','Break music left'),'');ny(T('Pausmusik höger','Break music right'),'')}
+  return ut}
+
+function bandText(d){
+  const r=bandBehov(d),rad=(a,b)=>b?`${a}: ${b}`:'';
+  const tid=[d.sound&&T('soundcheck ','soundcheck ')+d.sound,(d.start||d.slut)&&T('spelar','playing')+(d.start?T(' från ',' from ')+d.start:'')+(d.slut?T(' till ',' until ')+d.slut:'')].filter(Boolean).join(', ');
+  const harTrummis=d.med.slice(0,d.antal).some(m=>m.i==='trummor');
+  return [T('BANDETS BEHOV PÅ BURATINO','WHAT THE BAND NEEDS AT BURATINO'),
+   rad(T('Band','Band'),d.namn),rad(T('Datum','Date'),d.datum),rad(T('Tider','Times'),tid),rad(T('Kontakt','Contact'),[d.kontakt,d.tel].filter(Boolean).join(', ')),'',
+   `${T('Antal bandmedlemmar','Band members')}: ${d.antal}`,
+   ...d.med.slice(0,d.antal).map((m,i)=>`${i+1}. ${m.n?m.n+', ':''}${instrNamn(m.i||'sang')}${m.a?' ('+m.a+')':''}${KAN_LINEA.includes(m.i)?', '+(ljudväg(m)==='mic'?T('micka förstärkaren','mic the amp'):T('kan linas','can be DI\'d')):''}${m.s&&m.i!=='sang'?T(' + sång',' + vocals'):''}`),
+   `${T('Trummisen sjunger','The drummer sings')}: ${harTrummis?(r.trummis?T('Ja','Yes'):T('Nej','No')):T('Ingen trummis','No drummer')}`,'',
+   T('KANALLISTA','INPUT LIST'),...kanalLista(d).map(([n,v,w])=>`${n}. ${v}${w?' ('+w+')':''}`),'',
+   T('Uppskattat behov:','Estimated needs:'),
+   `${T('Kanaler i mixern','Mixer channels')}: ${r.kan} ${T('av','of')} ${LAGER.kan}`,
+   `${T('Sångmikrofoner','Vocal microphones')}: ${r.sang}`,`${T('Förstärkarmikrofoner','Amplifier microphones')}: ${r.forst}`,`${T('Blåsmikrofoner','Wind instrument microphones')}: ${r.bles}`,`${T('Lineboxar','DI boxes')}: ${r.di}`,`${T('Monitorer','Monitors')}: ${r.mon}`,'',
+   `${T('Eget trumset','Own drum kit')}: ${d.egetTrumset?T('Ja','Yes'):T('Nej','No')}`,`${T('Egna förstärkare','Own amplifiers')}: ${d.egnaForst?T('Ja','Yes'):T('Nej','No')}`,
+   `${T('Musik från dator eller telefon i pauserna','Music from a computer or phone during breaks')}: ${d.paus?T('Ja','Yes'):T('Nej','No')}`,
+   d.ovrigt?'\n'+T('Övrigt','Other')+':\n'+d.ovrigt:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').trim()}
+
+async function delaText(titel,text,url){
+  const allt=url?text+'\n'+url:text;
+  try{if(navigator.share){await navigator.share(url?{title:titel,text,url}:{title:titel,text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(allt);toast(T('Kopierat – klistra in i sms eller mejl','Copied – paste it into a text or email'))}catch(e){prompt(T('Kopiera texten:','Copy the text:'),allt)}}
+
+function renderBandinfo(){
+  nav.hidden=true;let d=bandData();
+  const spara=()=>store.set('bandinfo',d);
+  app.innerHTML=`${banner('bandinfo',T('Bandets behov','What the band needs'),T('Fyll i innan spelningen och skicka det med mejl till bokning@buratino.se. Då kan tekniker förbereda allt innan hen kommer.','Fill this in before the gig and send it by email to bokning@buratino.se. Then the technician can prepare everything before arriving.'),T('För dig som bokat tekniker','Booked a technician'))}
+  <form id="bandform" class="bandform" autocomplete="on" onsubmit="return false">
+  <div class="card"><h2>${T('Spelningen','The gig')}</h2>
+   <label class="fält">${T('Bandets namn','Band name')}<input name="namn" value="${esc(d.namn)}"></label>
+   <label class="fält">${T('Datum','Date')}<input name="datum" type="date" value="${esc(d.datum)}"></label>
+   <div class="fältrad"><label class="fält">${T('Soundcheck','Soundcheck')}<input name="sound" type="time" value="${esc(d.sound)}"></label><label class="fält">${T('Spelar från','Playing from')}<input name="start" type="time" value="${esc(d.start)}"></label><label class="fält">${T('Till','Until')}<input name="slut" type="time" value="${esc(d.slut)}"></label></div>
+   <p class="liten" style="margin:8px 0 0">${T('Soundcheck sker kl. 12.45 samma dag om inget annat har avtalats. Börja gärna med trummorna, de tar längst tid. Ingen trummatta behövs, spikarna kan stå rakt i golvet.','Soundcheck is at 12:45 on the day unless something else has been agreed. Please start with the drums, they take the longest. No drum rug needed, the spikes can go straight into the floor.')}</p>
+   <p class="fel" id="sentvarning" hidden></p>
+   <label class="fält">${T('Kontaktperson i bandet','Contact person in the band')}<input name="kontakt" value="${esc(d.kontakt)}" autocomplete="name"></label>
+   <label class="fält">${T('Telefon','Phone')}<input name="tel" type="tel" value="${esc(d.tel)}" autocomplete="tel"></label></div>
+  <div class="card"><h2>${T('Bandet','The band')}</h2>
+   <label class="fält">${T('Hur många är ni i bandet?','How many are in the band?')}
+    <span class="steg-in"><button type="button" class="btn ghost" data-d="-1" aria-label="${T('En färre','One fewer')}">−</button><output id="antal">${d.antal}</output><button type="button" class="btn ghost" data-d="1" aria-label="${T('En fler','One more')}">+</button></span></label>
+   <div id="medlemmar"></div></div>
+  <div class="card"><h2>${T('Kanallista','Input list')}</h2><p class="liten" style="margin-top:0">${T('Görs automatiskt utifrån bandet ovan, så att tekniker vet vad som är till vad. Ändra namn och instrument ovan om något inte stämmer.','Made automatically from the band above, so the technician knows what is what. Change names and instruments above if something is wrong.')}</p><ol class="kanaler" id="kanaler"></ol></div>
+  <div class="card"><h2>${T('Behov och utrustning','Needs and equipment')}</h2>
+   <div id="behov"></div>
+   <label class="check"><input type="checkbox" name="egetTrumset" ${d.egetTrumset?'checked':''}><span>${T('Vi tar med eget trumset','We bring our own drum kit')}</span></label>
+   <label class="check"><input type="checkbox" name="egnaForst" ${d.egnaForst?'checked':''}><span>${T('Vi tar med egna förstärkare','We bring our own amplifiers')}</span></label>
+   <label class="check"><input type="checkbox" name="paus" ${d.paus?'checked':''}><span>${T('Vi vill spela musik från dator eller telefon i pauserna','We want to play music from a computer or phone during breaks')}</span></label>
+   <label class="fält">${T('Antal monitorer ni behöver','Number of monitors you need')} <span class="liten">(${T('lämna tomt så räknar vi en per person','leave empty and we count one per person')})</span><input name="mon" type="number" inputmode="numeric" min="0" max="10" value="${esc(d.mon)}"></label>
+   <label class="fält">${T('Övrigt till tekniker','Anything else for the technician')}<textarea name="ovrigt" rows="4" placeholder="${T('T.ex. egen utrustning ni tar med, uppställning på scenen eller särskilda önskemål','E.g. your own equipment, stage layout or special requests')}">${esc(d.ovrigt)}</textarea></label></div>
+  </form>
+  <div class="card skicka"><h2>${T('Skicka till Buratino','Send to Buratino')}</h2><p class="liten">${T('Det ni fyller i sparas på den här telefonen, så ni kan fortsätta senare.','What you fill in is saved on this phone, so you can continue later.')}</p>
+   <div class="taknappar"><a class="btn" id="mejl" style="width:100%">${T('Skicka med mejl till bokning@buratino.se','Send by email to bokning@buratino.se')}</a></div>
+   <details class="forhand"><summary>${T('Förhandsvisa meddelandet','Preview the message')}</summary><pre id="forhand"></pre></details></div>
+  <div class="vidare"><button class="btn ghost" data-go="utrustning">${T('Detta finns på plats','This is on site')}</button><button class="btn ghost" type="button" id="rensa">${T('Töm formuläret','Clear the form')}</button><button class="btn ghost" data-go="tekniker">${T('Tillbaka','Back')}</button></div>`;
+  const f=document.getElementById('bandform'),medEl=document.getElementById('medlemmar'),behov=document.getElementById('behov');
+  const ritaMed=()=>{while(d.med.length<d.antal)d.med.push({n:'',i:d.med.length===0?'sang':'',s:false});
+    medEl.innerHTML=d.med.slice(0,d.antal).map((m,i)=>`<div class="medlem" data-m="${i}"><b>${i+1}</b><div><input data-f="n" placeholder="${T('Namn (valfritt)','Name (optional)')}" value="${esc(m.n)}" aria-label="${T('Namn','Name')} ${i+1}">
+     <select data-f="i" aria-label="${T('Instrument','Instrument')} ${i+1}"><option value="">${T('Välj instrument','Choose instrument')}</option>${INSTR.map(x=>`<option value="${x[0]}" ${m.i===x[0]?'selected':''}>${esc(T(x[1],x[2]))}</option>`).join('')}</select>
+     ${MED_TEXT.includes(m.i)?`<input data-f="a" placeholder="${T('Vilket instrument?','Which instrument?')}" value="${esc(m.a||'')}">`:''}
+     ${KAN_LINEA.includes(m.i)?`<div class="vagval" role="radiogroup" aria-label="${T('Hur ska det kopplas?','How should it be connected?')}"><label><input type="radio" name="k${i}" data-f="k" value="di" ${ljudväg(m)==='di'?'checked':''}> ${T('Kan linas (linebox)','Can be DI\'d (DI box)')}</label><label><input type="radio" name="k${i}" data-f="k" value="mic" ${ljudväg(m)==='mic'?'checked':''}> ${T('Måste micka förstärkaren','Must mic the amp')}</label></div>`:''}
+     ${m.i&&m.i!=='sang'?`<label class="sjung"><input type="checkbox" data-f="s" ${m.s?'checked':''}> ${m.i==='trummor'?T('Trummisen sjunger','The drummer sings'):T('Sjunger också','Also sings')}</label>`:''}</div></div>`).join('')};
+  const upd=()=>{const r=bandBehov(d),rad=(n,v,max)=>`<div class="behovrad${v>max?' over':''}"><span>${n}</span><b>${v} / ${max}</b></div>`;
+    const over=[['kan',r.kan],['sang',r.sang],['forst',r.forst],['bles',r.bles],['di',r.di],['mon',r.mon],['stativ',r.stativ]].some(([k,v])=>v>LAGER[k]);
+    const harTrummor=d.med.slice(0,d.antal).some(m=>m.i==='trummor'),harGit=d.med.slice(0,d.antal).some(m=>m.i==='elgitarr'||m.i==='bas');
+    behov.innerHTML=`<p class="liten" style="margin-top:0">${T('Uppskattat utifrån bandet ovan, jämfört med det som finns på plats:','Estimated from the band above, compared with what is on site:')}</p>
+     ${rad(T('Kanaler i mixern','Mixer channels'),r.kan,LAGER.kan)}${rad(T('Sångmikrofoner','Vocal microphones'),r.sang,LAGER.sang)}${rad(T('Förstärkarmikrofoner','Amplifier microphones'),r.forst,LAGER.forst)}${rad(T('Blåsmikrofoner','Wind microphones'),r.bles,LAGER.bles)}${rad(T('Lineboxar','DI boxes'),r.di,LAGER.di)}${rad(T('Monitorer','Monitors'),r.mon,LAGER.mon)}${rad(T('Mikrofonstativ','Microphone stands'),r.stativ,LAGER.stativ)}
+     ${over?`<div class="note warn"><b>${T('Mer än det som finns:','More than is on site:')}</b> ${T('Vi har mer utrustning än det som står i listan och brukar kunna lösa det mesta. Hör av er och fråga innan, och skriv det under Övrigt.','We have more equipment than the list shows and can usually solve most things. Get in touch and ask beforehand, and write it under Anything else.')}</div>`:''}
+     ${harTrummor&&!d.egetTrumset?`<div class="note warn"><b>${T('Trumset:','Drum kit:')}</b> ${T('Bandet tar med sina egna instrument, även trumset. Bocka i nedan när ni har koll på det.','The band brings their own instruments, including the drum kit. Tick below once that is sorted.')}</div>`:''}
+     ${!d.egnaForst&&d.med.slice(0,d.antal).some(m=>KAN_LINEA.includes(m.i)&&m.i!=='akgitarr'&&ljudväg(m)==='mic')?`<div class="note warn"><b>${T('Förstärkare:','Amplifiers:')}</b> ${T('Bandet tar med sina egna förstärkare. Bocka i nedan när ni har koll på det.','The band brings their own amplifiers. Tick below once that is sorted.')}</div>`:''}`;
+    const sent=d.slut&&d.slut>='00:00'&&d.slut<'06:00'&&d.slut!=='00:00';const sv=document.getElementById('sentvarning');sv.hidden=!sent;
+    if(sent)sv.textContent=T('Tips: vi rekommenderar att bandet är klart före kl. 00.00, då limitern sänker maxvolymen.','Tip: we recommend the band finishes before 00:00, when the limiter lowers the maximum volume.');
+    const kl=kanalLista(d);document.getElementById('kanaler').innerHTML=kl.length?kl.map(([n,v,w])=>`<li><b>${n}</b><span>${esc(v)}</span><i>${esc(w)}</i></li>`).join(''):`<li class="liten">${T('Välj instrument ovan.','Choose instruments above.')}</li>`;
+    const txt=bandText(d),namn=d.namn?', '+d.namn:'';
+    document.getElementById('forhand').textContent=txt;
+    document.getElementById('mejl').href='mailto:bokning@buratino.se?subject='+encodeURIComponent(T('Bandets behov','What the band needs')+namn+(d.datum?' '+d.datum:''))+'&body='+encodeURIComponent(txt);
+    spara()};
+  f.addEventListener('input',e=>{const t=e.target,m=t.closest('.medlem');
+    if(m){const i=+m.dataset.m,k=t.dataset.f;d.med[i][k]=k==='s'?t.checked:t.value;if(k==='i'){delete d.med[i].k;delete d.med[i].a}if(k==='i'){if(t.value==='sang')d.med[i].s=false;ritaMed()}}
+    else if(t.name)d[t.name]=t.type==='checkbox'?t.checked:t.value;
+    upd()});
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d.antal=Math.max(1,Math.min(12,d.antal+ +b.dataset.d));document.getElementById('antal').textContent=d.antal;ritaMed();upd()});
+  document.getElementById('rensa').onclick=()=>{if(!confirm(T('Vill ni tömma hela formuläret?','Do you want to clear the whole form?')))return;store.set('bandinfo',{});renderBandinfo()};
+  ritaMed();upd();
+}
 
 /* ===================== Välkomsttal ===================== */
 function renderTal(){
@@ -1050,8 +1257,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)visaTimer(
 
 /* ===================== Routing ===================== */
 function route(){
-  const h=location.hash.slice(1);cur=null;scrollTo(0,0);app.classList.remove('sidbyte');
-  if(!h)renderHome();else if(SEKTIONER[h])renderGuide(h);else if(h==='paket')renderPaket();else if(h==='kontakt')renderKontakt();else if(h==='plan')renderPlan();else if(h==='stad')renderStäd();else if(h==='fel')renderFel();else if(h==='tal')renderTal();else if(h==='gahem')renderGåHem();else if(h.startsWith('plan=')){renderPlan();öppnaDeladPlan(h.slice(5))}else renderHome();
+  const h=location.hash.slice(1);cur=null;scrollTo(0,0);app.classList.remove('sidbyte');if(h){app.classList.remove('magi');app.querySelectorAll('.gnista').forEach(g=>g.remove())}
+  if(!h)renderHome();else if(SEKTIONER[h])renderGuide(h);else if(h==='paket')renderPaket();else if(h==='kontakt')renderKontakt();else if(h==='plan')renderPlan();else if(h==='stad')renderStäd();else if(h==='fel')renderFel();else if(h==='tal')renderTal();else if(h==='gahem')renderGåHem();else if(h==='tekniker')renderTekniker();else if(h==='utrustning')renderUtrustning();else if(h==='bandinfo')renderBandinfo();else if(h.startsWith('plan=')){renderPlan();öppnaDeladPlan(h.slice(5))}else renderHome();
   if(sagtHej&&!app.classList.contains('magi')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){[...app.querySelectorAll('.punkt,.card,.tiles>.tile,.info,.vidare,.sok')].forEach((e,n)=>e.style.setProperty('--k',Math.min(n,10)));void app.offsetWidth;app.classList.add('sidbyte');clearTimeout(route.t);route.t=setTimeout(()=>app.classList.remove('sidbyte'),1600)}
 }
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-go],.btn,.traff,.tile');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
