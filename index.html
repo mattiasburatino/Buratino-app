@@ -265,6 +265,42 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;margin-bottom
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;max-width:90vw}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* ===== Större skärmar: padda och dator ===== */
+@media(min-width:760px){
+ .wrap{max-width:960px;padding-left:24px;padding-right:24px}
+ .hero>div{max-width:960px;padding-left:24px;padding-right:24px}
+ .hero{min-height:340px}
+ .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .tiles>.tile{grid-column:span 2}
+ .tiles>.tile.viktig,.tiles>.tile.talknapp,.tiles>.tile.hemgang{grid-column:span 6}
+ #rutor>.tile.viktig,#rutor>.tile.talknapp,#rutor>.tile.hemgang{grid-column:span 2;flex-direction:column;align-items:flex-start;min-height:150px;padding:18px}
+ #rutor>.tile.viktig::after,#rutor>.tile.talknapp::after,#rutor>.tile.hemgang::after{position:absolute;right:16px;top:18px}
+ #rutor>.tile{position:relative}
+ .tiles:not(#rutor)>.tile.hemgang,.tiles:not(#rutor)>.tile.talknapp{grid-column:span 3}
+ .tile{min-height:76px;padding:14px}
+ .punkt{padding:18px 22px 18px 70px}.punkt::before{left:18px;top:17px}
+ .kolumner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+ .kolumner>.felruta{margin-top:12px}
+}
+@media(min-width:1100px){
+ .wrap{max-width:1180px}
+ .hero>div{max-width:1180px}
+ .hero{min-height:400px}
+ .tiles{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .tiles>.tile{grid-column:span 3}
+ #rutor>.tile.viktig,#rutor>.tile.talknapp,#rutor>.tile.hemgang{grid-column:span 4}
+ .tiles:not(#rutor)>.tile.hemgang,.tiles:not(#rutor)>.tile.talknapp{grid-column:span 6}
+ .sok,.traffar{max-width:760px;margin-left:auto;margin-right:auto}
+ /* Guide: text till vänster, bild till höger */
+ .punkt:has(>.foto){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:32px;align-content:start}
+ .punkt:has(>.foto)>*{grid-column:1}
+ .punkt:has(>.foto)>.foto{grid-column:2;grid-row:1/span 30;margin-top:0;align-self:start;position:sticky;top:80px}
+ .foto img{max-height:78vh;object-fit:contain;background:#fff}
+ .bandform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+ #plan{max-height:calc(100vh - 340px);width:100%}
+ .felgenvag>span{width:auto;margin-right:6px}
+}
 </style>
 </head>
 <body>
@@ -686,8 +722,8 @@ function bocklista(id,grupper,nyckel,klartext){
   const alla=grupper.flatMap((g,gi)=>g[4]?[]:g[1].map((_,i)=>gid(g,gi)+'-'+i));
   const ck=new Set(store.get(nyckel,[]).filter(k=>alla.includes(k)));
   const html=`<div class="card" style="padding:14px 18px"><p class="liten" id="${id}-sum" style="margin:0"></p><div class="framsteg"><i id="${id}-bar"></i></div></div>
-  ${grupper.map((g,gi)=>g[4]?`<div class="card rum ejaktuell"><div class="rumhuvud"><h2>${esc(g[0])}</h2><span class="rumklar ok">${T('Gäller inte er','Not for you')}</span></div><p class="liten" style="margin:10px 0 0">${g[4]}</p></div>`:`<div class="card rum"><div class="rumhuvud"><h2>${esc(g[0])}</h2><span class="rumklar" data-g="${gi}"></span></div>
-   ${g[1].map((x,i)=>`<label class="check"><input type="checkbox" data-k="${gid(g,gi)}-${i}" ${ck.has(gid(g,gi)+'-'+i)?'checked':''}><span>${esc(x)}</span></label>`).join('')}${g[2]||''}</div>`).join('')}
+  <div class="kolumner">${grupper.map((g,gi)=>g[4]?`<div class="card rum ejaktuell"><div class="rumhuvud"><h2>${esc(g[0])}</h2><span class="rumklar ok">${T('Gäller inte er','Not for you')}</span></div><p class="liten" style="margin:10px 0 0">${g[4]}</p></div>`:`<div class="card rum"><div class="rumhuvud"><h2>${esc(g[0])}</h2><span class="rumklar" data-g="${gi}"></span></div>
+   ${g[1].map((x,i)=>`<label class="check"><input type="checkbox" data-k="${gid(g,gi)}-${i}" ${ck.has(gid(g,gi)+'-'+i)?'checked':''}><span>${esc(x)}</span></label>`).join('')}${g[2]||''}</div>`).join('')}</div>
   <div class="card klarkort" id="${id}-klar" hidden></div>`;
   const koppla=()=>{const boxar=[...app.querySelectorAll('.check input[data-k]')],sum=document.getElementById(id+'-sum'),bar=document.getElementById(id+'-bar'),klar=document.getElementById(id+'-klar');
     const upd=()=>{const val=boxar.filter(x=>x.checked).map(x=>x.dataset.k);store.set(nyckel,[...new Set([...store.get(nyckel,[]).filter(k=>!alla.includes(k)),...val])]);
@@ -795,7 +831,7 @@ function renderTekniker(){
 function renderUtrustning(){
   nav.hidden=true;const L=EN_OK()?'en':'sv';
   app.innerHTML=`${banner('utrustning',T('Detta finns på plats','This is on site'),T('Scenutrustningen som ingår när ni hyrt premiumpaketet med tekniker.','The stage equipment included when you hire the premium package with a technician.'),T('För dig som bokat tekniker','Booked a technician'))}
-  ${UTRUSTNING.map(g=>`<div class="card rum"><div class="rumhuvud"><h2><span class="ik liten-ik">${ic(g.ik)}</span>${esc(g[L])}</h2><span class="rumklar ok">${g.l.length} ${T('st','items')}</span></div><ul class="utrlista">${g.l.map(x=>`<li>${esc(L==='en'?x[1]:x[0])}</li>`).join('')}</ul></div>`).join('')}
+  <div class="kolumner">${UTRUSTNING.map(g=>`<div class="card rum"><div class="rumhuvud"><h2><span class="ik liten-ik">${ic(g.ik)}</span>${esc(g[L])}</h2><span class="rumklar ok">${g.l.length} ${T('st','items')}</span></div><ul class="utrlista">${g.l.map(x=>`<li>${esc(L==='en'?x[1]:x[0])}</li>`).join('')}</ul></div>`).join('')}</div>
   <div class="note warn"><b>${T('Ta med:','Bring:')}</b> ${T('Bandet tar med sina instrument, eventuella förstärkare och specialutrustning om de använder det.','The band brings their own instruments, any amplifiers and special equipment if they use it.')}</div>
   <div class="note tip"><b>${T('Tips:','Tip:')}</b> ${T('Vi har mer saker än det som står här, så vi brukar kunna lösa de flesta behov. Behöver bandet något som inte finns i listan, hör av er och fråga innan.','We have more things than what is listed here, so we can usually solve most needs. If the band needs something that is not in the list, get in touch and ask beforehand.')}</div>
   <div class="vidare"><button class="btn" data-go="bandinfo">${T('Fyll i bandets behov','Fill in what the band needs')}</button><button class="btn ghost" data-go="tekniker">${T('Tillbaka','Back')}</button></div>`;
@@ -939,7 +975,7 @@ function renderFel(){
   nav.hidden=true;
   const L=EN_OK()?'en':'sv';
   app.innerHTML=`${banner('fel',T('Något fungerar inte?','Something not working?'),T('Tryck på det som krånglar och gå igenom kontrollerna uppifrån.','Tap what is not working and go through the checks from the top.'))}
-  ${FELSÖKNING.map((f,i)=>{const [n,l,w]=f[L];return `<details class="felruta" id="fel-${i}"${i===öppnaFel?' open':''}><summary><span class="ik">${ic(f.ik)}</span>${esc(n)}</summary><div class="innehall"><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${w?`<div class="note warn"><b>${T('Viktigt:','Important:')}</b> ${esc(w)}</div>`:''}${f.till?`<div class="felfraga"><p>${T('Har ni gått igenom instruktionen för','Have you gone through the instructions for')} ${esc(SEK()[f.till]?SEK()[f.till].namn:'')}?</p><button class="btn" data-go="${f.till}"${f.steg!=null?` data-steg="${f.steg}"`:''}>${T('Öppna instruktionen','Open the instructions')}</button></div>`:`<div class="act"><button class="btn ghost" data-go="">${T('Till startsidan','Start page')}</button></div>`}</div></div></details>`}).join('')}
+  <div class="kolumner">${FELSÖKNING.map((f,i)=>{const [n,l,w]=f[L];return `<details class="felruta" id="fel-${i}"${i===öppnaFel?' open':''}><summary><span class="ik">${ic(f.ik)}</span>${esc(n)}</summary><div class="innehall"><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${w?`<div class="note warn"><b>${T('Viktigt:','Important:')}</b> ${esc(w)}</div>`:''}${f.till?`<div class="felfraga"><p>${T('Har ni gått igenom instruktionen för','Have you gone through the instructions for')} ${esc(SEK()[f.till]?SEK()[f.till].namn:'')}?</p><button class="btn" data-go="${f.till}"${f.steg!=null?` data-steg="${f.steg}"`:''}>${T('Öppna instruktionen','Open the instructions')}</button></div>`:`<div class="act"><button class="btn ghost" data-go="">${T('Till startsidan','Start page')}</button></div>`}</div></details>`}).join('')}</div>
   <div class="card"><h2>${T('Löste det sig inte?','Still not solved?')}</h2><p>${T('Kontakta oss – men gå gärna igenom listan på kontaktsidan först.','Contact us – but please go through the list on the contact page first.')}</p><div class="act"><button class="btn" data-go="kontakt">${T('Till kontakt','Go to contact')}</button></div></div>`;
   if(öppnaFel>=0){const el=document.getElementById('fel-'+öppnaFel);öppnaFel=-1;if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
 }
