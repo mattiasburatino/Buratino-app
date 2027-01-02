@@ -994,22 +994,23 @@ const dbV=db=>r10((Math.min(20,Math.max(-20,db))+20)/40);
 const EQ0=[[200,0,1],[1000,0,1],[4000,0,1],[10000,0,1]];
 const GRUNDEQ={
  lead:{hpf:100,b:[[250,-2,1],[1000,0,1],[3000,2,1],[10000,2,.7]]},
- kor:{hpf:120,b:[[300,-3,1],[1000,0,1],[3000,1.5,1],[10000,1,.7]]},
- lead_f:{hpf:120,b:[[300,-2,1],[1000,0,1],[4000,2,1],[12000,2,.7]]},
+ kor:{hpf:160,b:[[300,-3,1],[1000,0,1],[3000,1.5,1],[10000,1,.7]]},
+ // Soundcrafts egen preset "Female Vocals 1", avläst ur en export från mixerns demo (exakta råvärden)
+ lead_f:{hpf:182,b:[[200,0,.87],[394,-3.1,.78],[4051,-.1,.87],[22050,4.5,.47]],preset:'Female Vocals 1',raw:{'eq.hpf.freq':0.3153368203039983,'eq.b1.freq':0.328690190172717,'eq.b1.q':0.5,'eq.b1.gain':0.5,'eq.b2.freq':0.425465739214569,'eq.b2.q':0.48178506375227687,'eq.b2.gain':0.42349726775956287,'eq.b3.freq':0.7581474804926924,'eq.b3.q':0.5,'eq.b3.gain':0.49635701275045535,'eq.b4.freq':1,'eq.b4.q':0.39435336976320584,'eq.b4.gain':0.6129326047358834}},
  lead_m:{hpf:90,b:[[250,-2,1],[1000,0,1],[3000,2,1],[10000,1.5,.7]]},
- kor_f:{hpf:140,b:[[350,-3,1],[1000,0,1],[4000,1.5,1],[12000,1,.7]]},
- kor_m:{hpf:110,b:[[300,-3,1],[1000,0,1],[3000,1.5,1],[10000,1,.7]]},
- kick:{hpf:30,b:[[60,3,1.4],[350,-5,1.5],[4000,3,1],[10000,0,1]]},
+ kor_m:{hpf:150,b:[[300,-3,1],[1000,0,1],[3000,1.5,1],[10000,1,.7]]},
+ kick:{hpf:30,b:[[60,3,1.4],[270,-5,1.5],[4000,3,1],[10000,0,1]]},
  snare:{hpf:80,b:[[200,2,1],[800,-2,1.5],[5000,2,1],[10000,0,1]]},
  tom:{hpf:60,b:[[100,2,1],[400,-4,1.5],[4000,2,1],[10000,0,1]]},
  floortom:{hpf:50,b:[[80,2,1],[350,-4,1.5],[4000,2,1],[10000,0,1]]},
  oh:{hpf:150,b:[[200,0,1],[400,-2,1],[4000,0,1],[10000,2,.7]]},
- elgitarr_mic:{hpf:100,b:[[200,0,1],[500,-2,1],[3000,2,1],[10000,0,1]]},
- elgitarr_di:{hpf:80,b:[[200,0,1],[500,-2,1],[3000,2,1],[10000,0,1]]},
+ elgitarr_mic:{hpf:100,b:[[200,0,1],[500,0,1],[1500,-3,1],[10000,0,1]]},
+ elgitarr_di:{hpf:80,b:[[200,0,1],[500,0,1],[1500,-3,1],[10000,0,1]]},
  akgitarr:{hpf:100,b:[[200,-3,1],[1000,0,1],[5000,2,1],[10000,0,1]]},
- bas:{hpf:35,b:[[80,2,1],[250,-2,1.5],[800,1,1],[10000,0,1]]},
+ bas:{hpf:35,b:[[80,2,1],[250,-2,1.5],[2500,2,1],[10000,0,1]]},
  keys:{hpf:40,b:EQ0},bles:{hpf:120,b:[[200,0,1],[500,-2,1],[3000,1,1],[10000,0,1]]},
  strak:{hpf:150,b:[[200,0,1],[1000,0,1],[4000,1,1],[10000,0,1]]},dj:{hpf:20,b:EQ0},annat:{hpf:80,b:EQ0}};
+GRUNDEQ.kor_f=GRUNDEQ.lead_f;
 // Reglagekurvan i Ui-mixern (samma som i mixerns webbapp), för att räkna om dB till reglageläge 0–1
 const fLin=v=>(v<.055?Math.sin(28.559933214452666*v):1)*Math.exp((23.90844819639692+(-26.23877598214595+(12.195249692570245-.4878099877028098*v)*v)*v)*v)*2.676529517952372e-4;
 const fLinD=v=>{const P=(23.90844819639692+(-26.23877598214595+(12.195249692570245-.4878099877028098*v)*v)*v)*v,Pp=23.90844819639692+(-52.4775519642919+(36.58574907771074-1.9512399508112392*v)*v)*v,e=Math.exp(P);if(v<.055){const w=28.559933214452666*v;return 2.676529517952372e-4*e*(28.559933214452666*Math.cos(w)+Math.sin(w)*Pp)}return 2.676529517952372e-4*e*Pp};
@@ -1022,7 +1023,7 @@ const REVDB=typ=>/^lead/.test(typ)?-12:/^kor/.test(typ)?-15:null;
 const reverbBuss=mall=>{for(let f=0;f<4;f++)if(mall[`f.${f}.fxtype`]===0)return f;return -1};
 const AUXANTAL=5;
 const hzText=hz=>hz>=1000?(hz/1000).toString().replace('.',',')+' kHz':hz+' Hz';
-const eqText=typ=>{const e=GRUNDEQ[typ];if(!e)return'';const d=[e.hpf>20?T('Lågskärning ','HPF ')+hzText(e.hpf):T('Ingen lågskärning','No HPF'),...e.b.filter(b=>b[1]).map(b=>(b[1]>0?'+':'−')+Math.abs(b[1]).toString().replace('.',',')+' dB '+T('vid ','at ')+hzText(b[0]))];return d.join(', ')};
+const eqText=typ=>{const e=GRUNDEQ[typ];if(!e)return'';if(e.preset)return T('Soundcraft-preset ','Soundcraft preset ')+'”'+e.preset+'” ('+T('lågskärning ','HPF ')+hzText(e.hpf)+')';const d=[e.hpf>20?T('Lågskärning ','HPF ')+hzText(e.hpf):T('Ingen lågskärning','No HPF'),...e.b.filter(b=>b[1]).map(b=>(b[1]>0?'+':'−')+Math.abs(b[1]).toString().replace('.',',')+' dB '+T('vid ','at ')+hzText(b[0]))];return d.join(', ')};
 // Bandets uppgifter packas in i länken, inget sparas på någon server
 const b64u=str=>btoa(String.fromCharCode(...new TextEncoder().encode(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const avb64u=str=>new TextDecoder().decode(Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
@@ -1039,7 +1040,7 @@ function renderMixerfil(kod){
   const rader=kanalLista(d).filter(r=>r[3]!=='bt');let mall=läsMall(),val=[];
   const rita=()=>{
     const namn=mall?kanalNamnIMall(mall):[],antalIn=namn.length||24;
-    if(mall&&val.length!==rader.length){const alla=[...Array(antalIn).keys()],ärMic=i=>/^\s*mic/i.test(namn[i]),ärBt=i=>/bluetooth|\bbt\b/i.test(namn[i]);
+    if(mall&&val.length!==rader.length){const alla=[...Array(antalIn).keys()].filter(i=>mall[`i.${i}.src`]!=='none'),ärMic=i=>/^\s*mic/i.test(namn[i]),ärBt=i=>/bluetooth|\bbt\b/i.test(namn[i]);
       // Först lediga kanaler, sedan MIC 1 och 2, i sista hand Bluetooth
       const ordning=[...alla.filter(i=>!namn[i]),...alla.filter(i=>namn[i]&&ärMic(i)),...alla.filter(i=>namn[i]&&ärBt(i)&&!ärMic(i)),...alla.filter(i=>namn[i]&&!ärMic(i)&&!ärBt(i))];
       val=rader.map((_,k)=>ordning[k]!=null?ordning[k]:ordning[ordning.length-1])}
@@ -1047,12 +1048,12 @@ function renderMixerfil(kod){
     document.getElementById('mallstatus').innerHTML=mall?`<div class="note tip"><b>${T('Grundfil vald.','Base file chosen.')}</b> ${T('Den sparas på den här datorn till nästa gång.','It is saved on this computer for next time.')} <button class="btn ghost liten-btn" type="button" id="bytmall">${T('Byt fil','Change file')}</button></div>`:'';
     document.getElementById('mallval').hidden=!!mall;
     document.getElementById('kanaltabell').innerHTML=rader.map(([n,vad,vem,typ,kort],k)=>`<div class="mixrad${mall&&namn[val[k]]?' upptagen':''}${dubbel.has(val[k])?' dubbel':''}"><div><b>${esc(vad)}</b> <i>${esc(vem)}</i><span class="liten">${esc(T('Namn i mixern: ','Name in mixer: ')+kort)} · ${esc(eqText(typ))}</span></div>
-      ${mall?`<select data-k="${k}" aria-label="${T('Mixerkanal för','Mixer channel for')} ${esc(vad)}">${namn.map((nm,i)=>`<option value="${i}" ${val[k]===i?'selected':''}>CH ${i+1}${nm?' – '+esc(nm):T(' (ledig)',' (free)')}</option>`).join('')}</select>`:''}</div>`).join('');
+      ${mall?`<select data-k="${k}" aria-label="${T('Mixerkanal för','Mixer channel for')} ${esc(vad)}">${namn.map((nm,i)=>`<option value="${i}" ${val[k]===i?'selected':''}>CH ${i+1}${nm?' – '+esc(nm):mall[`i.${i}.src`]==='none'?T(' (ingen ingång)',' (no input)'):T(' (ledig)',' (free)')}</option>`).join('')}</select>`:''}</div>`).join('');
     const varn=[];if(mall&&val.some(v=>namn[v]))varn.push(T('Det finns inte tillräckligt med lediga kanaler. Mikrofonerna (MIC 1 och 2) skrivs över först och Bluetooth i andra hand. Kontrollera de orange raderna.','There are not enough free channels. The microphones (MIC 1 and 2) are overwritten first and Bluetooth second. Check the orange rows.'));if(dubbel.size)varn.push(T('Två rader går till samma mixerkanal.','Two rows go to the same mixer channel.'));
     document.getElementById('mixvarn').innerHTML=varn.map(v=>`<div class="note warn">${esc(v)}</div>`).join('');
     const btn=document.getElementById('laddaner');btn.disabled=!mall||dubbel.size>0;
     const rb=mall?reverbBuss(mall):-1;document.getElementById('revinfo').textContent=!mall?'':rb<0?T('Ingen reverb hittades bland effekterna i grundfilen, så reverb läggs inte på.','No reverb was found among the effects in the base file, so no reverb is added.'):T('Reverb hittad på FX ','Reverb found on FX ')+(rb+1)+'.';
-    const oanv=mall?namn.map((nm,i)=>i).filter(i=>!namn[i]&&!val.includes(i)):[];
+    const oanv=mall?namn.map((nm,i)=>i).filter(i=>!namn[i]&&!val.includes(i)&&mall[`i.${i}.src`]!=='none'):[];
     document.getElementById('mutelista').textContent=!mall?'':oanv.length?T('Stängs av: ','Will be muted: ')+oanv.map(i=>'CH '+(i+1)).join(', ')+T('. Kanaler som har ett namn i grundfilen, till exempel Bluetooth och mikrofonerna, rörs inte.','. Channels with a name in the base file, for example Bluetooth and the microphones, are not touched.'):T('Inga oanvända kanaler.','No unused channels.');
     app.querySelectorAll('#kanaltabell select').forEach(sel=>sel.onchange=()=>{val[+sel.dataset.k]=+sel.value;rita()});
     const bm=document.getElementById('bytmall');if(bm)bm.onclick=()=>document.getElementById('mallfil').click();
@@ -1082,10 +1083,13 @@ function renderMixerfil(kod){
     rader.forEach(([n,vad,vem,typ,kort],k)=>{const c=`i.${val[k]}`,e=GRUNDEQ[typ]||{hpf:20,b:EQ0};
       ut[c+'.name']=kort;ut[c+'.eq.bypass']=0;ut[c+'.eq.hpf.freq']=e.hpf>20?hzV(e.hpf):0;
       e.b.forEach(([hz,db,q],b)=>{ut[`${c}.eq.b${b+1}.freq`]=hzV(hz);ut[`${c}.eq.b${b+1}.gain`]=dbV(db);ut[`${c}.eq.b${b+1}.q`]=qV(q)});
+      if(e.raw)Object.entries(e.raw).forEach(([k,v])=>ut[`${c}.${k}`]=v);if(`${c}.eq.prname` in ut){ut[`${c}.eq.prname`]=e.preset||'';ut[`${c}.eq.prmod`]=0}
       ut[c+'.mute']=0;
+      // Nollställ gate från grundfilen (öppen gate) så att inget gammalt följer med till bandets kanaler
+      if(`${c}.gate.thresh` in ut){ut[c+'.gate.thresh']=0;ut[c+'.gate.prmod']=0;ut[c+'.gate.prname']=''}
       const rb=reverbBuss(mall);if(document.getElementById('optrev').checked&&rb>=0&&REVDB(typ)!=null&&`${c}.fx.${rb}.value` in ut){ut[`${c}.fx.${rb}.value`]=dbFader(REVDB(typ));ut[`${c}.fx.${rb}.mute`]=0}
       if(document.getElementById('optaux').checked)for(let a=0;a<AUXANTAL;a++){if(`${c}.aux.${a}.value` in ut){ut[`${c}.aux.${a}.value`]=dbFader(AUXDB(typ));ut[`${c}.aux.${a}.mute`]=0}}});
-    if(document.getElementById('optmute').checked){const namn=kanalNamnIMall(mall);namn.forEach((nm,i)=>{if(!nm&&!val.includes(i))ut[`i.${i}.mute`]=1})}
+    if(document.getElementById('optmute').checked){const namn=kanalNamnIMall(mall);namn.forEach((nm,i)=>{if(!nm&&!val.includes(i)&&mall[`i.${i}.src`]!=='none')ut[`i.${i}.mute`]=1})}
     const fn=('Buratino '+(d.namn||'band')+(d.datum?' '+d.datum:'')).replace(/[^\wåäöÅÄÖ -]/g,'').trim().replace(/\s+/g,'_')+'.json';
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ut)],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
     toast(T('Mixerfilen är nedladdad','The mixer file is downloaded'))};
